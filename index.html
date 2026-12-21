@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>全台股主動ETF總覽</title>
+  <meta name="description" content="台灣上市主動式台股 ETF 規模、績效、每日持股變動與成分股查詢" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="主動ETF總覽" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --up: #dc2626;
+      --up-bg: #fef2f2;
+      --down: #16a34a;
+      --down-bg: #f0fdf4;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-pill.preview {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: #fde68a;
+    }
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-soft {
+      background: var(--surface-soft);
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom));
+    }
+
+    /* Cards & Utilities */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .muted { color: var(--text-muted); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .badge-up { color: var(--up); background: var(--up-bg); }
+    .badge-down { color: var(--down); background: var(--down-bg); }
+    .badge-blue { color: var(--primary); background: var(--primary-soft); }
+    .badge-indigo { color: var(--indigo); background: var(--indigo-bg); }
+    .badge-amber { color: var(--amber); background: var(--amber-bg); }
+    .badge-gray { color: var(--text-sub); background: #f1f5f9; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Segmented Controls */
+    .seg-bar {
+      display: flex;
+      background: #eef2f6;
+      padding: 3px;
+      border-radius: 12px;
+      gap: 3px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .pill-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Inputs & Filters */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .input, .select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+    .input-grow { flex: 1; min-width: 160px; }
+
+    /* Summary Strip */
+    .diff-strip {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .diff-strip:hover { border-color: var(--primary); }
+
+    /* ETF List Cards */
+    .etf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 780px) {
+      .etf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .etf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .etf-card:hover { border-color: #93c5fd; }
+    .etf-card:active { transform: scale(0.99); }
+    .etf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .etf-code {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .etf-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-left: 5px;
+    }
+    .etf-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .etf-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .metric-cell .m-lbl { font-size: 11px; color: var(--text-muted); }
+    .metric-cell .m-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+    /* AUM Cards */
+    .aum-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .aum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .aum-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .aum-box {
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .aum-box .k { font-size: 11px; color: var(--text-muted); }
+    .aum-box .v { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+    /* Progress Bar */
+    .bar-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    /* Performance Ranking */
+    .rank-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .rank-item:last-child { border-bottom: none; }
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .rank-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rank-num.top3 {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .rank-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      color: var(--text-sub);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      cursor: pointer;
+    }
+    table.data-table th:first-child,
+    table.data-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 1;
+      border-right: 1px solid var(--border-soft);
+    }
+    table.data-table th:first-child {
+      background: #f8fafc;
+      z-index: 3;
+    }
+    table.data-table tr.bench-row td {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    table.data-table tr.bench-row td:first-child {
+      background: #eff6ff;
+    }
+
+    /* Fixed Table inside Modal (Zero right clipping on mobile) */
+    table.fixed-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.fixed-table th, table.fixed-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    table.fixed-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+
+    /* Holdings Change Cards (A6-2 Left-Right Aligned, No Parentheses) */
+    .mover-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .mover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mover-stock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .mover-stock-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mover-stock-code {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .mover-total {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mover-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mover-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .mover-detail-row:last-child { margin-bottom: 0; }
+    .mover-detail-row:hover { border-color: #cbd5e1; }
+    .mover-detail-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .mover-detail-right {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .nav-btn svg { width: 21px; height: 21px; stroke-width: 2; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 20px; max-height: 88vh; }
+    }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .modal-body {
+      padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .exposure-bar {
+      display: flex;
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      margin: 8px 0 6px;
+    }
+    .exp-stock { background: #2563eb; }
+    .exp-fut { background: #f59e0b; }
+    .exp-cash { background: #cbd5e1; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    textarea.json-area {
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-row">
+        <div class="title-group">
+          <h1 class="app-title">全台股主動ETF總覽</h1>
+          <span class="ver-pill">v2.5.3</span>
+        </div>
+        <div id="statusPill" class="status-pill num">載入中...</div>
+      </div>
+      <div class="meta-row">
+        <div class="action-btns">
+          <button class="btn btn-primary" id="btnFetchLatest" type="button">重新抓取</button>
+          <button class="btn" id="btnImportFile" type="button">匯入 JSON</button>
+          <button class="btn btn-soft" id="btnPasteJson" type="button">貼上 JSON</button>
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none" />
+        </div>
+        <div id="genTimeText" class="muted num" style="font-size:11px;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="appMain"></main>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="overview" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>市場總覽</span>
+      </button>
+      <button class="nav-btn" data-tab="aum" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>規模專區</span>
+      </button>
+      <button class="nav-btn" data-tab="perf" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span>績效專區</span>
+      </button>
+      <button class="nav-btn" data-tab="changes" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>
+        <span>持股異動</span>
+      </button>
+      <button class="nav-btn" data-tab="stocks" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span>成分股查詢</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ETF Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div id="detailModalTitle"></div>
+        <button class="close-btn" id="btnCloseDetail" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Paste JSON Modal -->
+  <div class="modal-backdrop" id="pasteModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:16px;font-weight:800;">貼上 etf_data.json 內容</div>
+          <div class="muted" style="font-size:12px;">貼上完整 JSON 文字後按下套用即可更新本機資料</div>
+        </div>
+        <button class="close-btn" id="btnClosePaste" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="pasteTextarea" class="json-area" placeholder="在此貼上 etf_data.json 完整內容..."></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+          <button class="btn" id="btnCancelPaste" type="button">取消</button>
+          <button class="btn btn-primary" id="btnApplyPaste" type="button">套用資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tw_active_etf_data_v253';
+      const PREFS_KEY = 'tw_active_etf_prefs_v253';
+
+      // Built-in minimal fallback data so the app never shows a blank screen before etf_data.json is deployed or imported
+      const FALLBACK_DATA = {
+        schema_version: '2.4',
+        generated_at: '2026-12-16 22:58:21',
+        _isPreview: true,
+        benchmark: {
+          date: '2026-12-16',
+          tr_name: '台灣加權報酬指數',
+          price_name: '台灣加權指數',
+          tr_close: 85379.96,
+          price_close: 36866.52,
+          tr: { '1d': 2.12, '1w': -4.44, '1m': -10.03, '3m': -19.46, '6m': -18.46, '1y': 36.27 },
+          price: { '1d': 2.12, '1w': -4.57, '1m': -10.17, '3m': -19.59, '6m': -19.52, '1y': 33.88 }
+        },
+        summary: {
+          total_etfs: 3,
+          holdings_covered_etfs: 3,
+          perf_covered_etfs: 3,
+          aum_covered_etfs: 3,
+          total_aum_billion: 5297.76,
+          total_holders: 2565983,
+          futures_active_count: 2
+        },
+        diff_meta: {
+          has_diff: true,
+          curr_date: '2026-12-16',
+          prev_date: '2026-12-15',
+          note: '比對 2026-12-16 vs 2026-12-15'
+        },
+        market_movers: {
+          top_bought: [
+            {
+              code: '2345', name: '智邦', buy_count: 5, sell_count: 0, net_shares: 221000,
+              details: [
+                { etf_code: '00981A', etf_name: '主動統一台股增長', type: 'ADD', diff_shares: 80000, diff_weight: 0.29 },
+                { etf_code: '00991A', etf_name: '主動復華未來50', type: 'ADD', diff_shares: 100000, diff_weight: 0.46 },
+                { etf_code: '00994A', etf_name: '主動第一金台股優', type: 'ADD', diff_shares: 7000, diff_weight: 0.59 },
+                { etf_code: '00407A', etf_name: '主動凱基台灣', type: 'ADD', diff_shares: 30000, diff_weight: 0.41 },
+                { etf_code: '00408A', etf_name: '主動第一金優股息', type: 'ADD', diff_shares: 4000, diff_weight: 0.77 }
+              ]
+            },
+            {
+              code: '3653', name: '健策', buy_count: 5, sell_count: 0, net_shares: 104000,
+              details: [
+                { etf_code: '00981A', etf_name: '主動統一台股增長', type: 'ADD', diff_shares: 50000, diff_weight: 0.17 },
+                { etf_code: '00991A', etf_name: '主動復華未來50', type: 'ADD', diff_shares: 10000, diff_weight: 0.10 },
+                { etf_code: '00403A', etf_name: '主動統一升級50', type: 'ADD', diff_shares: 30000, diff_weight: 0.19 },
+                { etf_code: '00406A', etf_name: '主動中信台灣收益', type: 'ADD', diff_shares: 4000, diff_weight: -0.09 },
+                { etf_code: '00407A', etf_name: '主動凱基台灣', type: 'ADD', diff_shares: 10000, diff_weight: 0.28 }
+              ]
+            }
+          ],
+          top_sold: [
+            {
+              code: '3189', name: '景碩', buy_count: 1, sell_count: 4, net_shares: -4199000,
+              details: [
+                { etf_code: '00981A', etf_name: '主動統一台股增長', type: 'REDUCE', diff_shares: -2216000, diff_weight: -0.36 },
+                { etf_code: '00403A', etf_name: '主動統一升級50', type: 'REDUCE', diff_shares: -2200000, diff_weight: -0.81 }
+              ]
+            }
+          ],
+          new_positions: [
+            { type: 'NEW', code: '3037', name: '欣興', prev_shares: 0, curr_shares: 1600000, diff_shares: 1600000, prev_weight: 0, curr_weight: 0.52, diff_weight: 0.52, etf_code: '00406A', etf_name: '主動中信台灣收益' }
+          ],
+          exited_positions: [
+            { type: 'OUT', code: '2449', name: '京元電子', prev_shares: 3450000, curr_shares: 0, diff_shares: -3450000, prev_weight: 0.50, curr_weight: 0, diff_weight: -0.50, etf_code: '00403A', etf_name: '主動統一升級50' }
+          ]
+        },
+        etfs: [
+          {
+            code: '00981A', name: '主動統一台股增長', issuer: '統一投信', price: 20.05, nav: 19.96, prev_nav: 19.35, nav_chg_pct: 3.15, prem_disc_pct: 0.45,
+            units: 12107709000, units_diff_1d: -1000000, holders: 1034303, holders_date: '2026-12-11', aum_billion: 2416.7,
+            aum_attribution: {
+              '1d': { start_date: '2026-12-15', end_date: '2026-12-16', start_aum: 2343.04, end_aum: 2416.7, total_chg: 73.66, aum_chg_pct: 3.14, nav_contrib: 73.86, flow_contrib: -0.2, units_chg: -1000000, holders_chg: null },
+              '1m': { start_date: '2026-11-13', end_date: '2026-12-16', start_aum: 2750.35, end_aum: 2416.7, total_chg: -333.65, aum_chg_pct: -12.13, nav_contrib: -528.55, flow_contrib: 194.9, units_chg: 936500000, holders_chg: 24171 },
+              'ytd': { start_date: '2025-12-26', end_date: '2026-12-16', start_aum: 497.08, end_aum: 2416.7, total_chg: 1919.62, aum_chg_pct: 386.18, nav_contrib: -271.61, flow_contrib: 2191.23, units_chg: 9136500000, holders_chg: 826552 }
+            },
+            listing_date: '2025-05-27', mgmt_fee: 1.0, dividend_freq: '季配',
+            dividends: [{ ex_date: '2026-12-16', amount: 0.16 }, { ex_date: '2026-09-16', amount: 0.63 }],
+            perf: { '1d': 4.01, '1w': -4.88, '1m': -11.06, '3m': -28.73, '6m': -33.32, '1y': 36.02, listing: 116.76 },
+            perf_price: { '1d': 3.15, '1w': -5.67, '1m': -11.8, '3m': -29.32, '6m': -35.32, '1y': 26.65, listing: 101.82 },
+            benchmark_listing: { tr: 80.48, price: 72.79, base_date: '2025-05-27' },
+            holdings_date: '2026-12-16', holdings_count: 50, stock_weight: 93.25, futures_weight: 4.69, total_exposure: 97.94, cash_margin_weight: 6.75,
+            holdings: [
+              { code: '2330', name: '台積電', weight: 16.92, shares: 20216000 },
+              { code: '2383', name: '台光電', weight: 8.49, shares: 5432000 },
+              { code: '3017', name: '奇鋐', weight: 7.56, shares: 7732000 },
+              { code: '2454', name: '聯發科', weight: 6.97, shares: 4793000 },
+              { code: '2345', name: '智邦', weight: 5.95, shares: 8443000 }
+            ],
+            futures: [{ code: 'FITXN01', name: '台指期貨 2027/01', weight: 4.69, shares: 1533 }],
+            daily_changes: [
+              { type: 'ADD', code: '6669', name: '緯穎', diff_shares: 778000, diff_weight: 0.54 },
+              { type: 'ADD', code: '2345', name: '智邦', diff_shares: 80000, diff_weight: 0.29 }
+            ]
+          },
+          {
+            code: '00406A', name: '主動中信台灣收益', issuer: '中信投信', price: 6.16, nav: 6.14, prev_nav: 5.91, nav_chg_pct: 3.89, prem_disc_pct: 0.33,
+            units: 29310562000, units_diff_1d: 401500000, holders: 728174, holders_date: '2026-12-11', aum_billion: 1799.67,
+            aum_attribution: {
+              '1d': { start_date: '2026-12-15', end_date: '2026-12-16', start_aum: 1708.53, end_aum: 1799.67, total_chg: 91.14, aum_chg_pct: 5.33, nav_contrib: 66.49, flow_contrib: 24.65, units_chg: 401500000, holders_chg: null },
+              '1m': { start_date: '2026-11-13', end_date: '2026-12-16', start_aum: 1541.81, end_aum: 1799.67, total_chg: 257.86, aum_chg_pct: 16.72, nav_contrib: -334.18, flow_contrib: 592.04, units_chg: 9390500000, holders_chg: 147154 },
+              'ytd': { start_date: '2026-06-12', end_date: '2026-12-16', start_aum: 63.93, end_aum: 1799.67, total_chg: 1735.74, aum_chg_pct: 2714.95, nav_contrib: -495.73, flow_contrib: 2231.46, units_chg: 28661500000, holders_chg: 695410 }
+            },
+            listing_date: '2026-06-11', mgmt_fee: 0.75, dividend_freq: '月配',
+            dividends: [{ ex_date: '2027-01-04', amount: 0.138 }, { ex_date: '2026-12-02', amount: 0.138 }],
+            perf: { '1d': 3.89, '1w': -4.51, '1m': -11.83, '3m': -30.71, '6m': -34.44, '1y': null, listing: -31.11 },
+            perf_price: { '1d': 3.89, '1w': -4.51, '1m': -13.52, '3m': -34.05, '6m': -39.45, '1y': null, listing: -36.37 },
+            benchmark_listing: { tr: -13.4, price: -14.56, base_date: '2026-06-11' },
+            holdings_date: '2026-12-16', holdings_count: 57, stock_weight: 78.74, futures_weight: 20.13, total_exposure: 98.87, cash_margin_weight: 21.26,
+            holdings: [
+              { code: '2330', name: '台積電', weight: 9.01, shares: 8232000 },
+              { code: '2383', name: '台光電', weight: 6.81, shares: 3340000 },
+              { code: '2454', name: '聯發科', weight: 6.38, shares: 3368000 }
+            ],
+            futures: [{ code: 'FITXN01', name: '臺股期貨 202701', weight: 20.13, shares: 5050 }],
+            daily_changes: [
+              { type: 'NEW', code: '3037', name: '欣興', diff_shares: 1600000, diff_weight: 0.52 },
+              { type: 'ADD', code: '3017', name: '奇鋐', diff_shares: 237000, diff_weight: 0.31 }
+            ]
+          },
+          {
+            code: '00403A', name: '主動統一升級50', issuer: '統一投信', price: 7.51, nav: 7.50, prev_nav: 7.26, nav_chg_pct: 3.31, prem_disc_pct: 0.13,
+            units: 14418519000, units_diff_1d: -10500000, holders: 803506, holders_date: '2026-12-11', aum_billion: 1081.39,
+            aum_attribution: {
+              '1d': { start_date: '2026-12-15', end_date: '2026-12-16', start_aum: 1047.55, end_aum: 1081.39, total_chg: 33.84, aum_chg_pct: 3.23, nav_contrib: 34.63, flow_contrib: -0.79, units_chg: -10500000, holders_chg: null },
+              '1m': { start_date: '2026-11-13', end_date: '2026-12-16', start_aum: 1234.06, end_aum: 1081.39, total_chg: -152.67, aum_chg_pct: -12.37, nav_contrib: -206.76, flow_contrib: 54.09, units_chg: 691500000, holders_chg: 2311 },
+              'ytd': { start_date: '2026-05-15', end_date: '2026-12-16', start_aum: 1409.86, end_aum: 1081.39, total_chg: -328.47, aum_chg_pct: -23.3, nav_contrib: -264.85, flow_contrib: -63.63, units_chg: 220500000, holders_chg: -134484 }
+            },
+            listing_date: '2026-05-12', mgmt_fee: 1.0, dividend_freq: '季配', dividends: [],
+            perf: { '1d': 3.31, '1w': -4.46, '1m': -10.07, '3m': -25.3, '6m': -30.49, '1y': null, listing: -26.76 },
+            perf_price: { '1d': 3.31, '1w': -4.46, '1m': -10.07, '3m': -25.3, '6m': -30.49, '1y': null, listing: -26.76 },
+            benchmark_listing: { tr: -10.67, price: -12.01, base_date: '2026-05-12' },
+            holdings_date: '2026-12-16', holdings_count: 50, stock_weight: 79.15, futures_weight: 0, total_exposure: 79.15, cash_margin_weight: 20.85,
+            holdings: [
+              { code: '2330', name: '台積電', weight: 16.67, shares: 8920000 },
+              { code: '2454', name: '聯發科', weight: 7.08, shares: 2180000 }
+            ],
+            futures: [],
+            daily_changes: [
+              { type: 'OUT', code: '2449', name: '京元電子', diff_shares: -3450000, diff_weight: -0.50 },
+              { type: 'REDUCE', code: '3189', name: '景碩', diff_shares: -2200000, diff_weight: -0.81 }
+            ]
+          }
+        ],
+        stock_index: {
+          '2330': {
+            code: '2330', name: '台積電', etf_count: 3, total_shares: 37368000, total_value_billion: 751.32, avg_weight: 14.2, max_weight: 16.92,
+            etfs: [
+              { etf_code: '00981A', etf_name: '主動統一台股增長', weight: 16.92, shares: 20216000, value_billion: 408.91 },
+              { etf_code: '00403A', etf_name: '主動統一升級50', weight: 16.67, shares: 8920000, value_billion: 180.27 },
+              { etf_code: '00406A', etf_name: '主動中信台灣收益', weight: 9.01, shares: 8232000, value_billion: 162.15 }
+            ]
+          }
+        }
+      };
+
+      const state = {
+        data: null,
+        tab: 'overview',
+        perfBasis: 'tr', // 'tr' (含息報酬) | 'price' (不含息報酬)
+        overviewSearch: '',
+        overviewDiv: 'ALL',
+        overviewSort: 'aum',
+        aumPeriod: '1m',
+        aumSubTab: 'etfs', // 'etfs' | 'issuers'
+        perfSubTab: 'rank', // 'rank' | 'table' | 'issuer'
+        perfPeriod: 'listing',
+        perfCompare: 'bench', // 'bench' | 'peer'
+        matrixSortKey: 'listing',
+        matrixSortAsc: false,
+        changesSubTab: 'bought', // 'bought' | 'sold' | 'new' | 'out'
+        filterTinyDiff: false,
+        expandedMovers: {},
+        stockSearch: '',
+        stockSort: 'count', // 'count' | 'value' | 'weight'
+        selectedEtfCode: null,
+        showAllHoldings: false
+      };
+
+      // Safe localStorage helpers
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      // Load saved prefs
+      try {
+        const p = JSON.parse(safeGet(PREFS_KEY) || '{}');
+        if (p.perfBasis === 'tr' || p.perfBasis === 'price') state.perfBasis = p.perfBasis;
+        if (typeof p.filterTinyDiff === 'boolean') state.filterTinyDiff = p.filterTinyDiff;
+      } catch (e) {}
+
+      function savePrefs() {
+        safeSet(PREFS_KEY, JSON.stringify({
+          perfBasis: state.perfBasis,
+          filterTinyDiff: state.filterTinyDiff
+        }));
+      }
+
+      // Formatting helpers
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      function fmtNum(v, dec = 2) {
+        if (v == null || isNaN(v)) return '--';
+        return Number(v).toLocaleString('zh-TW', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function fmtInt(v) {
+        if (v == null || isNaN(v)) return '--';
+        return Math.round(Number(v)).toLocaleString('zh-TW');
+      }
+      function fmtSignNum(v, dec = 2, suffix = '') {
+        if (v == null || isNaN(v)) return '--';
+        const n = Number(v);
+        const sign = n > 0 ? '+' : '';
+        return sign + fmtNum(n, dec) + suffix;
+      }
+      function fmtPct(v, showPlus = true) {
+        if (v == null || isNaN(v)) return '--';
+        const n = Number(v);
+        const sign = showPlus && n > 0 ? '+' : '';
+        return sign + n.toFixed(2) + '%';
+      }
+      function fmtLots(shares, showPlus = false) {
+        if (shares == null || isNaN(shares)) return '--';
+        const lots = Number(shares) / 1000;
+        const abs = Math.abs(lots);
+        const isInt = Math.abs(abs - Math.round(abs)) < 0.01;
+        const txt = abs.toLocaleString('zh-TW', {
+          minimumFractionDigits: isInt ? 0 : 1,
+          maximumFractionDigits: isInt ? 0 : 1
+        });
+        const prefix = lots > 0 ? (showPlus ? '+' : '') : (lots < 0 ? '-' : '');
+        return prefix + txt + ' 張';
+      }
+      function valClass(v) {
+        if (v == null || isNaN(v) || Number(v) === 0) return 'muted';
+        return Number(v) > 0 ? 'up' : 'down';
+      }
+      function actionInfo(type) {
+        if (type === 'NEW') return { label: '新增', cls: 'badge-up' };
+        if (type === 'ADD') return { label: '加碼', cls: 'badge-up' };
+        if (type === 'OUT') return { label: '出清', cls: 'badge-down' };
+        if (type === 'REDUCE') return { label: '減碼', cls: 'badge-down' };
+        return { label: type || '--', cls: 'badge-gray' };
+      }
+
+      const PERIOD_LABELS = {
+        '1d': '1日',
+        '1w': '1週',
+        '1m': '1月',
+        '3m': '3月',
+        '6m': '6月',
+        '1y': '1年',
+        'listing': '掛牌以來'
+      };
+      const AUM_PERIODS = [
+        { k: '1d', label: '1日' },
+        { k: '1w', label: '1週' },
+        { k: '1m', label: '1月' },
+        { k: '3m', label: '3月' },
+        { k: '6m', label: '6月' },
+        { k: 'ytd', label: '今年來' }
+      ];
+
+      function getEtfPerf(etf, period) {
+        const src = state.perfBasis === 'tr' ? etf.perf : etf.perf_price;
+        if (!src) return null;
+        const v = src[period];
+        return v == null || isNaN(v) ? null : Number(v);
+      }
+
+      function getBenchPerf(etf, period) {
+        const bm = state.data && state.data.benchmark;
+        if (period === 'listing') {
+          const bl = etf && etf.benchmark_listing;
+          if (!bl) return null;
+          const v = state.perfBasis === 'tr' ? bl.tr : bl.price;
+          return v == null || isNaN(v) ? null : Number(v);
+        }
+        if (!bm) return null;
+        const src = state.perfBasis === 'tr' ? bm.tr : bm.price;
+        if (!src) return null;
+        const v = src[period];
+        return v == null || isNaN(v) ? null : Number(v);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function validateAndSetData(obj, sourceLabel, saveToLocal = true) {
+        if (!obj || !Array.isArray(obj.etfs) || !obj.etfs.length) {
+          throw new Error('JSON 缺少 etfs 資料陣列');
+        }
+        state.data = obj;
+        if (saveToLocal && !obj._isPreview) {
+          safeSet(STORAGE_KEY, JSON.stringify(obj));
+        }
+        updateHeaderStatus(sourceLabel);
+        render();
+      }
+
+      function updateHeaderStatus(sourceLabel) {
+        const d = state.data;
+        const pill = document.getElementById('statusPill');
+        const gen = document.getElementById('genTimeText');
+        const dateStr = (d.benchmark && d.benchmark.date) || (d.diff_meta && d.diff_meta.curr_date) || '--';
+        const cnt = (d.summary && d.summary.total_etfs) || (d.etfs ? d.etfs.length : 0);
+        if (d._isPreview) {
+          pill.className = 'status-pill preview num';
+          pill.textContent = '預覽範例｜' + cnt + ' 檔';
+          gen.textContent = '請匯入 etf_data.json 或部署自動更新';
+        } else {
+          pill.className = 'status-pill num';
+          pill.textContent = dateStr + '｜' + cnt + ' 檔';
+          gen.textContent = (sourceLabel ? sourceLabel + '｜' : '') + (d.generated_at || '');
+        }
+      }
+
+      async function fetchRemoteData(manual = false) {
+        try {
+          const res = await fetch('./etf_data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          validateAndSetData(json, '雲端同步', true);
+          if (manual) showToast('已更新至最新 etf_data.json');
+          return true;
+        } catch (err) {
+          if (manual) {
+            showToast('尚未偵測到同層 etf_data.json，可改用匯入 JSON');
+          }
+          return false;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // Render Tab 1: 市場總覽
+      // ---------------------------------------------------------
+      function renderOverview() {
+        const d = state.data;
+        const sum = d.summary || {};
+        const bm = d.benchmark || {};
+        const diff = d.diff_meta || {};
+        const mv = d.market_movers || {};
+
+        const bmClose = state.perfBasis === 'tr' ? bm.tr_close : bm.price_close;
+        const bm1d = state.perfBasis === 'tr' ? (bm.tr && bm.tr['1d']) : (bm.price && bm.price['1d']);
+        const bmTitle = state.perfBasis === 'tr' ? '加權報酬指數' : '加權股價指數';
+
+        let html = '';
+
+        // KPI Grid
+        html += `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">市場總規模</div>
+              <div class="kpi-value num">${fmtNum(sum.total_aum_billion, 2)} <span style="font-size:13px;font-weight:700;">億</span></div>
+              <div class="kpi-sub">涵蓋 ${sum.aum_covered_etfs || d.etfs.length} 檔主動 ETF</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">總受益人數</div>
+              <div class="kpi-value num">${fmtNum((sum.total_holders || 0) / 10000, 1)} <span style="font-size:13px;font-weight:700;">萬人</span></div>
+              <div class="kpi-sub num">${fmtInt(sum.total_holders)} 人</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">收錄檔數</div>
+              <div class="kpi-value num">${sum.total_etfs || d.etfs.length} <span style="font-size:13px;font-weight:700;">檔</span></div>
+              <div class="kpi-sub">含期貨部位 ${sum.futures_active_count || 0} 檔</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">${bmTitle}</div>
+              <div class="kpi-value num ${valClass(bm1d)}">${fmtPct(bm1d)}</div>
+              <div class="kpi-sub num">收盤 ${fmtNum(bmClose, 2)}</div>
+            </div>
+          </div>
+        `;
+
+        // Daily Holdings Change Summary Strip
+        const topBuy = (mv.top_bought && mv.top_bought[0]) || null;
+        const topSell = (mv.top_sold && mv.top_sold[0]) || null;
+        html += `
+          <div class="diff-strip" id="overviewDiffStrip">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:14px;font-weight:800;color:var(--primary-dark);">每日持股變動</span>
+                <span class="badge badge-blue num">${esc(diff.has_diff ? (diff.note || (diff.curr_date + ' vs ' + diff.prev_date)) : '尚無前日快照')}</span>
+              </div>
+              <div class="muted num" style="font-size:12px;margin-top:4px;">
+                ${diff.has_diff
+                  ? `焦點加碼 ${topBuy ? esc(topBuy.name) + ' ' + topBuy.buy_count + '檔' : '--'}｜焦點減碼 ${topSell ? esc(topSell.name) + ' ' + topSell.sell_count + '檔' : '--'}｜新增 ${(mv.new_positions || []).length} 筆｜出清 ${(mv.exited_positions || []).length} 筆`
+                  : '待下一個交易日資料更新後自動產出每日持股變動明細'}
+              </div>
+            </div>
+            <div style="color:var(--primary);font-weight:800;font-size:13px;white-space:nowrap;">查看 →</div>
+          </div>
+        `;
+
+        // Search & Filter Bar
+        const divOptions = ['ALL', '月配', '季配', '半年配', '年配', '不配息'];
+        html += `
+          <div class="card" style="padding:12px;">
+            <div class="filter-row" style="margin-bottom:8px;">
+              <input class="input input-grow" id="ovSearch" type="search" placeholder="搜尋代號、名稱或投信..." value="${esc(state.overviewSearch)}" />
+              <select class="select" id="ovSort">
+                <option value="aum" ${state.overviewSort === 'aum' ? 'selected' : ''}>依規模排序</option>
+                <option value="1d" ${state.overviewSort === '1d' ? 'selected' : ''}>依單日報酬</option>
+                <option value="listing" ${state.overviewSort === 'listing' ? 'selected' : ''}>依掛牌以來</option>
+                <option value="holders" ${state.overviewSort === 'holders' ? 'selected' : ''}>依受益人數</option>
+                <option value="prem" ${state.overviewSort === 'prem' ? 'selected' : ''}>依折溢價</option>
+              </select>
+            </div>
+            <div class="pill-scroll">
+              ${divOptions.map(opt => `
+                <button class="pill-btn ${state.overviewDiv === opt ? 'active' : ''}" data-ov-div="${opt}" type="button">
+                  ${opt === 'ALL' ? '全部配息' : opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        // Filtered & sorted ETFs
+        const q = state.overviewSearch.trim().toLowerCase();
+        let list = d.etfs.filter(e => {
+          if (state.overviewDiv !== 'ALL' && e.dividend_freq !== state.overviewDiv) return false;
+          if (!q) return true;
+          return (e.code || '').toLowerCase().includes(q)
+            || (e.name || '').toLowerCase().includes(q)
+            || (e.issuer || '').toLowerCase().includes(q);
+        });
+
+        list.sort((a, b) => {
+          if (state.overviewSort === 'aum') return (b.aum_billion || 0) - (a.aum_billion || 0);
+          if (state.overviewSort === 'holders') return (b.holders || 0) - (a.holders || 0);
+          if (state.overviewSort === 'prem') return (b.prem_disc_pct ?? -999) - (a.prem_disc_pct ?? -999);
+          if (state.overviewSort === '1d') return (getEtfPerf(b, '1d') ?? -999) - (getEtfPerf(a, '1d') ?? -999);
+          if (state.overviewSort === 'listing') return (getEtfPerf(b, 'listing') ?? -999) - (getEtfPerf(a, 'listing') ?? -999);
+          return 0;
+        });
+
+        if (!list.length) {
+          html += `<div class="card empty-state">找不到符合條件的 ETF</div>`;
+          return html;
+        }
+
+        html += `<div class="etf-grid">`;
+        list.forEach(e => {
+          const p1d = getEtfPerf(e, '1d');
+          const pList = getEtfPerf(e, 'listing');
+          const hasFut = (e.futures_weight || 0) > 0;
+          const chgCnt = (e.daily_changes || []).length;
+          html += `
+            <div class="etf-card" data-open-etf="${esc(e.code)}">
+              <div class="etf-top">
+                <div style="min-width:0;">
+                  <div><span class="etf-code num">${esc(e.code)}</span><span class="etf-name">${esc(e.name)}</span></div>
+                  <div class="etf-meta">
+                    <span>${esc(e.issuer || '--')}</span>
+                    <span>·</span>
+                    <span>${esc(e.dividend_freq || '--')}</span>
+                    ${hasFut ? `<span class="badge badge-amber">期貨 ${fmtNum(e.futures_weight, 1)}%</span>` : ''}
+                    ${chgCnt > 0 ? `<span class="badge badge-indigo">異動 ${chgCnt} 筆</span>` : ''}
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div class="num" style="font-size:15px;font-weight:800;">${e.price != null ? fmtNum(e.price, 2) : '--'}</div>
+                  <div class="num ${valClass(p1d)}" style="font-size:12px;font-weight:700;">${fmtPct(p1d)}</div>
+                </div>
+              </div>
+              <div class="etf-metrics">
+                <div class="metric-cell">
+                  <div class="m-lbl">規模</div>
+                  <div class="m-val num">${fmtNum(e.aum_billion, 1)} 億</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="m-lbl">掛牌以來</div>
+                  <div class="m-val num ${valClass(pList)}">${fmtPct(pList)}</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="m-lbl">折溢價</div>
+                  <div class="m-val num ${valClass(e.prem_disc_pct)}">${e.prem_disc_pct != null ? fmtPct(e.prem_disc_pct) : '--'}</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="m-lbl">受益人</div>
+                  <div class="m-val num">${e.holders != null ? fmtNum(e.holders / 10000, 1) + ' 萬' : '--'}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+        return html;
+      }
+
+      // ---------------------------------------------------------
+      // Render Tab 2: 規模專區
+      // ---------------------------------------------------------
+      function renderAum() {
+        const d = state.data;
+        const p = state.aumPeriod;
+        let totChg = 0, totFlow = 0, totNav = 0, totHoldersChg = 0, hasHoldersChg = false;
+        let validCount = 0;
+
+        d.etfs.forEach(e => {
+          const att = e.aum_attribution && e.aum_attribution[p];
+          if (!att) return;
+          validCount++;
+          totChg += Number(att.total_chg || 0);
+          totFlow += Number(att.flow_contrib || 0);
+          totNav += Number(att.nav_contrib || 0);
+          if (att.holders_chg != null) {
+            totHoldersChg += Number(att.holders_chg);
+            hasHoldersChg = true;
+          }
+        });
+
+        let html = `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <h2 class="card-title">規模變動與歸因對帳</h2>
+                <div class="card-sub">規模總增減 = 單位數增減 + 淨值增減</div>
+              </div>
+              <div class="seg-bar" style="min-width:170px;">
+                <button class="seg-btn ${state.aumSubTab === 'etfs' ? 'active' : ''}" data-aum-sub="etfs" type="button">單檔明細</button>
+                <button class="seg-btn ${state.aumSubTab === 'issuers' ? 'active' : ''}" data-aum-sub="issuers" type="button">投信彙總</button>
+              </div>
+            </div>
+            <div class="pill-scroll">
+              ${AUM_PERIODS.map(item => `
+                <button class="pill-btn ${p === item.k ? 'active' : ''}" data-aum-p="${item.k}" type="button">${item.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">全市場規模增減</div>
+              <div class="kpi-value num ${valClass(totChg)}">${fmtSignNum(totChg, 2, ' 億')}</div>
+              <div class="kpi-sub">統計 ${validCount} 檔</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">單位數增減</div>
+              <div class="kpi-value num ${valClass(totFlow)}">${fmtSignNum(totFlow, 2, ' 億')}</div>
+              <div class="kpi-sub">申贖資金流向</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">淨值增減</div>
+              <div class="kpi-value num ${valClass(totNav)}">${fmtSignNum(totNav, 2, ' 億')}</div>
+              <div class="kpi-sub">市場漲跌影響</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">受益人數增減</div>
+              <div class="kpi-value num ${hasHoldersChg ? valClass(totHoldersChg) : 'muted'}">${hasHoldersChg ? (totHoldersChg > 0 ? '+' : '') + fmtInt(totHoldersChg) : '--'}</div>
+              <div class="kpi-sub">${p === '1d' ? '集保按週更新' : '集保最新週次'}</div>
+            </div>
+          </div>
+        `;
+
+        if (state.aumSubTab === 'issuers') {
+          const map = {};
+          const totalMarketAum = d.etfs.reduce((acc, e) => acc + Number(e.aum_billion || 0), 0) || 1;
+          d.etfs.forEach(e => {
+            const iss = e.issuer || '其他';
+            if (!map[iss]) {
+              map[iss] = { issuer: iss, aum: 0, count: 0, holders: 0, totalChg: 0, flowChg: 0, navChg: 0, etfs: [] };
+            }
+            const g = map[iss];
+            g.aum += Number(e.aum_billion || 0);
+            g.count += 1;
+            g.holders += Number(e.holders || 0);
+            g.etfs.push(e.code);
+            const att = e.aum_attribution && e.aum_attribution[p];
+            if (att) {
+              g.totalChg += Number(att.total_chg || 0);
+              g.flowChg += Number(att.flow_contrib || 0);
+              g.navChg += Number(att.nav_contrib || 0);
+            }
+          });
+          const rows = Object.values(map).sort((a, b) => b.aum - a.aum);
+          rows.forEach((r, idx) => {
+            const share = (r.aum / totalMarketAum) * 100;
+            html += `
+              <div class="card" style="padding:13px;">
+                <div class="aum-head">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="rank-num ${idx < 3 ? 'top3' : ''}">${idx + 1}</span>
+                    <div>
+                      <div style="font-size:15px;font-weight:800;">${esc(r.issuer)}</div>
+                      <div class="muted" style="font-size:11px;">${r.count} 檔｜受益人 ${fmtNum(r.holders / 10000, 1)} 萬</div>
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="num" style="font-size:16px;font-weight:800;">${fmtNum(r.aum, 2)} 億</div>
+                    <div class="muted num" style="font-size:11px;">市占 ${fmtNum(share, 1)}%</div>
+                  </div>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, share)}%;"></div></div>
+                <div class="aum-grid">
+                  <div class="aum-box">
+                    <div class="k">規模總增減</div>
+                    <div class="v num ${valClass(r.totalChg)}">${fmtSignNum(r.totalChg, 2, ' 億')}</div>
+                  </div>
+                  <div class="aum-box">
+                    <div class="k">單位數增減</div>
+                    <div class="v num ${valClass(r.flowChg)}">${fmtSignNum(r.flowChg, 2, ' 億')}</div>
+                  </div>
+                  <div class="aum-box">
+                    <div class="k">淨值增減</div>
+                    <div class="v num ${valClass(r.navChg)}">${fmtSignNum(r.navChg, 2, ' 億')}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          return html;
+        }
+
+        // Single ETF AUM list sorted by total_chg desc (or aum)
+        const sorted = [...d.etfs].sort((a, b) => {
+          const aa = a.aum_attribution && a.aum_attribution[p];
+          const bb = b.aum_attribution && b.aum_attribution[p];
+          return ((bb && bb.total_chg) ?? -99999) - ((aa && aa.total_chg) ?? -99999);
+        });
+
+        sorted.forEach(e => {
+          const att = e.aum_attribution && e.aum_attribution[p];
+          html += `
+            <div class="aum-row-card" data-open-etf="${esc(e.code)}">
+              <div class="aum-head">
+                <div style="min-width:0;">
+                  <div><span class="etf-code num">${esc(e.code)}</span><span class="etf-name">${esc(e.name)}</span></div>
+                  <div class="muted num" style="font-size:11px;margin-top:2px;">
+                    最新規模 ${fmtNum(e.aum_billion, 2)} 億${att && att.start_date ? '｜區間 ' + att.start_date + ' ~ ' + att.end_date : ''}
+                  </div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  ${att ? `
+                    <div class="num ${valClass(att.total_chg)}" style="font-size:15px;font-weight:800;">${fmtSignNum(att.total_chg, 2, ' 億')}</div>
+                    <div class="num ${valClass(att.aum_chg_pct)}" style="font-size:11px;font-weight:700;">${fmtPct(att.aum_chg_pct)}</div>
+                  ` : `<div class="muted" style="font-size:12px;">無區間資料</div>`}
+                </div>
+              </div>
+              ${att ? `
+                <div class="aum-grid">
+                  <div class="aum-box">
+                    <div class="k">單位數增減</div>
+                    <div class="v num ${valClass(att.flow_contrib)}">${fmtSignNum(att.flow_contrib, 2, ' 億')}</div>
+                  </div>
+                  <div class="aum-box">
+                    <div class="k">淨值增減</div>
+                    <div class="v num ${valClass(att.nav_contrib)}">${fmtSignNum(att.nav_contrib, 2, ' 億')}</div>
+                  </div>
+                  <div class="aum-box">
+                    <div class="k">受益人增減</div>
+                    <div class="v num ${att.holders_chg != null ? valClass(att.holders_chg) : 'muted'}">
+                      ${att.holders_chg != null ? (att.holders_chg > 0 ? '+' : '') + fmtInt(att.holders_chg) : '--'}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+        return html;
+      }
+
+      // ---------------------------------------------------------
+      // Render Tab 3: 績效專區
+      // ---------------------------------------------------------
+      function renderPerf() {
+        const d = state.data;
+        const periods = ['1d', '1w', '1m', '3m', '6m', '1y', 'listing'];
+
+        let html = `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <h2 class="card-title">績效計算基準</h2>
+              <div class="seg-bar" style="min-width:190px;">
+                <button class="seg-btn ${state.perfBasis === 'tr' ? 'active' : ''}" data-perf-basis="tr" type="button">含息報酬</button>
+                <button class="seg-btn ${state.perfBasis === 'price' ? 'active' : ''}" data-perf-basis="price" type="button">不含息報酬</button>
+              </div>
+            </div>
+            <div class="seg-bar">
+              <button class="seg-btn ${state.perfSubTab === 'rank' ? 'active' : ''}" data-perf-sub="rank" type="button">區間排行</button>
+              <button class="seg-btn ${state.perfSubTab === 'table' ? 'active' : ''}" data-perf-sub="table" type="button">區間比較表</button>
+              <button class="seg-btn ${state.perfSubTab === 'issuer' ? 'active' : ''}" data-perf-sub="issuer" type="button">投信別</button>
+            </div>
+          </div>
+        `;
+
+        if (state.perfSubTab === 'rank') {
+          const p = state.perfPeriod;
+          const validEtfs = d.etfs.map(e => {
+            const val = getEtfPerf(e, p);
+            const bench = getBenchPerf(e, p);
+            return { etf: e, val, bench };
+          }).filter(x => x.val != null);
+
+          const peerAvg = validEtfs.length
+            ? validEtfs.reduce((s, x) => s + x.val, 0) / validEtfs.length
+            : null;
+
+          let winCnt = 0;
+          let cmpCnt = 0;
+          validEtfs.forEach(x => {
+            const base = state.perfCompare === 'bench' ? x.bench : peerAvg;
+            if (base != null) {
+              cmpCnt++;
+              if (x.val > base) winCnt++;
+            }
+          });
+
+          validEtfs.sort((a, b) => b.val - a.val);
+          const benchCommon = p !== 'listing' ? getBenchPerf(null, p) : null;
+
+          html += `
+            <div class="card">
+              <div class="pill-scroll" style="margin-bottom:10px;">
+                ${periods.map(pk => `
+                  <button class="pill-btn ${p === pk ? 'active' : ''}" data-perf-p="${pk}" type="button">${PERIOD_LABELS[pk]}</button>
+                `).join('')}
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div class="seg-bar" style="min-width:220px;">
+                  <button class="seg-btn ${state.perfCompare === 'bench' ? 'active' : ''}" data-perf-cmp="bench" type="button">對照加權指數</button>
+                  <button class="seg-btn ${state.perfCompare === 'peer' ? 'active' : ''}" data-perf-cmp="peer" type="button">對照同業平均</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="badge badge-blue num">${state.perfCompare === 'bench' ? '勝過大盤' : '勝過平均'} ${winCnt} / ${cmpCnt}</span>
+                  ${state.perfCompare === 'bench' && benchCommon != null
+                    ? `<span class="badge badge-gray num">加權 ${fmtPct(benchCommon)}</span>`
+                    : (state.perfCompare === 'peer' && peerAvg != null
+                      ? `<span class="badge badge-gray num">平均 ${fmtPct(peerAvg)}</span>` : '')}
+                </div>
+              </div>
+              ${!validEtfs.length ? `<div class="empty-state">此區間尚無足夠績效紀錄</div>` : validEtfs.map((x, idx) => {
+                const base = state.perfCompare === 'bench' ? x.bench : peerAvg;
+                const alpha = base != null ? x.val - base : null;
+                return `
+                  <div class="rank-item" data-open-etf="${esc(x.etf.code)}">
+                    <div class="rank-top">
+                      <div class="rank-left">
+                        <span class="rank-num ${idx < 3 ? 'top3' : ''}">${idx + 1}</span>
+                        <div style="min-width:0;">
+                          <div><span class="etf-code num">${esc(x.etf.code)}</span><span class="etf-name">${esc(x.etf.name)}</span></div>
+                          <div class="muted num" style="font-size:11px;">
+                            ${esc(x.etf.issuer || '')}${p === 'listing' && x.etf.listing_date ? '｜' + x.etf.listing_date + ' 掛牌' : ''}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="rank-right">
+                        <div class="num ${valClass(x.val)}" style="font-size:15px;font-weight:800;">${fmtPct(x.val)}</div>
+                        ${alpha != null ? `
+                          <div class="num ${valClass(alpha)}" style="font-size:11px;font-weight:700;">超額 ${fmtPct(alpha)}</div>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          return html;
+        }
+
+        if (state.perfSubTab === 'table') {
+          const sk = state.matrixSortKey;
+          const asc = state.matrixSortAsc;
+          const rows = [...d.etfs].sort((a, b) => {
+            if (sk === 'code') return asc ? a.code.localeCompare(b.code) : b.code.localeCompare(a.code);
+            const va = getEtfPerf(a, sk);
+            const vb = getEtfPerf(b, sk);
+            if (va == null && vb == null) return 0;
+            if (va == null) return 1;
+            if (vb == null) return -1;
+            return asc ? va - vb : vb - va;
+          });
+
+          html += `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-mat-sort="code">ETF ${sk === 'code' ? (asc ? '↑' : '↓') : ''}</th>
+                    ${periods.map(pk => `
+                      <th data-mat-sort="${pk}">${PERIOD_LABELS[pk]} ${sk === pk ? (asc ? '↑' : '↓') : ''}</th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bench-row">
+                    <td>${state.perfBasis === 'tr' ? '加權報酬指數' : '加權股價指數'}</td>
+                    ${periods.map(pk => {
+                      const bv = pk === 'listing' ? null : getBenchPerf(null, pk);
+                      return `<td class="num ${valClass(bv)}">${bv != null ? fmtPct(bv) : '依掛牌日'}</td>`;
+                    }).join('')}
+                  </tr>
+                  ${rows.map(e => `
+                    <tr data-open-etf="${esc(e.code)}" style="cursor:pointer;">
+                      <td>
+                        <div style="font-weight:800;color:var(--primary);" class="num">${esc(e.code)}</div>
+                        <div style="font-size:11px;color:var(--text-sub);">${esc(e.name.replace(/^主動/, ''))}</div>
+                      </td>
+                      ${periods.map(pk => {
+                        const v = getEtfPerf(e, pk);
+                        return `<td class="num ${valClass(v)}" style="font-weight:700;">${fmtPct(v)}</td>`;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          return html;
+        }
+
+        // Sub-tab 3: 投信別
+        const p = state.perfPeriod;
+        const groups = {};
+        d.etfs.forEach(e => {
+          const iss = e.issuer || '其他';
+          if (!groups[iss]) groups[iss] = { issuer: iss, items: [] };
+          const val = getEtfPerf(e, p);
+          const bench = getBenchPerf(e, p);
+          groups[iss].items.push({ etf: e, val, alpha: (val != null && bench != null) ? val - bench : null });
+        });
+        const list = Object.values(groups).map(g => {
+          const valid = g.items.filter(x => x.val != null);
+          const avg = valid.length ? valid.reduce((s, x) => s + x.val, 0) / valid.length : null;
+          g.avg = avg;
+          g.items.sort((a, b) => (b.val ?? -999) - (a.val ?? -999));
+          return g;
+        }).sort((a, b) => (b.avg ?? -999) - (a.avg ?? -999));
+
+        html += `
+          <div class="card" style="padding:12px;">
+            <div class="pill-scroll">
+              ${periods.map(pk => `
+                <button class="pill-btn ${p === pk ? 'active' : ''}" data-perf-p="${pk}" type="button">${PERIOD_LABELS[pk]}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        list.forEach(g => {
+          html += `
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <div>
+                  <span style="font-size:15px;font-weight:800;">${esc(g.issuer)}</span>
+                  <span class="muted" style="font-size:12px;margin-left:6px;">${g.items.length} 檔</span>
+                </div>
+                <div class="num ${valClass(g.avg)}" style="font-size:14px;font-weight:800;">
+                  平均 ${fmtPct(g.avg)}
+                </div>
+              </div>
+              ${g.items.map(x => `
+                <div class="mover-detail-row" data-open-etf="${esc(x.etf.code)}">
+                  <div class="mover-detail-left">
+                    <span class="etf-code num">${esc(x.etf.code)}</span>
+                    <span style="font-weight:600;font-size:13px;">${esc(x.etf.name)}</span>
+                  </div>
+                  <div class="mover-detail-right num">
+                    <span class="${valClass(x.val)}">${fmtPct(x.val)}</span>
+                    ${x.alpha != null ? `<span class="muted" style="font-size:11px;margin-left:6px;">超額 ${fmtPct(x.alpha)}</span>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        });
+        return html;
+      }
+
+      // ---------------------------------------------------------
+      // Render Tab 4: 持股異動 (A6-2 左右對齊 / 無括號 / B2, B7-2, B8)
+      // ---------------------------------------------------------
+      function renderChanges() {
+        const d = state.data;
+        const diff = d.diff_meta || {};
+        const mv = d.market_movers || {};
+
+        let html = `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h2 class="card-title">每日持股變動</h2>
+                <div class="card-sub num">${esc(diff.has_diff ? (diff.note || ('比對 ' + diff.curr_date + ' vs ' + diff.prev_date)) : '尚未建立前日快照')}</div>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" id="chkTinyDiff" ${state.filterTinyDiff ? 'checked' : ''} />
+                <span>過濾微小異動</span>
+              </label>
+            </div>
+            <div class="seg-bar">
+              <button class="seg-btn ${state.changesSubTab === 'bought' ? 'active' : ''}" data-chg-sub="bought" type="button">加碼排行</button>
+              <button class="seg-btn ${state.changesSubTab === 'sold' ? 'active' : ''}" data-chg-sub="sold" type="button">減碼排行</button>
+              <button class="seg-btn ${state.changesSubTab === 'new' ? 'active' : ''}" data-chg-sub="new" type="button">新增持股</button>
+              <button class="seg-btn ${state.changesSubTab === 'out' ? 'active' : ''}" data-chg-sub="out" type="button">出清持股</button>
+            </div>
+          </div>
+        `;
+
+        if (!diff.has_diff) {
+          html += `<div class="card empty-state">目前僅有單日持股快照，下一個交易日更新後將自動顯示每日持股變動明細。</div>`;
+          return html;
+        }
+
+        const isTiny = (w) => Math.abs(Number(w || 0)) < 0.05;
+
+        if (state.changesSubTab === 'bought' || state.changesSubTab === 'sold') {
+          const rawList = state.changesSubTab === 'bought' ? (mv.top_bought || []) : (mv.top_sold || []);
+          const filtered = rawList.map(item => {
+            const dets = state.filterTinyDiff
+              ? (item.details || []).filter(x => !isTiny(x.diff_weight))
+              : (item.details || []);
+            return { ...item, _details: dets };
+          }).filter(item => item._details.length > 0);
+
+          if (!filtered.length) {
+            html += `<div class="card empty-state">目前篩選條件下無持股變動紀錄</div>`;
+            return html;
+          }
+
+          filtered.forEach((item, idx) => {
+            const key = state.changesSubTab + '_' + item.code;
+            const expanded = !!state.expandedMovers[key];
+            const showDets = expanded ? item._details : item._details.slice(0, 5);
+            const hiddenCnt = item._details.length - showDets.length;
+
+            html += `
+              <div class="mover-card">
+                <div class="mover-head">
+                  <div class="mover-stock" data-jump-stock="${esc(item.code)}">
+                    <span class="rank-num ${idx < 3 ? 'top3' : ''}">${idx + 1}</span>
+                    <div class="mover-stock-title">
+                      <span class="mover-stock-code num">${esc(item.code)}</span>${esc(item.name)}
+                    </div>
+                  </div>
+                  <div class="mover-total num ${valClass(item.net_shares)}">
+                    淨買賣超 ${fmtLots(item.net_shares, true)}
+                  </div>
+                </div>
+                <div class="mover-tags">
+                  ${item.buy_count > 0 ? `<span class="badge badge-up num">${item.buy_count} 檔加碼</span>` : ''}
+                  ${item.sell_count > 0 ? `<span class="badge badge-down num">${item.sell_count} 檔減碼</span>` : ''}
+                </div>
+                ${showDets.map(det => {
+                  const ai = actionInfo(det.type);
+                  return `
+                    <div class="mover-detail-row" data-open-etf="${esc(det.etf_code)}">
+                      <div class="mover-detail-left">
+                        <span class="etf-code num">${esc(det.etf_code)}</span>
+                        <span class="badge ${ai.cls}">${ai.label}</span>
+                        <span class="num ${valClass(det.diff_shares)}" style="font-weight:800;font-size:13px;">${fmtLots(det.diff_shares, true)}</span>
+                      </div>
+                      <div class="mover-detail-right num ${valClass(det.diff_weight)}">
+                        ${fmtPct(det.diff_weight)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+                ${hiddenCnt > 0 ? `
+                  <button class="btn btn-soft" data-expand-mover="${esc(key)}" style="width:100%;justify-content:center;margin-top:8px;" type="button">
+                    展開其餘 ${hiddenCnt} 檔 ETF
+                  </button>
+                ` : ''}
+              </div>
+            `;
+          });
+          return html;
+        }
+
+        // 新增持股 / 出清持股
+        const isNew = state.changesSubTab === 'new';
+        let list = isNew ? (mv.new_positions || []) : (mv.exited_positions || []);
+        if (state.filterTinyDiff) {
+          list = list.filter(x => !isTiny(x.diff_weight));
+        }
+
+        if (!list.length) {
+          html += `<div class="card empty-state">目前篩選條件下無${isNew ? '新增' : '出清'}持股紀錄</div>`;
+          return html;
+        }
+
+        list.forEach((item, idx) => {
+          const ai = actionInfo(item.type);
+          html += `
+            <div class="mover-card" style="padding:12px 14px;">
+              <div class="mover-head" style="margin-bottom:6px;">
+                <div class="mover-stock" data-jump-stock="${esc(item.code)}">
+                  <span class="rank-num">${idx + 1}</span>
+                  <div class="mover-stock-title">
+                    <span class="mover-stock-code num">${esc(item.code)}</span>${esc(item.name)}
+                  </div>
+                </div>
+                <span class="badge ${ai.cls}">${ai.label}</span>
+              </div>
+              <div class="mover-detail-row" data-open-etf="${esc(item.etf_code)}">
+                <div class="mover-detail-left">
+                  <span class="etf-code num">${esc(item.etf_code)}</span>
+                  <span style="font-size:12px;color:var(--text-sub);">${esc(item.etf_name || '')}</span>
+                  <span class="num ${valClass(item.diff_shares)}" style="font-weight:800;font-size:13px;">${fmtLots(item.diff_shares, true)}</span>
+                </div>
+                <div class="mover-detail-right num ${valClass(item.diff_weight)}">
+                  ${fmtPct(item.diff_weight)}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        return html;
+      }
+
+      // ---------------------------------------------------------
+      // Render Tab 5: 成分股查詢
+      // ---------------------------------------------------------
+      function renderStocks() {
+        const d = state.data;
+        const idxObj = d.stock_index || {};
+        const allStocks = Object.values(idxObj);
+
+        const topHot = [...allStocks]
+          .sort((a, b) => (b.etf_count || 0) - (a.etf_count || 0) || (b.total_value_billion || 0) - (a.total_value_billion || 0))
+          .slice(0, 6);
+
+        let html = `
+          <div class="card">
+            <div class="filter-row" style="margin-bottom:8px;">
+              <input class="input input-grow" id="stkSearch" type="search" placeholder="輸入股號或股名，例如 2330 或 智邦..." value="${esc(state.stockSearch)}" />
+              <select class="select" id="stkSort">
+                <option value="count" ${state.stockSort === 'count' ? 'selected' : ''}>依持有檔數</option>
+                <option value="value" ${state.stockSort === 'value' ? 'selected' : ''}>依持股市值</option>
+                <option value="weight" ${state.stockSort === 'weight' ? 'selected' : ''}>依平均權重</option>
+              </select>
+            </div>
+            <div class="pill-scroll">
+              ${topHot.map(s => `
+                <button class="pill-btn ${state.stockSearch.trim() === s.code ? 'active' : ''}" data-stk-quick="${esc(s.code)}" type="button">
+                  ${esc(s.code)} ${esc(s.name)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        const q = state.stockSearch.trim().toLowerCase();
+        let list = allStocks.filter(s => {
+          if (!q) return true;
+          return (s.code || '').toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q);
+        });
+
+        list.sort((a, b) => {
+          if (state.stockSort === 'count') return (b.etf_count || 0) - (a.etf_count || 0) || (b.total_value_billion || 0) - (a.total_value_billion || 0);
+          if (state.stockSort === 'value') return (b.total_value_billion || 0) - (a.total_value_billion || 0);
+          if (state.stockSort === 'weight') return (b.avg_weight || 0) - (a.avg_weight || 0);
+          return 0;
+        });
+
+        const displayList = q ? list.slice(0, 40) : list.slice(0, 25);
+
+        if (!displayList.length) {
+          html += `<div class="card empty-state">找不到符合的成分股資料</div>`;
+          return html;
+        }
+
+        displayList.forEach(s => {
+          const etfs = s.etfs || [];
+          const showEtfs = q ? etfs : etfs.slice(0, 6);
+          html += `
+            <div class="card">
+              <div class="mover-head" style="margin-bottom:6px;">
+                <div style="font-size:16px;font-weight:800;">
+                  <span style="color:var(--primary);margin-right:5px;" class="num">${esc(s.code)}</span>${esc(s.name)}
+                </div>
+                <span class="badge badge-blue num">${s.etf_count} 檔持有</span>
+              </div>
+              <div class="aum-grid" style="margin-top:6px;margin-bottom:10px;border-top:none;padding-top:0;">
+                <div class="aum-box">
+                  <div class="k">合計市值</div>
+                  <div class="v num">${fmtNum(s.total_value_billion, 2)} 億</div>
+                </div>
+                <div class="aum-box">
+                  <div class="k">合計持股</div>
+                  <div class="v num">${fmtLots(s.total_shares)}</div>
+                </div>
+                <div class="aum-box">
+                  <div class="k">最高權重</div>
+                  <div class="v num">${fmtNum(s.max_weight, 2)}%</div>
+                </div>
+              </div>
+              ${showEtfs.map(he => `
+                <div class="mover-detail-row" data-open-etf="${esc(he.etf_code)}">
+                  <div class="mover-detail-left">
+                    <span class="etf-code num">${esc(he.etf_code)}</span>
+                    <span style="font-size:12px;color:var(--text-sub);">${esc((he.etf_name || '').replace(/^主動/, ''))}</span>
+                    <span class="muted num" style="font-size:12px;">${fmtLots(he.shares)}</span>
+                  </div>
+                  <div class="mover-detail-right num" style="color:var(--primary);">${fmtNum(he.weight, 2)}%</div>
+                </div>
+              `).join('')}
+              ${!q && etfs.length > showEtfs.length ? `
+                <button class="btn btn-soft" data-stk-quick="${esc(s.code)}" style="width:100%;justify-content:center;margin-top:8px;" type="button">
+                  展開全部 ${etfs.length} 檔持有 ETF
+                </button>
+              ` : ''}
+            </div>
+          `;
+        });
+        return html;
+      }
+
+      // ---------------------------------------------------------
+      // Render Detail Modal
+      // ---------------------------------------------------------
+      function renderDetailModal() {
+        const modal = document.getElementById('detailModal');
+        if (!state.selectedEtfCode || !state.data) {
+          modal.classList.remove('open');
+          return;
+        }
+        const e = state.data.etfs.find(x => x.code === state.selectedEtfCode);
+        if (!e) {
+          modal.classList.remove('open');
+          return;
+        }
+
+        document.getElementById('detailModalTitle').innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:17px;font-weight:800;color:var(--primary);" class="num">${esc(e.code)}</span>
+            <span style="font-size:17px;font-weight:800;">${esc(e.name)}</span>
+          </div>
+          <div class="muted" style="font-size:12px;margin-top:3px;">
+            ${esc(e.issuer || '--')}｜${esc(e.dividend_freq || '--')}｜經理費 ${e.mgmt_fee != null ? fmtNum(e.mgmt_fee, 2) + '%' : '--'}
+          </div>
+        `;
+
+        const periods = ['1d', '1w', '1m', '3m', '6m', '1y', 'listing'];
+        let wins = 0, totalCmp = 0;
+        const perfRows = periods.map(pk => {
+          const ev = getEtfPerf(e, pk);
+          const bv = getBenchPerf(e, pk);
+          const alpha = (ev != null && bv != null) ? ev - bv : null;
+          if (alpha != null) {
+            totalCmp++;
+            if (alpha > 0) wins++;
+          }
+          return { pk, ev, bv, alpha };
+        });
+
+        const sw = Number(e.stock_weight || 0);
+        const fw = Number(e.futures_weight || 0);
+        const cw = Math.max(0, Number(e.cash_margin_weight || (100 - sw)));
+        const expSum = sw + fw + cw || 100;
+
+        // Build daily change map for holdings
+        const chgMap = {};
+        (e.daily_changes || []).forEach(c => { chgMap[c.code] = c; });
+
+        const holdings = e.holdings || [];
+        const futures = e.futures || [];
+        const shownHoldings = state.showAllHoldings ? holdings : holdings.slice(0, 15);
+
+        let body = `
+          <div class="aum-grid" style="margin-top:0;border-top:none;padding-top:0;margin-bottom:12px;">
+            <div class="aum-box">
+              <div class="k">市價 / 淨值</div>
+              <div class="v num">${fmtNum(e.price, 2)} / ${fmtNum(e.nav, 2)}</div>
+            </div>
+            <div class="aum-box">
+              <div class="k">最新規模</div>
+              <div class="v num">${fmtNum(e.aum_billion, 2)} 億</div>
+            </div>
+            <div class="aum-box">
+              <div class="k">折溢價</div>
+              <div class="v num ${valClass(e.prem_disc_pct)}">${e.prem_disc_pct != null ? fmtPct(e.prem_disc_pct) : '--'}</div>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-soft);border:1px solid var(--border-soft);border-radius:12px;padding:10px 12px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+              <span>資產曝險配置</span>
+              <span class="num">總曝險 ${fmtNum(e.total_exposure, 2)}%</span>
+            </div>
+            <div class="exposure-bar">
+              <div class="exp-stock" style="width:${(sw / expSum) * 100}%"></div>
+              <div class="exp-fut" style="width:${(fw / expSum) * 100}%"></div>
+              <div class="exp-cash" style="width:${(cw / expSum) * 100}%"></div>
+            </div>
+            <div style="display:flex;gap:12px;font-size:11px;color:var(--text-sub);flex-wrap:wrap;" class="num">
+              <span>■ 股票 ${fmtNum(sw, 2)}%</span>
+              ${fw > 0 ? `<span style="color:var(--amber);">■ 期貨 ${fmtNum(fw, 2)}%</span>` : ''}
+              <span>■ 現金與保證金 ${fmtNum(cw, 2)}%</span>
+            </div>
+          </div>
+
+          <!-- A3, A2, A4, A5: 各區間績效對照 -->
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div style="font-size:15px;font-weight:800;">各區間績效對照</div>
+              <div class="muted" style="font-size:11px;">掛牌日起算</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <div class="seg-bar" style="min-width:190px;">
+                <button class="seg-btn ${state.perfBasis === 'tr' ? 'active' : ''}" data-perf-basis="tr" type="button">含息報酬</button>
+                <button class="seg-btn ${state.perfBasis === 'price' ? 'active' : ''}" data-perf-basis="price" type="button">不含息報酬</button>
+              </div>
+              <span class="badge badge-blue num">勝過大盤 ${wins} / ${totalCmp}</span>
+            </div>
+            <table class="fixed-table">
+              <colgroup>
+                <col style="width:28%" />
+                <col style="width:24%" />
+                <col style="width:24%" />
+                <col style="width:24%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th style="text-align:left;">區間</th>
+                  <th style="text-align:right;">本檔</th>
+                  <th style="text-align:right;">加權指數</th>
+                  <th style="text-align:right;">超額報酬</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${perfRows.map(r => `
+                  <tr>
+                    <td style="text-align:left;font-weight:700;">
+                      ${PERIOD_LABELS[r.pk]}
+                      ${r.pk === 'listing' && e.listing_date ? `<div class="muted num" style="font-size:10px;font-weight:500;">${esc(e.listing_date)}</div>` : ''}
+                    </td>
+                    <td style="text-align:right;font-weight:800;" class="num ${valClass(r.ev)}">${fmtPct(r.ev)}</td>
+                    <td style="text-align:right;" class="num ${valClass(r.bv)}">${fmtPct(r.bv)}</td>
+                    <td style="text-align:right;font-weight:700;" class="num ${valClass(r.alpha)}">${fmtPct(r.alpha)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        // Daily changes for this ETF
+        if (e.daily_changes && e.daily_changes.length) {
+          body += `
+            <div style="margin-bottom:16px;">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+                <div style="font-size:15px;font-weight:800;">最新持股變動</div>
+                <div class="muted num" style="font-size:11px;">${e.daily_changes.length} 筆</div>
+              </div>
+              ${e.daily_changes.slice(0, 12).map(c => {
+                const ai = actionInfo(c.type);
+                return `
+                  <div class="mover-detail-row" data-jump-stock="${esc(c.code)}">
+                    <div class="mover-detail-left">
+                      <span class="etf-code num">${esc(c.code)}</span>
+                      <span style="font-weight:700;font-size:13px;">${esc(c.name)}</span>
+                      <span class="badge ${ai.cls}">${ai.label}</span>
+                      <span class="num ${valClass(c.diff_shares)}" style="font-weight:700;font-size:12px;">${fmtLots(c.diff_shares, true)}</span>
+                    </div>
+                    <div class="mover-detail-right num ${valClass(c.diff_weight)}">${fmtPct(c.diff_weight)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // Holdings table + Futures integrated at the bottom
+        body += `
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <div>
+                <div style="font-size:15px;font-weight:800;">成分股明細</div>
+                <div class="muted num" style="font-size:11px;">共 ${e.holdings_count || holdings.length} 檔｜日期 ${esc(e.holdings_date || '--')}</div>
+              </div>
+              ${holdings.length > 15 ? `
+                <button class="btn btn-soft" id="btnToggleHoldings" type="button">
+                  ${state.showAllHoldings ? '收合前 15 大' : '展開全部 ' + holdings.length + ' 檔'}
+                </button>
+              ` : ''}
+            </div>
+            <table class="fixed-table">
+              <colgroup>
+                <col style="width:46%" />
+                <col style="width:28%" />
+                <col style="width:26%" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th style="text-align:left;">標的</th>
+                  <th style="text-align:right;">持有數量</th>
+                  <th style="text-align:right;">權重</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${shownHoldings.map(h => {
+                  const chg = chgMap[h.code];
+                  const ai = chg ? actionInfo(chg.type) : null;
+                  return `
+                    <tr data-jump-stock="${esc(h.code)}" style="cursor:pointer;">
+                      <td style="text-align:left;">
+                        <span style="color:var(--primary);font-weight:700;" class="num">${esc(h.code)}</span>
+                        <span style="font-weight:600;margin-left:4px;">${esc(h.name)}</span>
+                        ${ai ? `<span class="badge ${ai.cls}" style="margin-left:4px;font-size:10px;padding:1px 5px;">${ai.label}</span>` : ''}
+                      </td>
+                      <td style="text-align:right;" class="num">${fmtLots(h.shares)}</td>
+                      <td style="text-align:right;font-weight:700;" class="num">${fmtNum(h.weight, 2)}%</td>
+                    </tr>
+                  `;
+                }).join('')}
+                ${futures.map(f => `
+                  <tr style="background:#fffbeb;">
+                    <td style="text-align:left;">
+                      <span class="badge badge-amber" style="margin-right:4px;">期貨</span>
+                      <span style="font-weight:600;">${esc(f.name || f.code)}</span>
+                    </td>
+                    <td style="text-align:right;font-weight:700;" class="num">${fmtInt(f.shares)} 口</td>
+                    <td style="text-align:right;font-weight:800;color:var(--amber);" class="num">${fmtNum(f.weight, 2)}%</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        // Dividends
+        if (e.dividends && e.dividends.length) {
+          body += `
+            <div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">近期配息紀錄</div>
+              <table class="fixed-table">
+                <colgroup><col style="width:55%" /><col style="width:45%" /></colgroup>
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">除息日</th>
+                    <th style="text-align:right;">每單位配息</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${e.dividends.slice(0, 8).map(dv => `
+                    <tr>
+                      <td style="text-align:left;" class="num">${esc(dv.ex_date)}</td>
+                      <td style="text-align:right;font-weight:700;" class="num">${fmtNum(dv.amount, 3)} 元</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        document.getElementById('detailModalBody').innerHTML = body;
+        modal.classList.add('open');
+      }
+
+      // ---------------------------------------------------------
+      // Main Render & Event Delegation
+      // ---------------------------------------------------------
+      function render() {
+        if (!state.data) return;
+        const main = document.getElementById('appMain');
+        if (state.tab === 'overview') main.innerHTML = renderOverview();
+        else if (state.tab === 'aum') main.innerHTML = renderAum();
+        else if (state.tab === 'perf') main.innerHTML = renderPerf();
+        else if (state.tab === 'changes') main.innerHTML = renderChanges();
+        else if (state.tab === 'stocks') main.innerHTML = renderStocks();
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+
+        if (state.selectedEtfCode) renderDetailModal();
+      }
+
+      // Event Delegation on Main & Modals
+      document.addEventListener('click', (ev) => {
+        const nav = ev.target.closest('[data-tab]');
+        if (nav) {
+          state.tab = nav.dataset.tab;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+          return;
+        }
+
+        const diffStrip = ev.target.closest('#overviewDiffStrip');
+        if (diffStrip) {
+          state.tab = 'changes';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+          return;
+        }
+
+        const ovDiv = ev.target.closest('[data-ov-div]');
+        if (ovDiv) {
+          state.overviewDiv = ovDiv.dataset.ovDiv;
+          render();
+          return;
+        }
+
+        const aumP = ev.target.closest('[data-aum-p]');
+        if (aumP) {
+          state.aumPeriod = aumP.dataset.aumP;
+          render();
+          return;
+        }
+
+        const aumSub = ev.target.closest('[data-aum-sub]');
+        if (aumSub) {
+          state.aumSubTab = aumSub.dataset.aumSub;
+          render();
+          return;
+        }
+
+        const perfBasis = ev.target.closest('[data-perf-basis]');
+        if (perfBasis) {
+          state.perfBasis = perfBasis.dataset.perfBasis;
+          savePrefs();
+          render();
+          return;
+        }
+
+        const perfSub = ev.target.closest('[data-perf-sub]');
+        if (perfSub) {
+          state.perfSubTab = perfSub.dataset.perfSub;
+          render();
+          return;
+        }
+
+        const perfP = ev.target.closest('[data-perf-p]');
+        if (perfP) {
+          state.perfPeriod = perfP.dataset.perfP;
+          render();
+          return;
+        }
+
+        const perfCmp = ev.target.closest('[data-perf-cmp]');
+        if (perfCmp) {
+          state.perfCompare = perfCmp.dataset.perfCmp;
+          render();
+          return;
+        }
+
+        const matSort = ev.target.closest('[data-mat-sort]');
+        if (matSort) {
+          const k = matSort.dataset.matSort;
+          if (state.matrixSortKey === k) state.matrixSortAsc = !state.matrixSortAsc;
+          else { state.matrixSortKey = k; state.matrixSortAsc = (k === 'code'); }
+          render();
+          return;
+        }
+
+        const chgSub = ev.target.closest('[data-chg-sub]');
+        if (chgSub) {
+          state.changesSubTab = chgSub.dataset.chgSub;
+          render();
+          return;
+        }
+
+        const expMover = ev.target.closest('[data-expand-mover]');
+        if (expMover) {
+          state.expandedMovers[expMover.dataset.expandMover] = true;
+          render();
+          return;
+        }
+
+        const stkQuick = ev.target.closest('[data-stk-quick]');
+        if (stkQuick) {
+          state.stockSearch = stkQuick.dataset.stkQuick;
+          render();
+          return;
+        }
+
+        const jumpStock = ev.target.closest('[data-jump-stock]');
+        if (jumpStock) {
+          state.selectedEtfCode = null;
+          document.getElementById('detailModal').classList.remove('open');
+          state.stockSearch = jumpStock.dataset.jumpStock;
+          state.tab = 'stocks';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+          return;
+        }
+
+        const openEtf = ev.target.closest('[data-open-etf]');
+        if (openEtf) {
+          state.selectedEtfCode = openEtf.dataset.openEtf;
+          state.showAllHoldings = false;
+          renderDetailModal();
+          return;
+        }
+
+        if (ev.target.id === 'btnToggleHoldings') {
+          state.showAllHoldings = !state.showAllHoldings;
+          renderDetailModal();
+          return;
+        }
+      });
+
+      document.addEventListener('input', (ev) => {
+        if (ev.target.id === 'ovSearch') {
+          state.overviewSearch = ev.target.value;
+          const pos = ev.target.selectionStart;
+          render();
+          const inp = document.getElementById('ovSearch');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        } else if (ev.target.id === 'stkSearch') {
+          state.stockSearch = ev.target.value;
+          const pos = ev.target.selectionStart;
+          render();
+          const inp = document.getElementById('stkSearch');
+          if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        }
+      });
+
+      document.addEventListener('change', (ev) => {
+        if (ev.target.id === 'ovSort') {
+          state.overviewSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'stkSort') {
+          state.stockSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'chkTinyDiff') {
+          state.filterTinyDiff = ev.target.checked;
+          savePrefs();
+          render();
+        }
+      });
+
+      // Header Buttons & Modals
+      document.getElementById('btnFetchLatest').addEventListener('click', () => fetchRemoteData(true));
+      document.getElementById('btnImportFile').addEventListener('click', () => document.getElementById('fileInput').click());
+      document.getElementById('fileInput').addEventListener('change', (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            validateAndSetData(parsed, '本機匯入', true);
+            showToast('已匯入 ' + (parsed.etfs ? parsed.etfs.length : 0) + ' 檔 ETF 資料');
+          } catch (err) {
+            showToast('JSON 格式有誤：' + err.message);
+          }
+          ev.target.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      const pasteModal = document.getElementById('pasteModal');
+      document.getElementById('btnPasteJson').addEventListener('click', () => {
+        document.getElementById('pasteTextarea').value = '';
+        pasteModal.classList.add('open');
+      });
+      document.getElementById('btnClosePaste').addEventListener('click', () => pasteModal.classList.remove('open'));
+      document.getElementById('btnCancelPaste').addEventListener('click', () => pasteModal.classList.remove('open'));
+      document.getElementById('btnApplyPaste').addEventListener('click', () => {
+        try {
+          const raw = document.getElementById('pasteTextarea').value.trim();
+          const parsed = JSON.parse(raw);
+          validateAndSetData(parsed, '手動貼上', true);
+          pasteModal.classList.remove('open');
+          showToast('已套用 ' + parsed.etfs.length + ' 檔 ETF 資料');
+        } catch (err) {
+          showToast('貼上的內容不是有效的 JSON');
+        }
+      });
+
+      const detailModal = document.getElementById('detailModal');
+      document.getElementById('btnCloseDetail').addEventListener('click', () => {
+        state.selectedEtfCode = null;
+        detailModal.classList.remove('open');
+      });
+      detailModal.addEventListener('click', (ev) => {
+        if (ev.target === detailModal) {
+          state.selectedEtfCode = null;
+          detailModal.classList.remove('open');
+        }
+      });
+      pasteModal.addEventListener('click', (ev) => {
+        if (ev.target === pasteModal) pasteModal.classList.remove('open');
+      });
+
+      // Boot sequence: try ./etf_data.json -> fallback to localStorage -> fallback to built-in preview
+      async function init() {
+        let loaded = false;
+        const cachedRaw = safeGet(STORAGE_KEY);
+        if (cachedRaw) {
+          try {
+            const cachedObj = JSON.parse(cachedRaw);
+            validateAndSetData(cachedObj, '本機快取', false);
+            loaded = true;
+          } catch (e) {}
+        }
+        if (!loaded) {
+          validateAndSetData(FALLBACK_DATA, '預覽範例', false);
+        }
+        // Always attempt fetching latest ./etf_data.json in background
+        await fetchRemoteData(false);
+      }
+
+      // Register Service Worker safely
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').then((reg) => {
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  nw.postMessage({ type: 'SKIP_WAITING' });
+                }
+              });
+            });
+          }).catch(() => {});
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
