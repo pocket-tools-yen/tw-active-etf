@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tw-active-etf-v2.5.3';
+const CACHE_NAME = 'tw-active-etf-v2.5.4';
 const APP_SHELL = [
   './',
   './index.html',

@@ -117,7 +117,10 @@
       border: 1px solid #dbeafe;
       padding: 4px 10px;
       border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
     }
+    .status-pill:active { transform: scale(0.97); }
     .status-pill.preview {
       color: var(--amber);
       background: var(--amber-bg);
@@ -784,19 +787,11 @@
       <div class="title-row">
         <div class="title-group">
           <h1 class="app-title">全台股主動ETF總覽</h1>
-          <span class="ver-pill">v2.5.3</span>
+          <span class="ver-pill">v2.5.4</span>
         </div>
-        <div id="statusPill" class="status-pill num">載入中...</div>
+        <div id="statusPill" class="status-pill num" title="點擊重新同步最新資料">載入中...</div>
       </div>
-      <div class="meta-row">
-        <div class="action-btns">
-          <button class="btn btn-primary" id="btnFetchLatest" type="button">重新抓取</button>
-          <button class="btn" id="btnImportFile" type="button">匯入 JSON</button>
-          <button class="btn btn-soft" id="btnPasteJson" type="button">貼上 JSON</button>
-          <input type="file" id="fileInput" accept=".json,application/json" style="display:none" />
-        </div>
-        <div id="genTimeText" class="muted num" style="font-size:11px;"></div>
-      </div>
+
     </div>
   </header>
 
@@ -1190,11 +1185,11 @@
         if (d._isPreview) {
           pill.className = 'status-pill preview num';
           pill.textContent = '預覽範例｜' + cnt + ' 檔';
-          gen.textContent = '請匯入 etf_data.json 或部署自動更新';
+          if (gen) gen.textContent = '請部署自動更新';
         } else {
           pill.className = 'status-pill num';
           pill.textContent = dateStr + '｜' + cnt + ' 檔';
-          gen.textContent = (sourceLabel ? sourceLabel + '｜' : '') + (d.generated_at || '');
+          if (gen) gen.textContent = (sourceLabel ? sourceLabel + '｜' : '') + (d.generated_at || '');
         }
       }
 
@@ -2408,31 +2403,43 @@
         }
       });
 
-      // Header Buttons & Modals
-      document.getElementById('btnFetchLatest').addEventListener('click', () => fetchRemoteData(true));
-      document.getElementById('btnImportFile').addEventListener('click', () => document.getElementById('fileInput').click());
-      document.getElementById('fileInput').addEventListener('change', (ev) => {
-        const file = ev.target.files && ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            validateAndSetData(parsed, '本機匯入', true);
-            showToast('已匯入 ' + (parsed.etfs ? parsed.etfs.length : 0) + ' 檔 ETF 資料');
-          } catch (err) {
-            showToast('JSON 格式有誤：' + err.message);
-          }
-          ev.target.value = '';
-        };
-        reader.readAsText(file, 'utf-8');
-      });
+      // Header Status Pill (tap to refresh) & Safe Optional Button Bindings
+      const statusPillEl = document.getElementById('statusPill');
+      if (statusPillEl) statusPillEl.addEventListener('click', () => fetchRemoteData(true));
+
+      const btnFetchLatest = document.getElementById('btnFetchLatest');
+      if (btnFetchLatest) btnFetchLatest.addEventListener('click', () => fetchRemoteData(true));
+
+      const btnImportFile = document.getElementById('btnImportFile');
+      const fileInputEl = document.getElementById('fileInput');
+      if (btnImportFile && fileInputEl) {
+        btnImportFile.addEventListener('click', () => fileInputEl.click());
+        fileInputEl.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              validateAndSetData(parsed, '本機匯入', true);
+              showToast('已匯入 ' + (parsed.etfs ? parsed.etfs.length : 0) + ' 檔 ETF 資料');
+            } catch (err) {
+              showToast('JSON 格式有誤：' + err.message);
+            }
+            ev.target.value = '';
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
 
       const pasteModal = document.getElementById('pasteModal');
-      document.getElementById('btnPasteJson').addEventListener('click', () => {
-        document.getElementById('pasteTextarea').value = '';
-        pasteModal.classList.add('open');
-      });
+      const btnPasteJson = document.getElementById('btnPasteJson');
+      if (btnPasteJson && pasteModal) {
+        btnPasteJson.addEventListener('click', () => {
+          document.getElementById('pasteTextarea').value = '';
+          pasteModal.classList.add('open');
+        });
+      }
       document.getElementById('btnClosePaste').addEventListener('click', () => pasteModal.classList.remove('open'));
       document.getElementById('btnCancelPaste').addEventListener('click', () => pasteModal.classList.remove('open'));
       document.getElementById('btnApplyPaste').addEventListener('click', () => {
