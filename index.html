@@ -787,7 +787,7 @@
       <div class="title-row">
         <div class="title-group">
           <h1 class="app-title">全台股主動ETF總覽</h1>
-          <span class="ver-pill">v2.5.4</span>
+          <span class="ver-pill">v2.5.5</span>
         </div>
         <div id="statusPill" class="status-pill num" title="點擊重新同步最新資料">載入中...</div>
       </div>
@@ -1219,9 +1219,9 @@
         const diff = d.diff_meta || {};
         const mv = d.market_movers || {};
 
-        const bmClose = state.perfBasis === 'tr' ? bm.tr_close : bm.price_close;
-        const bm1d = state.perfBasis === 'tr' ? (bm.tr && bm.tr['1d']) : (bm.price && bm.price['1d']);
-        const bmTitle = state.perfBasis === 'tr' ? '加權報酬指數' : '加權股價指數';
+        const bmClose = bm.price_close != null ? bm.price_close : bm.tr_close;
+        const bm1d = (bm.price && bm.price['1d'] != null) ? bm.price['1d'] : (bm.tr && bm.tr['1d']);
+        const bmTitle = '台灣加權指數';
 
         let html = '';
 
