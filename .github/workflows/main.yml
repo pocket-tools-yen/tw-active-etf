@@ -1,0 +1,36 @@
+name: Daily ETF Data Update
+
+on:
+  schedule:
+    # UTC 12:30 = 台灣時間週一至週五 20:30
+    - cron: '30 12 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得最新檔案
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安裝爬蟲所需套件
+        run: pip install requests beautifulsoup4 lxml pandas
+
+      - name: 執行爬蟲更新數據
+        run: python fetch_all_etfs.py
+
+      - name: 儲存更新後的 JSON 與歷史快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add etf_data.json history_base.json history/
+          git diff --staged --quiet || git commit -m "chore: update ETF data $(TZ='Asia/Taipei' date +'%Y-%m-%d')"
+          git push
