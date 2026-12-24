@@ -1,4 +1,3 @@
-
 import requests
 import json
 import re
@@ -97,6 +96,15 @@ def find_on_or_before(sorted_dates, target_iso):
             break
     return ans
 
+def find_strictly_before(sorted_dates, target_iso):
+    ans = None
+    for d in sorted_dates:
+        if d < target_iso:
+            ans = d
+        else:
+            break
+    return ans
+
 def find_on_or_after(sorted_dates, target_iso):
     for d in sorted_dates:
         if d >= target_iso:
@@ -142,7 +150,7 @@ def save_history_base(base):
         json.dump(base, f, ensure_ascii=False, indent=2)
 
 # ==========================================
-# 1. 證交所名單與行情（含單日單位數增減 d）
+# 1. 證交所名單與行情（含單日單位數增減 d ＋ 盤後官方收盤價）
 # ==========================================
 def sync_etf_registry(sess):
     etf_list = [(c, v[0], v[1], v[2]) for c, v in BASE_ETF_MAP.items()]
@@ -197,9 +205,58 @@ def fetch_twse_market(sess, codes):
             c = str(row.get("Code", "")).strip()
             if c in market:
                 market[c]["volume_shares"] = safe_float(row.get("TradeVolume"))
+                close_p = safe_float(row.get("ClosingPrice"))
+                if close_p is not None:
+                    market[c]["close_price"] = close_p
                 if market[c].get("price") is None:
-                    market[c]["price"] = safe_float(row.get("ClosingPrice"))
+                    market[c]["price"] = close_p
     return market
+
+def resolve_settled_market(mkt, nav_hist, benchmark_end_iso):
+    """
+    鎖定「最後一個已收盤交易日（benchmark_end_iso）」的官方結算口徑：
+    - 若 MIS 介面已換日（market_date > benchmark_end_iso，例如隔日早上 08:45 後或盤中執行）：
+      * MIS 的 units(c) 與 units_diff_1d(d) 為昨日最新申贖後已發行單位數
+      * MIS 的 prev_nav(h) 為昨日官方結算淨值（整天盤中不跳動）；絕不使用今日盤中預估淨值 nav(f)
+      * 收盤市價優先採用 STOCK_DAY_ALL 盤後官方收盤價 close_price
+      * 前前日結算淨值取自 MoneyDJ 歷史淨值 nav_hist（嚴格早於 benchmark_end_iso 之最新交易日）
+    - 若為當日盤後執行（market_date <= benchmark_end_iso）：
+      * 沿用當日收盤市價與淨值
+    """
+    res = dict(mkt or {})
+    nav_dates = sorted((nav_hist or {}).keys())
+    m_date = res.get("market_date", "")
+    is_next_day_rollover = bool(m_date and benchmark_end_iso and m_date > benchmark_end_iso)
+
+    settled_date = benchmark_end_iso or m_date or (nav_dates[-1] if nav_dates else "")
+    prev_nav_date = find_strictly_before(nav_dates, settled_date) if settled_date else None
+    hist_curr_nav = nav_hist.get(settled_date) if settled_date else None
+    hist_prev_nav = nav_hist.get(prev_nav_date) if prev_nav_date else None
+
+    if is_next_day_rollover:
+        settled_nav = res.get("prev_nav") or hist_curr_nav
+        settled_prev_nav = hist_prev_nav
+        settled_price = res.get("close_price") if res.get("close_price") is not None else res.get("price")
+    else:
+        settled_nav = hist_curr_nav or res.get("nav") or res.get("prev_nav")
+        settled_prev_nav = hist_prev_nav or res.get("prev_nav")
+        settled_price = res.get("close_price") if res.get("close_price") is not None else res.get("price")
+
+    units = res.get("units")
+    res["market_date"] = settled_date
+    res["prev_settled_date"] = prev_nav_date or ""
+    res["price"] = settled_price
+    res["nav"] = settled_nav
+    res["prev_nav"] = settled_prev_nav
+    res["nav_chg_pct"] = (
+        round((settled_nav - settled_prev_nav) / settled_prev_nav * 100.0, 2)
+        if (settled_nav and settled_prev_nav) else None
+    )
+    if settled_price is not None and settled_nav:
+        res["prem_disc_pct"] = round((settled_price - settled_nav) / settled_nav * 100.0, 2)
+    if units and settled_nav:
+        res["aum_billion"] = round((units * settled_nav) / 1e8, 2)
+    return res
 
 # ==========================================
 # 2. 官方台灣加權指數（含息 MFI94U ＋ 不含息 FMTQIK）
@@ -617,7 +674,6 @@ def build_tr_nav_series(nav_map, div_map):
     cum_factor = 1.0
     for i in range(1, len(sdates)):
         d_prev, d_curr = sdates[i - 1], sdates[i]
-        # 累計落在 (d_prev, d_curr] 區間內的除息金額
         div_sum = sum(amt for ex_d, amt in div_map.items() if d_prev < ex_d <= d_curr)
         if div_sum > 0:
             prev_nav = nav_map[d_prev]
@@ -665,7 +721,6 @@ def calc_series_returns(series_map, end_iso, listing_iso="", is_benchmark=False)
         if base_d and series_map.get(base_d):
             out[key] = round((end_val / series_map[base_d] - 1.0) * 100.0, 2)
 
-    # 統一「掛牌來」起算日
     used_base = ""
     if not is_benchmark:
         base_d = find_on_or_after(sdates, listing_iso) if listing_iso else sdates[0]
@@ -682,16 +737,15 @@ def calc_series_returns(series_map, end_iso, listing_iso="", is_benchmark=False)
     return out, used_base
 
 def calc_aum_attribution(mkt, tdcc_map, nav_map, listing_iso=""):
-    """兩分法零殘差歸因（1d 來自 MIS；1w~ytd 來自 TDCC 掛牌後逐週累加＋最新 MIS）"""
+    """兩分法零殘差歸因（1d 鎖定已結算交易日；1w~ytd 來自 TDCC 掛牌後逐週累加＋最新已結算）"""
     attr = {}
     nav_dates = sorted(nav_map.keys())
-    # 僅納入掛牌日當週（含）以後的集保資料
     cutoff_tdcc = (date.fromisoformat(listing_iso) - timedelta(days=2)).isoformat() if listing_iso else ""
     tdcc_dates = sorted([d for d in (tdcc_map or {}).keys() if (not cutoff_tdcc or d >= cutoff_tdcc)])
     latest_tdcc_date = tdcc_dates[-1] if tdcc_dates else ""
     latest_holders = tdcc_map[latest_tdcc_date]["holders"] if latest_tdcc_date else None
 
-    # A. 單日（MIS 零殘差）
+    # A. 單日（鎖定最後一個已收盤交易日之零殘差歸因）
     u_curr, u_diff = mkt.get("units"), mkt.get("units_diff_1d")
     n_curr, n_prev = mkt.get("nav"), mkt.get("prev_nav")
     m_date = mkt.get("market_date") or (nav_dates[-1] if nav_dates else "")
@@ -703,7 +757,7 @@ def calc_aum_attribution(mkt, tdcc_map, nav_map, listing_iso=""):
         nav_c = (u_prev * (n_curr - n_prev)) / 1e8
         flow_c = (u_diff * n_curr) / 1e8
         tot_c = end_aum - start_aum
-        prev_d = nav_dates[-2] if (len(nav_dates) >= 2 and nav_dates[-1] == m_date) else (nav_dates[-1] if nav_dates else "")
+        prev_d = mkt.get("prev_settled_date") or find_strictly_before(nav_dates, m_date) or ""
         attr["1d"] = {
             "start_date": prev_d, "end_date": m_date,
             "start_aum": round(start_aum, 2), "end_aum": round(end_aum, 2),
@@ -712,14 +766,16 @@ def calc_aum_attribution(mkt, tdcc_map, nav_map, listing_iso=""):
             "nav_contrib": round(nav_c, 2), "flow_contrib": round(flow_c, 2),
             "units_chg": int(round(u_diff)),
             "holders_start": None, "holders_end": latest_holders, "holders_chg": None,
-            "partial": False, "source": "twse_mis",
+            "partial": False, "source": "twse_mis_settled",
         }
     else:
         attr["1d"] = None
 
-    # B. 多區間真實時間軸（TDCC 週五＋最新 MIS）
+    # B. 多區間真實時間軸（TDCC 週五＋最新已結算日）
     timeline = []
     for d_iso in tdcc_dates:
+        if m_date and d_iso > m_date:
+            continue
         rec = tdcc_map[d_iso]
         u, h = rec.get("units"), rec.get("holders")
         nav_d = find_on_or_before(nav_dates, d_iso)
@@ -730,6 +786,9 @@ def calc_aum_attribution(mkt, tdcc_map, nav_map, listing_iso=""):
     if u_curr and n_curr and m_date:
         if not timeline or m_date > timeline[-1]["date"]:
             timeline.append({"date": m_date, "units": float(u_curr), "nav": float(n_curr), "holders": latest_holders})
+        elif m_date == timeline[-1]["date"]:
+            timeline[-1]["units"] = float(u_curr)
+            timeline[-1]["nav"] = float(n_curr)
 
     if len(timeline) < 2:
         for pk in ("1w", "1m", "3m", "6m", "ytd"):
@@ -786,7 +845,7 @@ def calc_aum_attribution(mkt, tdcc_map, nav_map, listing_iso=""):
             "holders_start": h0, "holders_end": h1,
             "holders_chg": (h1 - h0) if (h0 is not None and h1 is not None) else None,
             "partial": partial, "weeks_span": idx1 - idx0,
-            "source": "tdcc_weekly+mis",
+            "source": "tdcc_weekly+mis_settled",
         }
 
     return attr, latest_holders, latest_tdcc_date
@@ -891,7 +950,7 @@ def main():
     etf_list = sync_etf_registry(sess)
     codes = [x[0] for x in etf_list]
 
-    print(f"🚀 啟動主動式台股 ETF 戰情後端 v2.4（統一掛牌日口徑｜共 {len(etf_list)} 檔）")
+    print(f"🚀 啟動主動式台股 ETF 戰情後端 v2.5（鎖定盤後官方結算口徑｜共 {len(etf_list)} 檔）")
     market_map = fetch_twse_market(sess, codes)
     tr_index_map, price_index_map = sync_taiex_benchmarks(sess, base)
 
@@ -950,11 +1009,13 @@ def main():
     ok_holdings = ok_perf = ok_aum = 0
 
     for code, name, issuer, div_freq in etf_list:
-        mkt = market_map.get(code, {})
         mdj = mdj_cache[code]
         stocks, futures = mdj["stocks"], mdj["futures"]
         basic, perf_mdj, nav_hist, div_map = mdj["basic"], mdj["perf_mdj"], mdj["nav_hist"], mdj["div_map"]
         listing_iso = mdj["listing_iso"]
+
+        # 鎖定最後一個已收盤交易日之官方結算口徑，避免 09:00 後抓到盤中跳動價
+        mkt = resolve_settled_market(market_map.get(code, {}), nav_hist, benchmark_end_iso)
 
         if mdj["status"] == "ok": ok_holdings += 1
 
@@ -964,7 +1025,7 @@ def main():
         cash_w = round(max(0.0, 100.0 - stock_w), 2)
 
         aum = mkt.get("aum_billion")
-        aum_source = "twse_mis"
+        aum_source = "twse_mis_settled"
         if aum is None and basic.get("aum_billion_mdj") is not None:
             aum = basic["aum_billion_mdj"]
             aum_source = "moneydj"
@@ -984,7 +1045,7 @@ def main():
         for k in ("1d", "1w", "1m", "3m", "6m", "1y"):
             perf_tr[k] = perf_mdj.get(k) if perf_mdj.get(k) is not None else tr_calc.get(k)
         perf_tr["listing"] = tr_calc.get("listing")
-        perf_tr["inception"] = tr_calc.get("listing")  # 向下相容舊鍵名，一律為掛牌來口徑
+        perf_tr["inception"] = tr_calc.get("listing")
 
         perf_pr = {k: pr_calc.get(k) for k in ("1d", "1w", "1m", "3m", "6m", "1y", "listing")}
         perf_pr["inception"] = pr_calc.get("listing")
@@ -1021,8 +1082,8 @@ def main():
             "aum_attribution": aum_attr,
             "market_date": mkt.get("market_date", ""),
             "market_time": mkt.get("market_time", ""),
-            "inception_date": basic["inception_date"],  # 純基本資料標記
-            "listing_date": eff_list_iso,               # 全站統一運算基準日
+            "inception_date": basic["inception_date"],
+            "listing_date": eff_list_iso,
             "mgmt_fee": basic["mgmt_fee"],
             "custodian_fee": basic["custodian_fee"],
             "dividend_freq": basic["dividend_freq"],
@@ -1032,7 +1093,7 @@ def main():
             "perf": perf_tr,
             "perf_price": perf_pr,
             "benchmark_listing": bm_listing_obj,
-            "benchmark_inception": bm_listing_obj,      # 向下相容別名
+            "benchmark_inception": bm_listing_obj,
             "holdings_date": mdj["h_date"],
             "holdings_count": len(stocks),
             "stock_weight": stock_w,
@@ -1102,8 +1163,8 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     print("\n" + "=" * 66)
-    print(f"✅ v2.4 執行完成（耗時 {time.time() - t0:.1f} 秒）｜已產出 {OUTPUT_FILE}")
-    print(f"   總規模：{total_aum:,.2f} 億 | 總受益人數：{total_holders:,} 人 | 持股完整：{ok_holdings}/{len(records)}")
+    print(f"✅ v2.5 執行完成（耗時 {time.time() - t0:.1f} 秒）｜已產出 {OUTPUT_FILE}")
+    print(f"   結算基準日：{benchmark_end_iso} | 總規模：{total_aum:,.2f} 億 | 總受益人數：{total_holders:,} 人 | 持股完整：{ok_holdings}/{len(records)}")
     print("-" * 66)
     for sample_code in ("00406A", "00981A"):
         rec = next((x for x in records if x["code"] == sample_code), None)
