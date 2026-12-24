@@ -320,6 +320,57 @@
     }
     .input:focus, .select:focus { border-color: var(--primary); }
     .input-grow { flex: 1; min-width: 160px; }
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+    .sort-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sort-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .sort-dir-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
+    .sort-dir-btn:active { transform: scale(0.97); }
+    .sort-dir-btn.asc {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
 
     /* Summary Strip */
     .diff-strip {
@@ -787,7 +838,7 @@
       <div class="title-row">
         <div class="title-group">
           <h1 class="app-title">全台股主動ETF總覽</h1>
-          <span class="ver-pill">v2.5.5</span>
+          <span class="ver-pill">v2.5.6</span>
         </div>
         <div id="statusPill" class="status-pill num" title="點擊重新同步最新資料">載入中...</div>
       </div>
@@ -1026,18 +1077,32 @@
         overviewSearch: '',
         overviewDiv: 'ALL',
         overviewSort: 'aum',
+        overviewSortDir: 'desc',
         aumPeriod: '1m',
         aumSubTab: 'etfs', // 'etfs' | 'issuers'
+        aumEtfSort: 'flow_contrib', // 'flow_contrib' | 'total_chg' | 'aum_chg_pct' | 'aum_billion' | 'nav_contrib' | 'holders_chg'
+        aumEtfDir: 'desc',
+        aumIssuerSort: 'aum', // 'aum' | 'totalChg' | 'flowChg' | 'navChg' | 'count'
+        aumIssuerDir: 'desc',
         perfSubTab: 'rank', // 'rank' | 'table' | 'issuer'
         perfPeriod: 'listing',
         perfCompare: 'bench', // 'bench' | 'peer'
+        perfRankSort: 'val', // 'val' | 'alpha'
+        perfRankDir: 'desc',
+        perfIssuerSort: 'avg', // 'avg' | 'count'
+        perfIssuerDir: 'desc',
         matrixSortKey: 'listing',
         matrixSortAsc: false,
         changesSubTab: 'bought', // 'bought' | 'sold' | 'new' | 'out'
+        changesMoverSort: 'count', // 'count' | 'net_shares'
+        changesMoverDir: 'desc',
+        changesPosSort: 'weight', // 'weight' | 'shares'
+        changesPosDir: 'desc',
         filterTinyDiff: false,
         expandedMovers: {},
         stockSearch: '',
-        stockSort: 'count', // 'count' | 'value' | 'weight'
+        stockSort: 'count', // 'count' | 'value' | 'weight' | 'max_weight' | 'shares'
+        stockSortDir: 'desc',
         selectedEtfCode: null,
         showAllHoldings: false
       };
@@ -1107,6 +1172,18 @@
       function valClass(v) {
         if (v == null || isNaN(v) || Number(v) === 0) return 'muted';
         return Number(v) > 0 ? 'up' : 'down';
+      }
+      function cmpNullable(a, b, dir = 'desc') {
+        const aNull = (a == null || isNaN(a));
+        const bNull = (b == null || isNaN(b));
+        if (aNull && bNull) return 0;
+        if (aNull) return 1;
+        if (bNull) return -1;
+        return dir === 'asc' ? Number(a) - Number(b) : Number(b) - Number(a);
+      }
+      function renderSortDirBtn(key, dir) {
+        const isAsc = dir === 'asc';
+        return `<button class="sort-dir-btn ${isAsc ? 'asc' : ''}" data-sort-dir="${key}" type="button" title="切換高低排序">${isAsc ? '↑ 低→高' : '↓ 高→低'}</button>`;
       }
       function actionInfo(type) {
         if (type === 'NEW') return { label: '新增', cls: 'badge-up' };
@@ -1277,13 +1354,16 @@
           <div class="card" style="padding:12px;">
             <div class="filter-row" style="margin-bottom:8px;">
               <input class="input input-grow" id="ovSearch" type="search" placeholder="搜尋代號、名稱或投信..." value="${esc(state.overviewSearch)}" />
-              <select class="select" id="ovSort">
-                <option value="aum" ${state.overviewSort === 'aum' ? 'selected' : ''}>依規模排序</option>
-                <option value="1d" ${state.overviewSort === '1d' ? 'selected' : ''}>依單日報酬</option>
-                <option value="listing" ${state.overviewSort === 'listing' ? 'selected' : ''}>依掛牌以來</option>
-                <option value="holders" ${state.overviewSort === 'holders' ? 'selected' : ''}>依受益人數</option>
-                <option value="prem" ${state.overviewSort === 'prem' ? 'selected' : ''}>依折溢價</option>
-              </select>
+              <div class="sort-group">
+                <select class="select" id="ovSort">
+                  <option value="aum" ${state.overviewSort === 'aum' ? 'selected' : ''}>依規模排序</option>
+                  <option value="1d" ${state.overviewSort === '1d' ? 'selected' : ''}>依單日報酬</option>
+                  <option value="listing" ${state.overviewSort === 'listing' ? 'selected' : ''}>依掛牌以來</option>
+                  <option value="holders" ${state.overviewSort === 'holders' ? 'selected' : ''}>依受益人數</option>
+                  <option value="prem" ${state.overviewSort === 'prem' ? 'selected' : ''}>依折溢價</option>
+                </select>
+                ${renderSortDirBtn('overviewSortDir', state.overviewSortDir)}
+              </div>
             </div>
             <div class="pill-scroll">
               ${divOptions.map(opt => `
@@ -1305,12 +1385,13 @@
             || (e.issuer || '').toLowerCase().includes(q);
         });
 
+        const ovDir = state.overviewSortDir;
         list.sort((a, b) => {
-          if (state.overviewSort === 'aum') return (b.aum_billion || 0) - (a.aum_billion || 0);
-          if (state.overviewSort === 'holders') return (b.holders || 0) - (a.holders || 0);
-          if (state.overviewSort === 'prem') return (b.prem_disc_pct ?? -999) - (a.prem_disc_pct ?? -999);
-          if (state.overviewSort === '1d') return (getEtfPerf(b, '1d') ?? -999) - (getEtfPerf(a, '1d') ?? -999);
-          if (state.overviewSort === 'listing') return (getEtfPerf(b, 'listing') ?? -999) - (getEtfPerf(a, 'listing') ?? -999);
+          if (state.overviewSort === 'aum') return cmpNullable(a.aum_billion, b.aum_billion, ovDir);
+          if (state.overviewSort === 'holders') return cmpNullable(a.holders, b.holders, ovDir);
+          if (state.overviewSort === 'prem') return cmpNullable(a.prem_disc_pct, b.prem_disc_pct, ovDir);
+          if (state.overviewSort === '1d') return cmpNullable(getEtfPerf(a, '1d'), getEtfPerf(b, '1d'), ovDir);
+          if (state.overviewSort === 'listing') return cmpNullable(getEtfPerf(a, 'listing'), getEtfPerf(b, 'listing'), ovDir);
           return 0;
         });
 
@@ -1453,7 +1534,28 @@
               g.navChg += Number(att.nav_contrib || 0);
             }
           });
-          const rows = Object.values(map).sort((a, b) => b.aum - a.aum);
+          const issKey = state.aumIssuerSort;
+          const issDir = state.aumIssuerDir;
+          const rows = Object.values(map).sort((a, b) => {
+            const c = cmpNullable(a[issKey], b[issKey], issDir);
+            if (c !== 0) return c;
+            return cmpNullable(a.aum, b.aum, 'desc');
+          });
+          html += `
+            <div class="sort-strip">
+              <span class="sort-label">投信排序（${rows.length} 家）</span>
+              <div class="sort-group">
+                <select class="select" id="aumIssuerSort">
+                  <option value="aum" ${issKey === 'aum' ? 'selected' : ''}>依總規模</option>
+                  <option value="totalChg" ${issKey === 'totalChg' ? 'selected' : ''}>依規模總增減</option>
+                  <option value="flowChg" ${issKey === 'flowChg' ? 'selected' : ''}>依單位數增減</option>
+                  <option value="navChg" ${issKey === 'navChg' ? 'selected' : ''}>依淨值增減</option>
+                  <option value="count" ${issKey === 'count' ? 'selected' : ''}>依旗下檔數</option>
+                </select>
+                ${renderSortDirBtn('aumIssuerDir', issDir)}
+              </div>
+            </div>
+          `;
           rows.forEach((r, idx) => {
             const share = (r.aum / totalMarketAum) * 100;
             html += `
@@ -1492,12 +1594,36 @@
           return html;
         }
 
-        // Single ETF AUM list sorted by total_chg desc (or aum)
+        // Single ETF AUM list with user-selected sort
+        const aumKey = state.aumEtfSort;
+        const aumDir = state.aumEtfDir;
         const sorted = [...d.etfs].sort((a, b) => {
+          if (aumKey === 'aum_billion') return cmpNullable(a.aum_billion, b.aum_billion, aumDir);
           const aa = a.aum_attribution && a.aum_attribution[p];
           const bb = b.aum_attribution && b.aum_attribution[p];
-          return ((bb && bb.total_chg) ?? -99999) - ((aa && aa.total_chg) ?? -99999);
+          const va = aa ? aa[aumKey] : null;
+          const vb = bb ? bb[aumKey] : null;
+          const c = cmpNullable(va, vb, aumDir);
+          if (c !== 0) return c;
+          return cmpNullable(a.aum_billion, b.aum_billion, 'desc');
         });
+
+        html += `
+          <div class="sort-strip">
+            <span class="sort-label">單檔排序（${sorted.length} 檔）</span>
+            <div class="sort-group">
+              <select class="select" id="aumEtfSort">
+                <option value="flow_contrib" ${aumKey === 'flow_contrib' ? 'selected' : ''}>依單位數增減</option>
+                <option value="total_chg" ${aumKey === 'total_chg' ? 'selected' : ''}>依規模總增減</option>
+                <option value="aum_chg_pct" ${aumKey === 'aum_chg_pct' ? 'selected' : ''}>依規模增減%</option>
+                <option value="aum_billion" ${aumKey === 'aum_billion' ? 'selected' : ''}>依最新規模</option>
+                <option value="nav_contrib" ${aumKey === 'nav_contrib' ? 'selected' : ''}>依淨值增減</option>
+                <option value="holders_chg" ${aumKey === 'holders_chg' ? 'selected' : ''}>依受益人增減</option>
+              </select>
+              ${renderSortDirBtn('aumEtfDir', aumDir)}
+            </div>
+          </div>
+        `;
 
         sorted.forEach(e => {
           const att = e.aum_attribution && e.aum_attribution[p];
@@ -1570,7 +1696,7 @@
           const validEtfs = d.etfs.map(e => {
             const val = getEtfPerf(e, p);
             const bench = getBenchPerf(e, p);
-            return { etf: e, val, bench };
+            return { etf: e, val, bench, alpha: null };
           }).filter(x => x.val != null);
 
           const peerAvg = validEtfs.length
@@ -1582,12 +1708,19 @@
           validEtfs.forEach(x => {
             const base = state.perfCompare === 'bench' ? x.bench : peerAvg;
             if (base != null) {
+              x.alpha = x.val - base;
               cmpCnt++;
               if (x.val > base) winCnt++;
             }
           });
 
-          validEtfs.sort((a, b) => b.val - a.val);
+          const prKey = state.perfRankSort;
+          const prDir = state.perfRankDir;
+          validEtfs.sort((a, b) => {
+            const c = cmpNullable(a[prKey], b[prKey], prDir);
+            if (c !== 0) return c;
+            return cmpNullable(a.val, b.val, prDir);
+          });
           const benchCommon = p !== 'listing' ? getBenchPerf(null, p) : null;
 
           html += `
@@ -1597,7 +1730,7 @@
                   <button class="pill-btn ${p === pk ? 'active' : ''}" data-perf-p="${pk}" type="button">${PERIOD_LABELS[pk]}</button>
                 `).join('')}
               </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                 <div class="seg-bar" style="min-width:220px;">
                   <button class="seg-btn ${state.perfCompare === 'bench' ? 'active' : ''}" data-perf-cmp="bench" type="button">對照加權指數</button>
                   <button class="seg-btn ${state.perfCompare === 'peer' ? 'active' : ''}" data-perf-cmp="peer" type="button">對照同業平均</button>
@@ -1610,9 +1743,18 @@
                       ? `<span class="badge badge-gray num">平均 ${fmtPct(peerAvg)}</span>` : '')}
                 </div>
               </div>
+              <div class="sort-bar" style="margin-top:8px;margin-bottom:4px;">
+                <span class="sort-label">排行排序</span>
+                <div class="sort-group">
+                  <select class="select" id="perfRankSort">
+                    <option value="val" ${prKey === 'val' ? 'selected' : ''}>依報酬率</option>
+                    <option value="alpha" ${prKey === 'alpha' ? 'selected' : ''}>依超額報酬</option>
+                  </select>
+                  ${renderSortDirBtn('perfRankDir', prDir)}
+                </div>
+              </div>
               ${!validEtfs.length ? `<div class="empty-state">此區間尚無足夠績效紀錄</div>` : validEtfs.map((x, idx) => {
-                const base = state.perfCompare === 'bench' ? x.bench : peerAvg;
-                const alpha = base != null ? x.val - base : null;
+                const alpha = x.alpha;
                 return `
                   <div class="rank-item" data-open-etf="${esc(x.etf.code)}">
                     <div class="rank-top">
@@ -1701,13 +1843,21 @@
           const bench = getBenchPerf(e, p);
           groups[iss].items.push({ etf: e, val, alpha: (val != null && bench != null) ? val - bench : null });
         });
+        const piKey = state.perfIssuerSort;
+        const piDir = state.perfIssuerDir;
         const list = Object.values(groups).map(g => {
           const valid = g.items.filter(x => x.val != null);
           const avg = valid.length ? valid.reduce((s, x) => s + x.val, 0) / valid.length : null;
           g.avg = avg;
-          g.items.sort((a, b) => (b.val ?? -999) - (a.val ?? -999));
+          g.count = g.items.length;
+          const innerDir = piKey === 'avg' ? piDir : 'desc';
+          g.items.sort((a, b) => cmpNullable(a.val, b.val, innerDir));
           return g;
-        }).sort((a, b) => (b.avg ?? -999) - (a.avg ?? -999));
+        }).sort((a, b) => {
+          const c = cmpNullable(a[piKey], b[piKey], piDir);
+          if (c !== 0) return c;
+          return cmpNullable(a.avg, b.avg, 'desc');
+        });
 
         html += `
           <div class="card" style="padding:12px;">
@@ -1715,6 +1865,16 @@
               ${periods.map(pk => `
                 <button class="pill-btn ${p === pk ? 'active' : ''}" data-perf-p="${pk}" type="button">${PERIOD_LABELS[pk]}</button>
               `).join('')}
+            </div>
+            <div class="sort-bar">
+              <span class="sort-label">投信排序（${list.length} 家）</span>
+              <div class="sort-group">
+                <select class="select" id="perfIssuerSort">
+                  <option value="avg" ${piKey === 'avg' ? 'selected' : ''}>依平均報酬</option>
+                  <option value="count" ${piKey === 'count' ? 'selected' : ''}>依旗下檔數</option>
+                </select>
+                ${renderSortDirBtn('perfIssuerDir', piDir)}
+              </div>
             </div>
           </div>
         `;
@@ -1775,6 +1935,31 @@
               <button class="seg-btn ${state.changesSubTab === 'new' ? 'active' : ''}" data-chg-sub="new" type="button">新增持股</button>
               <button class="seg-btn ${state.changesSubTab === 'out' ? 'active' : ''}" data-chg-sub="out" type="button">出清持股</button>
             </div>
+            ${diff.has_diff ? (
+              (state.changesSubTab === 'bought' || state.changesSubTab === 'sold') ? `
+                <div class="sort-bar">
+                  <span class="sort-label">排行排序</span>
+                  <div class="sort-group">
+                    <select class="select" id="chgMoverSort">
+                      <option value="count" ${state.changesMoverSort === 'count' ? 'selected' : ''}>${state.changesSubTab === 'bought' ? '依加碼檔數' : '依減碼檔數'}</option>
+                      <option value="net_shares" ${state.changesMoverSort === 'net_shares' ? 'selected' : ''}>${state.changesSubTab === 'bought' ? '依淨買超張數' : '依淨賣超張數'}</option>
+                    </select>
+                    ${renderSortDirBtn('changesMoverDir', state.changesMoverDir)}
+                  </div>
+                </div>
+              ` : `
+                <div class="sort-bar">
+                  <span class="sort-label">明細排序</span>
+                  <div class="sort-group">
+                    <select class="select" id="chgPosSort">
+                      <option value="weight" ${state.changesPosSort === 'weight' ? 'selected' : ''}>依權重變動</option>
+                      <option value="shares" ${state.changesPosSort === 'shares' ? 'selected' : ''}>依異動張數</option>
+                    </select>
+                    ${renderSortDirBtn('changesPosDir', state.changesPosDir)}
+                  </div>
+                </div>
+              `
+            ) : ''}
           </div>
         `;
 
@@ -1787,12 +1972,26 @@
 
         if (state.changesSubTab === 'bought' || state.changesSubTab === 'sold') {
           const rawList = state.changesSubTab === 'bought' ? (mv.top_bought || []) : (mv.top_sold || []);
+          const isBought = state.changesSubTab === 'bought';
+          const cmKey = state.changesMoverSort;
+          const cmDir = state.changesMoverDir;
           const filtered = rawList.map(item => {
             const dets = state.filterTinyDiff
               ? (item.details || []).filter(x => !isTiny(x.diff_weight))
               : (item.details || []);
             return { ...item, _details: dets };
-          }).filter(item => item._details.length > 0);
+          }).filter(item => item._details.length > 0).sort((a, b) => {
+            const na = isBought ? Number(a.net_shares || 0) : -Number(a.net_shares || 0);
+            const nb = isBought ? Number(b.net_shares || 0) : -Number(b.net_shares || 0);
+            const ca = isBought ? a.buy_count : a.sell_count;
+            const cb = isBought ? b.buy_count : b.sell_count;
+            if (cmKey === 'net_shares') {
+              const c = cmpNullable(na, nb, cmDir);
+              return c !== 0 ? c : cmpNullable(ca, cb, 'desc');
+            }
+            const c = cmpNullable(ca, cb, cmDir);
+            return c !== 0 ? c : cmpNullable(na, nb, cmDir);
+          });
 
           if (!filtered.length) {
             html += `<div class="card empty-state">目前篩選條件下無持股變動紀錄</div>`;
@@ -1850,10 +2049,18 @@
 
         // 新增持股 / 出清持股
         const isNew = state.changesSubTab === 'new';
-        let list = isNew ? (mv.new_positions || []) : (mv.exited_positions || []);
+        let list = [...(isNew ? (mv.new_positions || []) : (mv.exited_positions || []))];
         if (state.filterTinyDiff) {
           list = list.filter(x => !isTiny(x.diff_weight));
         }
+        const cpKey = state.changesPosSort;
+        const cpDir = state.changesPosDir;
+        list.sort((a, b) => {
+          if (cpKey === 'shares') {
+            return cmpNullable(Math.abs(Number(a.diff_shares || 0)), Math.abs(Number(b.diff_shares || 0)), cpDir);
+          }
+          return cmpNullable(Math.abs(Number(a.diff_weight || 0)), Math.abs(Number(b.diff_weight || 0)), cpDir);
+        });
 
         if (!list.length) {
           html += `<div class="card empty-state">目前篩選條件下無${isNew ? '新增' : '出清'}持股紀錄</div>`;
@@ -1905,11 +2112,16 @@
           <div class="card">
             <div class="filter-row" style="margin-bottom:8px;">
               <input class="input input-grow" id="stkSearch" type="search" placeholder="輸入股號或股名，例如 2330 或 智邦..." value="${esc(state.stockSearch)}" />
-              <select class="select" id="stkSort">
-                <option value="count" ${state.stockSort === 'count' ? 'selected' : ''}>依持有檔數</option>
-                <option value="value" ${state.stockSort === 'value' ? 'selected' : ''}>依持股市值</option>
-                <option value="weight" ${state.stockSort === 'weight' ? 'selected' : ''}>依平均權重</option>
-              </select>
+              <div class="sort-group">
+                <select class="select" id="stkSort">
+                  <option value="count" ${state.stockSort === 'count' ? 'selected' : ''}>依持有檔數</option>
+                  <option value="value" ${state.stockSort === 'value' ? 'selected' : ''}>依持股市值</option>
+                  <option value="weight" ${state.stockSort === 'weight' ? 'selected' : ''}>依平均權重</option>
+                  <option value="max_weight" ${state.stockSort === 'max_weight' ? 'selected' : ''}>依最高權重</option>
+                  <option value="shares" ${state.stockSort === 'shares' ? 'selected' : ''}>依合計張數</option>
+                </select>
+                ${renderSortDirBtn('stockSortDir', state.stockSortDir)}
+              </div>
             </div>
             <div class="pill-scroll">
               ${topHot.map(s => `
@@ -1927,11 +2139,16 @@
           return (s.code || '').toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q);
         });
 
+        const stkDir = state.stockSortDir;
         list.sort((a, b) => {
-          if (state.stockSort === 'count') return (b.etf_count || 0) - (a.etf_count || 0) || (b.total_value_billion || 0) - (a.total_value_billion || 0);
-          if (state.stockSort === 'value') return (b.total_value_billion || 0) - (a.total_value_billion || 0);
-          if (state.stockSort === 'weight') return (b.avg_weight || 0) - (a.avg_weight || 0);
-          return 0;
+          let c = 0;
+          if (state.stockSort === 'count') c = cmpNullable(a.etf_count, b.etf_count, stkDir);
+          else if (state.stockSort === 'value') c = cmpNullable(a.total_value_billion, b.total_value_billion, stkDir);
+          else if (state.stockSort === 'weight') c = cmpNullable(a.avg_weight, b.avg_weight, stkDir);
+          else if (state.stockSort === 'max_weight') c = cmpNullable(a.max_weight, b.max_weight, stkDir);
+          else if (state.stockSort === 'shares') c = cmpNullable(a.total_shares, b.total_shares, stkDir);
+          if (c !== 0) return c;
+          return cmpNullable(a.total_value_billion, b.total_value_billion, 'desc');
         });
 
         const displayList = q ? list.slice(0, 40) : list.slice(0, 25);
@@ -2366,6 +2583,16 @@
           return;
         }
 
+        const sortDirBtn = ev.target.closest('[data-sort-dir]');
+        if (sortDirBtn) {
+          const k = sortDirBtn.dataset.sortDir;
+          if (k in state) {
+            state[k] = state[k] === 'desc' ? 'asc' : 'desc';
+            render();
+          }
+          return;
+        }
+
         if (ev.target.id === 'btnToggleHoldings') {
           state.showAllHoldings = !state.showAllHoldings;
           renderDetailModal();
@@ -2392,6 +2619,24 @@
       document.addEventListener('change', (ev) => {
         if (ev.target.id === 'ovSort') {
           state.overviewSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'aumEtfSort') {
+          state.aumEtfSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'aumIssuerSort') {
+          state.aumIssuerSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'perfRankSort') {
+          state.perfRankSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'perfIssuerSort') {
+          state.perfIssuerSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'chgMoverSort') {
+          state.changesMoverSort = ev.target.value;
+          render();
+        } else if (ev.target.id === 'chgPosSort') {
+          state.changesPosSort = ev.target.value;
           render();
         } else if (ev.target.id === 'stkSort') {
           state.stockSort = ev.target.value;
