@@ -2,9 +2,9 @@
   "date": "2026-12-23",
   "etfs": {
     "00980A": {
-      "nav": 15.84,
+      "nav": 15.83,
       "units": 860730000.0,
-      "aum_billion": 136.34,
+      "aum_billion": 136.25,
       "holders": 74126,
       "stock_weight": 93.3,
       "futures_weight": 1.64,
@@ -532,9 +532,9 @@
       }
     },
     "00981A": {
-      "nav": 18.79,
+      "nav": 18.78,
       "units": 12091209000.0,
-      "aum_billion": 2271.94,
+      "aum_billion": 2270.73,
       "holders": 1034696,
       "stock_weight": 92.03,
       "futures_weight": 5.05,
@@ -1867,9 +1867,9 @@
       }
     },
     "00992A": {
-      "nav": 10.77,
+      "nav": 10.78,
       "units": 3237955000.0,
-      "aum_billion": 348.73,
+      "aum_billion": 349.05,
       "holders": 207356,
       "stock_weight": 98.43,
       "futures_weight": 0,
@@ -3362,9 +3362,9 @@
       }
     },
     "00401A": {
-      "nav": 10.73,
+      "nav": 10.66,
       "units": 391895000.0,
-      "aum_billion": 42.05,
+      "aum_billion": 41.78,
       "holders": 23050,
       "stock_weight": 92.25,
       "futures_weight": 0.0,
@@ -4207,9 +4207,9 @@
       }
     },
     "00404A": {
-      "nav": 7.2594,
+      "nav": 7.25,
       "units": 469795000.0,
-      "aum_billion": 34.1,
+      "aum_billion": 34.06,
       "holders": 29548,
       "stock_weight": 90.21,
       "futures_weight": 16.9,
@@ -4652,9 +4652,9 @@
       }
     },
     "00406A": {
-      "nav": 5.84,
+      "nav": 5.83,
       "units": 31676062000.0,
-      "aum_billion": 1849.88,
+      "aum_billion": 1846.71,
       "holders": 755420,
       "stock_weight": 76.99,
       "futures_weight": 24.09,
@@ -4952,9 +4952,9 @@
       }
     },
     "00407A": {
-      "nav": 6.49,
+      "nav": 6.42,
       "units": 2626739000.0,
-      "aum_billion": 170.48,
+      "aum_billion": 168.64,
       "holders": 114117,
       "stock_weight": 94.93,
       "futures_weight": 0,
