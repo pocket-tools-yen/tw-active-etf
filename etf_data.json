@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4",
-  "generated_at": "2026-12-25 01:19:08",
+  "generated_at": "2026-12-28 01:34:27",
   "benchmark": {
     "date": "2026-12-24",
     "tr_name": "台灣加權報酬指數（含息）",
@@ -29,7 +29,7 @@
     "holdings_covered_etfs": 27,
     "perf_covered_etfs": 27,
     "aum_covered_etfs": 27,
-    "total_aum_billion": 8220.61,
+    "total_aum_billion": 8248.08,
     "total_holders": 4441797,
     "futures_active_count": 8
   },
@@ -1390,7 +1390,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:20:51",
+      "market_time": "09:32:51",
       "inception_date": "2025-04-22",
       "listing_date": "2025-05-05",
       "mgmt_fee": 0.75,
@@ -1761,7 +1761,7 @@
       "nav_chg_pct": 2.54,
       "prem_disc_pct": 0.26,
       "units": 2471436000.0,
-      "units_diff_1d": 9000000.0,
+      "units_diff_1d": 0.0,
       "holders": 182046,
       "holders_date": "2026-12-24",
       "volume_shares": 12003153.0,
@@ -1772,13 +1772,13 @@
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
-          "start_aum": 368.38,
+          "start_aum": 369.73,
           "end_aum": 379.12,
-          "total_chg": 10.74,
-          "aum_chg_pct": 2.91,
-          "nav_contrib": 9.36,
-          "flow_contrib": 1.38,
-          "units_chg": 9000000,
+          "total_chg": 9.39,
+          "aum_chg_pct": 2.54,
+          "nav_contrib": 9.39,
+          "flow_contrib": 0.0,
+          "units_chg": 0,
           "holders_start": null,
           "holders_end": 182046,
           "holders_chg": null,
@@ -1872,7 +1872,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "15:00:00",
+      "market_time": "09:32:30",
       "inception_date": "2025-05-13",
       "listing_date": "2025-05-22",
       "mgmt_fee": 0.8,
@@ -2310,25 +2310,25 @@
       "prev_nav": 18.78,
       "nav_chg_pct": 3.78,
       "prem_disc_pct": 0.05,
-      "units": 12091209000.0,
-      "units_diff_1d": 0.0,
+      "units": 12087209000.0,
+      "units_diff_1d": -4000000.0,
       "holders": 1037371,
       "holders_date": "2026-12-24",
       "volume_shares": 152582951.0,
       "avg_volume_1m": 296484289.0,
-      "aum_billion": 2356.58,
+      "aum_billion": 2355.8,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 2270.73,
-          "end_aum": 2356.58,
-          "total_chg": 85.85,
-          "aum_chg_pct": 3.78,
+          "end_aum": 2355.8,
+          "total_chg": 85.07,
+          "aum_chg_pct": 3.75,
           "nav_contrib": 85.85,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": -0.78,
+          "units_chg": -4000000,
           "holders_start": null,
           "holders_end": 1037371,
           "holders_chg": null,
@@ -2339,12 +2339,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 2409.33,
-          "end_aum": 2356.58,
-          "total_chg": -52.76,
-          "aum_chg_pct": -2.19,
+          "end_aum": 2355.8,
+          "total_chg": -53.54,
+          "aum_chg_pct": -2.22,
           "nav_contrib": -37.97,
-          "flow_contrib": -14.78,
-          "units_chg": -71000000,
+          "flow_contrib": -15.56,
+          "units_chg": -75000000,
           "holders_start": 1034303,
           "holders_end": 1037371,
           "holders_chg": 3068,
@@ -2356,12 +2356,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 2130.84,
-          "end_aum": 2356.58,
-          "total_chg": 225.74,
-          "aum_chg_pct": 10.59,
+          "end_aum": 2355.8,
+          "total_chg": 224.96,
+          "aum_chg_pct": 10.56,
           "nav_contrib": 64.28,
-          "flow_contrib": 161.46,
-          "units_chg": 763000000,
+          "flow_contrib": 160.68,
+          "units_chg": 759000000,
           "holders_start": 1024224,
           "holders_end": 1037371,
           "holders_chg": 13147,
@@ -2373,12 +2373,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 2976.42,
-          "end_aum": 2356.58,
-          "total_chg": -619.84,
-          "aum_chg_pct": -20.83,
+          "end_aum": 2355.8,
+          "total_chg": -620.62,
+          "aum_chg_pct": -20.85,
           "nav_contrib": -1164.03,
-          "flow_contrib": 544.19,
-          "units_chg": 2511500000,
+          "flow_contrib": 543.41,
+          "units_chg": 2507500000,
           "holders_start": 945851,
           "holders_end": 1037371,
           "holders_chg": 91520,
@@ -2390,12 +2390,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 2979.61,
-          "end_aum": 2356.58,
-          "total_chg": -623.04,
-          "aum_chg_pct": -20.91,
+          "end_aum": 2355.8,
+          "total_chg": -623.82,
+          "aum_chg_pct": -20.94,
           "nav_contrib": -1178.85,
-          "flow_contrib": 555.81,
-          "units_chg": 2671000000,
+          "flow_contrib": 555.03,
+          "units_chg": 2667000000,
           "holders_start": 989957,
           "holders_end": 1037371,
           "holders_chg": 47414,
@@ -2407,12 +2407,12 @@
           "start_date": "2025-12-26",
           "end_date": "2026-12-24",
           "start_aum": 497.08,
-          "end_aum": 2356.58,
-          "total_chg": 1859.49,
-          "aum_chg_pct": 374.08,
+          "end_aum": 2355.8,
+          "total_chg": 1858.71,
+          "aum_chg_pct": 373.92,
           "nav_contrib": -327.83,
-          "flow_contrib": 2187.32,
-          "units_chg": 9120000000,
+          "flow_contrib": 2186.54,
+          "units_chg": 9116000000,
           "holders_start": 207751,
           "holders_end": 1037371,
           "holders_chg": 829620,
@@ -2422,7 +2422,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:58",
+      "market_time": "09:32:52",
       "inception_date": "2025-05-15",
       "listing_date": "2025-05-27",
       "mgmt_fee": 1.0,
@@ -2974,7 +2974,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:45",
+      "market_time": "09:33:00",
       "inception_date": "2025-07-03",
       "listing_date": "2025-07-14",
       "mgmt_fee": 0.7,
@@ -3696,7 +3696,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:20:51",
+      "market_time": "09:32:51",
       "inception_date": "2025-07-08",
       "listing_date": "2025-07-21",
       "mgmt_fee": 0.45,
@@ -4173,7 +4173,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:58",
+      "market_time": "09:32:46",
       "inception_date": "2025-12-09",
       "listing_date": "2025-12-18",
       "mgmt_fee": 0.8,
@@ -4680,7 +4680,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:46",
+      "market_time": "09:32:46",
       "inception_date": "2025-12-16",
       "listing_date": "2025-12-30",
       "mgmt_fee": 0.75,
@@ -4871,25 +4871,25 @@
       "prev_nav": 10.78,
       "nav_chg_pct": 2.88,
       "prem_disc_pct": 0.09,
-      "units": 3237955000.0,
-      "units_diff_1d": 0.0,
+      "units": 3240455000.0,
+      "units_diff_1d": 2500000.0,
       "holders": 207814,
       "holders_date": "2026-12-24",
       "volume_shares": 37099165.0,
       "avg_volume_1m": 69806021.0,
-      "aum_billion": 359.09,
+      "aum_billion": 359.37,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 349.05,
-          "end_aum": 359.09,
-          "total_chg": 10.04,
-          "aum_chg_pct": 2.88,
+          "end_aum": 359.37,
+          "total_chg": 10.31,
+          "aum_chg_pct": 2.96,
           "nav_contrib": 10.04,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": 0.28,
+          "units_chg": 2500000,
           "holders_start": null,
           "holders_end": 207814,
           "holders_chg": null,
@@ -4900,12 +4900,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 367.13,
-          "end_aum": 359.09,
-          "total_chg": -8.04,
-          "aum_chg_pct": -2.19,
+          "end_aum": 359.37,
+          "total_chg": -7.77,
+          "aum_chg_pct": -2.12,
           "nav_contrib": -13.13,
-          "flow_contrib": 5.09,
-          "units_chg": 45500000,
+          "flow_contrib": 5.37,
+          "units_chg": 48000000,
           "holders_start": 207282,
           "holders_end": 207814,
           "holders_chg": 532,
@@ -4917,12 +4917,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 332.71,
-          "end_aum": 359.09,
-          "total_chg": 26.38,
-          "aum_chg_pct": 7.93,
+          "end_aum": 359.37,
+          "total_chg": 26.65,
+          "aum_chg_pct": 8.01,
           "nav_contrib": 9.98,
-          "flow_contrib": 16.4,
-          "units_chg": 128500000,
+          "flow_contrib": 16.68,
+          "units_chg": 131000000,
           "holders_start": 207303,
           "holders_end": 207814,
           "holders_chg": 511,
@@ -4934,12 +4934,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 428.4,
-          "end_aum": 359.09,
-          "total_chg": -69.31,
-          "aum_chg_pct": -16.18,
+          "end_aum": 359.37,
+          "total_chg": -69.03,
+          "aum_chg_pct": -16.11,
           "nav_contrib": -217.64,
-          "flow_contrib": 148.33,
-          "units_chg": 972500000,
+          "flow_contrib": 148.61,
+          "units_chg": 975000000,
           "holders_start": 174843,
           "holders_end": 207814,
           "holders_chg": 32971,
@@ -4951,12 +4951,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 483.13,
-          "end_aum": 359.09,
-          "total_chg": -124.04,
-          "aum_chg_pct": -25.67,
+          "end_aum": 359.37,
+          "total_chg": -123.76,
+          "aum_chg_pct": -25.62,
           "nav_contrib": -219.15,
-          "flow_contrib": 95.1,
-          "units_chg": 704500000,
+          "flow_contrib": 95.38,
+          "units_chg": 707000000,
           "holders_start": 194705,
           "holders_end": 207814,
           "holders_chg": 13109,
@@ -4968,12 +4968,12 @@
           "start_date": "2026-01-02",
           "end_date": "2026-12-24",
           "start_aum": 96.23,
-          "end_aum": 359.09,
-          "total_chg": 262.86,
-          "aum_chg_pct": 273.16,
+          "end_aum": 359.37,
+          "total_chg": 263.14,
+          "aum_chg_pct": 273.45,
           "nav_contrib": -68.28,
-          "flow_contrib": 331.14,
-          "units_chg": 2310000000,
+          "flow_contrib": 331.42,
+          "units_chg": 2312500000,
           "holders_start": 51521,
           "holders_end": 207814,
           "holders_chg": 156293,
@@ -4983,7 +4983,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "15:00:00",
+      "market_time": "09:32:30",
       "inception_date": "2025-12-16",
       "listing_date": "2025-12-30",
       "mgmt_fee": 1.0,
@@ -5428,7 +5428,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:16:59",
+      "market_time": "09:32:57",
       "inception_date": "2025-12-26",
       "listing_date": "2026-01-07",
       "mgmt_fee": 0.7,
@@ -5801,7 +5801,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "13:35:00",
+      "market_time": "09:32:45",
       "inception_date": "2026-01-13",
       "listing_date": "2026-01-22",
       "mgmt_fee": 0.75,
@@ -6437,7 +6437,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:45",
+      "market_time": "09:32:45",
       "inception_date": "2026-01-20",
       "listing_date": "2026-02-03",
       "mgmt_fee": 0.8,
@@ -6797,25 +6797,25 @@
       "prev_nav": 8.44,
       "nav_chg_pct": 1.9,
       "prem_disc_pct": 0.58,
-      "units": 487399000.0,
-      "units_diff_1d": 0.0,
+      "units": 487899000.0,
+      "units_diff_1d": 500000.0,
       "holders": 32706,
       "holders_date": "2026-12-24",
       "volume_shares": 1502104.0,
       "avg_volume_1m": 5281716.0,
-      "aum_billion": 41.92,
+      "aum_billion": 41.96,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 41.14,
-          "end_aum": 41.92,
-          "total_chg": 0.78,
-          "aum_chg_pct": 1.9,
+          "end_aum": 41.96,
+          "total_chg": 0.82,
+          "aum_chg_pct": 2.0,
           "nav_contrib": 0.78,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": 0.04,
+          "units_chg": 500000,
           "holders_start": null,
           "holders_end": 32706,
           "holders_chg": null,
@@ -6826,12 +6826,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 42.69,
-          "end_aum": 41.92,
-          "total_chg": -0.77,
-          "aum_chg_pct": -1.82,
+          "end_aum": 41.96,
+          "total_chg": -0.73,
+          "aum_chg_pct": -1.71,
           "nav_contrib": -0.73,
-          "flow_contrib": -0.05,
-          "units_chg": -500000,
+          "flow_contrib": -0.0,
+          "units_chg": 0,
           "holders_start": 32750,
           "holders_end": 32706,
           "holders_chg": -44,
@@ -6843,12 +6843,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 40.38,
-          "end_aum": 41.92,
-          "total_chg": 1.54,
-          "aum_chg_pct": 3.81,
+          "end_aum": 41.96,
+          "total_chg": 1.58,
+          "aum_chg_pct": 3.92,
           "nav_contrib": 0.06,
-          "flow_contrib": 1.48,
-          "units_chg": 13500000,
+          "flow_contrib": 1.53,
+          "units_chg": 14000000,
           "holders_start": 32863,
           "holders_end": 32706,
           "holders_chg": -157,
@@ -6860,12 +6860,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 41.09,
-          "end_aum": 41.92,
-          "total_chg": 0.83,
-          "aum_chg_pct": 2.01,
+          "end_aum": 41.96,
+          "total_chg": 0.87,
+          "aum_chg_pct": 2.12,
           "nav_contrib": -25.35,
-          "flow_contrib": 26.18,
-          "units_chg": 207500000,
+          "flow_contrib": 26.22,
+          "units_chg": 208000000,
           "holders_start": 21623,
           "holders_end": 32706,
           "holders_chg": 11083,
@@ -6877,12 +6877,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 52.37,
-          "end_aum": 41.92,
-          "total_chg": -10.46,
-          "aum_chg_pct": -19.96,
+          "end_aum": 41.96,
+          "total_chg": -10.41,
+          "aum_chg_pct": -19.88,
           "nav_contrib": -30.19,
-          "flow_contrib": 19.73,
-          "units_chg": 161500000,
+          "flow_contrib": 19.77,
+          "units_chg": 162000000,
           "holders_start": 25223,
           "holders_end": 32706,
           "holders_chg": 7483,
@@ -6894,12 +6894,12 @@
           "start_date": "2026-03-27",
           "end_date": "2026-12-24",
           "start_aum": 10.67,
-          "end_aum": 41.92,
-          "total_chg": 31.24,
-          "aum_chg_pct": 292.67,
+          "end_aum": 41.96,
+          "total_chg": 31.28,
+          "aum_chg_pct": 293.08,
           "nav_contrib": -10.96,
-          "flow_contrib": 42.2,
-          "units_chg": 381500000,
+          "flow_contrib": 42.25,
+          "units_chg": 382000000,
           "holders_start": 10730,
           "holders_end": 32706,
           "holders_chg": 21976,
@@ -6909,7 +6909,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:47",
+      "market_time": "09:32:47",
       "inception_date": "2026-03-16",
       "listing_date": "2026-03-25",
       "mgmt_fee": 0.8,
@@ -7401,25 +7401,25 @@
       "prev_nav": 10.07,
       "nav_chg_pct": 2.48,
       "prem_disc_pct": -0.1,
-      "units": 2497140000.0,
-      "units_diff_1d": -1500000.0,
+      "units": 2492140000.0,
+      "units_diff_1d": -5000000.0,
       "holders": 146593,
       "holders_date": "2026-12-24",
       "volume_shares": 19579190.0,
       "avg_volume_1m": 31354489.0,
-      "aum_billion": 257.7,
+      "aum_billion": 257.19,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
-          "start_aum": 251.61,
-          "end_aum": 257.7,
-          "total_chg": 6.09,
-          "aum_chg_pct": 2.42,
-          "nav_contrib": 6.25,
-          "flow_contrib": -0.15,
-          "units_chg": -1500000,
+          "start_aum": 251.46,
+          "end_aum": 257.19,
+          "total_chg": 5.73,
+          "aum_chg_pct": 2.28,
+          "nav_contrib": 6.24,
+          "flow_contrib": -0.52,
+          "units_chg": -5000000,
           "holders_start": null,
           "holders_end": 146593,
           "holders_chg": null,
@@ -7430,12 +7430,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 262.8,
-          "end_aum": 257.7,
-          "total_chg": -5.09,
-          "aum_chg_pct": -1.94,
+          "end_aum": 257.19,
+          "total_chg": -5.61,
+          "aum_chg_pct": -2.13,
           "nav_contrib": -0.88,
-          "flow_contrib": -4.21,
-          "units_chg": -39500000,
+          "flow_contrib": -4.73,
+          "units_chg": -44500000,
           "holders_start": 147426,
           "holders_end": 146593,
           "holders_chg": -833,
@@ -7447,12 +7447,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 239.92,
-          "end_aum": 257.7,
-          "total_chg": 17.79,
-          "aum_chg_pct": 7.41,
+          "end_aum": 257.19,
+          "total_chg": 17.27,
+          "aum_chg_pct": 7.2,
           "nav_contrib": 12.34,
-          "flow_contrib": 5.45,
-          "units_chg": 51500000,
+          "flow_contrib": 4.93,
+          "units_chg": 46500000,
           "holders_start": 149899,
           "holders_end": 146593,
           "holders_chg": -3306,
@@ -7464,12 +7464,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 299.4,
-          "end_aum": 257.7,
-          "total_chg": -41.69,
-          "aum_chg_pct": -13.93,
+          "end_aum": 257.19,
+          "total_chg": -42.21,
+          "aum_chg_pct": -14.1,
           "nav_contrib": -117.23,
-          "flow_contrib": 75.54,
-          "units_chg": 595000000,
+          "flow_contrib": 75.02,
+          "units_chg": 590000000,
           "holders_start": 132509,
           "holders_end": 146593,
           "holders_chg": 14084,
@@ -7481,12 +7481,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 227.87,
-          "end_aum": 257.7,
-          "total_chg": 29.84,
-          "aum_chg_pct": 13.09,
+          "end_aum": 257.19,
+          "total_chg": 29.32,
+          "aum_chg_pct": 12.87,
           "nav_contrib": -99.03,
-          "flow_contrib": 128.87,
-          "units_chg": 999000000,
+          "flow_contrib": 128.35,
+          "units_chg": 994000000,
           "holders_start": 118092,
           "holders_end": 146593,
           "holders_chg": 28501,
@@ -7498,12 +7498,12 @@
           "start_date": "2026-04-10",
           "end_date": "2026-12-24",
           "start_aum": 83.58,
-          "end_aum": 257.7,
-          "total_chg": 174.12,
-          "aum_chg_pct": 208.32,
+          "end_aum": 257.19,
+          "total_chg": 173.61,
+          "aum_chg_pct": 207.71,
           "nav_contrib": -48.44,
-          "flow_contrib": 222.57,
-          "units_chg": 1745500000,
+          "flow_contrib": 222.05,
+          "units_chg": 1740500000,
           "holders_start": 31946,
           "holders_end": 146593,
           "holders_chg": 114647,
@@ -7513,7 +7513,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:49",
+      "market_time": "09:32:30",
       "inception_date": "2026-03-30",
       "listing_date": "2026-04-09",
       "mgmt_fee": 0.9,
@@ -7939,7 +7939,7 @@
       "nav_chg_pct": 1.31,
       "prem_disc_pct": 0.46,
       "units": 391895000.0,
-      "units_diff_1d": 2000000.0,
+      "units_diff_1d": 0.0,
       "holders": 23171,
       "holders_date": "2026-12-24",
       "volume_shares": 4412640.0,
@@ -7950,13 +7950,13 @@
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
-          "start_aum": 41.56,
+          "start_aum": 41.78,
           "end_aum": 42.32,
-          "total_chg": 0.76,
-          "aum_chg_pct": 1.83,
+          "total_chg": 0.55,
+          "aum_chg_pct": 1.31,
           "nav_contrib": 0.55,
-          "flow_contrib": 0.22,
-          "units_chg": 2000000,
+          "flow_contrib": 0.0,
+          "units_chg": 0,
           "holders_start": null,
           "holders_end": 23171,
           "holders_chg": null,
@@ -8050,7 +8050,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:00:00",
+      "market_time": "09:33:00",
       "inception_date": "2026-03-31",
       "listing_date": "2026-04-10",
       "mgmt_fee": 0.6,
@@ -8471,17 +8471,6 @@
         },
         {
           "type": "REDUCE",
-          "code": "2886",
-          "name": "兆豐金",
-          "prev_shares": 2334000.0,
-          "curr_shares": 2062000.0,
-          "diff_shares": -272000.0,
-          "prev_weight": 2.38,
-          "curr_weight": 2.08,
-          "diff_weight": -0.3
-        },
-        {
-          "type": "REDUCE",
           "code": "1477",
           "name": "聚陽",
           "prev_shares": 450600.0,
@@ -8489,6 +8478,17 @@
           "diff_shares": -40000.0,
           "prev_weight": 3.13,
           "curr_weight": 2.83,
+          "diff_weight": -0.3
+        },
+        {
+          "type": "REDUCE",
+          "code": "2886",
+          "name": "兆豐金",
+          "prev_shares": 2334000.0,
+          "curr_shares": 2062000.0,
+          "diff_shares": -272000.0,
+          "prev_weight": 2.38,
+          "curr_weight": 2.08,
           "diff_weight": -0.3
         },
         {
@@ -8636,7 +8636,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:20:51",
+      "market_time": "09:32:51",
       "inception_date": "2026-04-21",
       "listing_date": "2026-05-05",
       "mgmt_fee": 0.7,
@@ -9066,25 +9066,25 @@
       "prev_nav": 7.15,
       "nav_chg_pct": 2.94,
       "prem_disc_pct": 0.0,
-      "units": 14396519000.0,
-      "units_diff_1d": 0.0,
+      "units": 14392019000.0,
+      "units_diff_1d": -4500000.0,
       "holders": 801261,
       "holders_date": "2026-12-24",
       "volume_shares": 94067303.0,
       "avg_volume_1m": 130233338.0,
-      "aum_billion": 1059.58,
+      "aum_billion": 1059.25,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 1029.35,
-          "end_aum": 1059.58,
-          "total_chg": 30.23,
-          "aum_chg_pct": 2.94,
+          "end_aum": 1059.25,
+          "total_chg": 29.9,
+          "aum_chg_pct": 2.9,
           "nav_contrib": 30.23,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": -0.33,
+          "units_chg": -4500000,
           "holders_start": null,
           "holders_end": 801261,
           "holders_chg": null,
@@ -9095,12 +9095,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 1084.19,
-          "end_aum": 1059.58,
-          "total_chg": -24.6,
-          "aum_chg_pct": -2.27,
+          "end_aum": 1059.25,
+          "total_chg": -24.93,
+          "aum_chg_pct": -2.3,
           "nav_contrib": -9.44,
-          "flow_contrib": -15.17,
-          "units_chg": -195500000,
+          "flow_contrib": -15.5,
+          "units_chg": -200000000,
           "holders_start": 803506,
           "holders_end": 801261,
           "holders_chg": -2245,
@@ -9112,12 +9112,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 967.99,
-          "end_aum": 1059.58,
-          "total_chg": 91.59,
-          "aum_chg_pct": 9.46,
+          "end_aum": 1059.25,
+          "total_chg": 91.26,
+          "aum_chg_pct": 9.43,
           "nav_contrib": 44.01,
-          "flow_contrib": 47.59,
-          "units_chg": 607500000,
+          "flow_contrib": 47.26,
+          "units_chg": 603000000,
           "holders_start": 806243,
           "holders_end": 801261,
           "holders_chg": -4982,
@@ -9129,12 +9129,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 1598.3,
-          "end_aum": 1059.58,
-          "total_chg": -538.72,
-          "aum_chg_pct": -33.71,
+          "end_aum": 1059.25,
+          "total_chg": -539.05,
+          "aum_chg_pct": -33.73,
           "nav_contrib": -469.53,
-          "flow_contrib": -69.19,
-          "units_chg": -186500000,
+          "flow_contrib": -69.52,
+          "units_chg": -191000000,
           "holders_start": 844857,
           "holders_end": 801261,
           "holders_chg": -43596,
@@ -9146,12 +9146,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 1828.87,
-          "end_aum": 1059.58,
-          "total_chg": -769.28,
-          "aum_chg_pct": -42.06,
+          "end_aum": 1059.25,
+          "total_chg": -769.61,
+          "aum_chg_pct": -42.08,
           "nav_contrib": -474.75,
-          "flow_contrib": -294.54,
-          "units_chg": -2109500000,
+          "flow_contrib": -294.87,
+          "units_chg": -2114000000,
           "holders_start": 1024348,
           "holders_end": 801261,
           "holders_chg": -223087,
@@ -9163,12 +9163,12 @@
           "start_date": "2026-05-15",
           "end_date": "2026-12-24",
           "start_aum": 1409.86,
-          "end_aum": 1059.58,
-          "total_chg": -350.28,
-          "aum_chg_pct": -24.84,
+          "end_aum": 1059.25,
+          "total_chg": -350.61,
+          "aum_chg_pct": -24.87,
           "nav_contrib": -284.5,
-          "flow_contrib": -65.78,
-          "units_chg": 198500000,
+          "flow_contrib": -66.11,
+          "units_chg": 194000000,
           "holders_start": 937990,
           "holders_end": 801261,
           "holders_chg": -136729,
@@ -9178,7 +9178,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:54",
+      "market_time": "09:32:47",
       "inception_date": "2026-04-28",
       "listing_date": "2026-05-12",
       "mgmt_fee": 1.0,
@@ -9728,7 +9728,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:54",
+      "market_time": "09:32:47",
       "inception_date": "2026-05-28",
       "listing_date": "2026-06-09",
       "mgmt_fee": 0.75,
@@ -10104,25 +10104,25 @@
       "prev_nav": 5.83,
       "nav_chg_pct": 2.06,
       "prem_disc_pct": 0.0,
-      "units": 2814745000.0,
-      "units_diff_1d": 0.0,
+      "units": 2813245000.0,
+      "units_diff_1d": -1500000.0,
       "holders": 127499,
       "holders_date": "2026-12-24",
       "volume_shares": 25007052.0,
       "avg_volume_1m": 38418450.0,
-      "aum_billion": 167.48,
+      "aum_billion": 167.39,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 164.1,
-          "end_aum": 167.48,
-          "total_chg": 3.38,
-          "aum_chg_pct": 2.06,
+          "end_aum": 167.39,
+          "total_chg": 3.29,
+          "aum_chg_pct": 2.0,
           "nav_contrib": 3.38,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": -0.09,
+          "units_chg": -1500000,
           "holders_start": null,
           "holders_end": 127499,
           "holders_chg": null,
@@ -10133,12 +10133,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 172.27,
-          "end_aum": 167.48,
-          "total_chg": -4.79,
-          "aum_chg_pct": -2.78,
+          "end_aum": 167.39,
+          "total_chg": -4.88,
+          "aum_chg_pct": -2.83,
           "nav_contrib": -0.66,
-          "flow_contrib": -4.13,
-          "units_chg": -66000000,
+          "flow_contrib": -4.22,
+          "units_chg": -67500000,
           "holders_start": 128201,
           "holders_end": 127499,
           "holders_chg": -702,
@@ -10150,12 +10150,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 157.15,
-          "end_aum": 167.48,
-          "total_chg": 10.33,
-          "aum_chg_pct": 6.57,
+          "end_aum": 167.39,
+          "total_chg": 10.24,
+          "aum_chg_pct": 6.51,
           "nav_contrib": 9.69,
-          "flow_contrib": 0.63,
-          "units_chg": 13500000,
+          "flow_contrib": 0.54,
+          "units_chg": 12000000,
           "holders_start": 129953,
           "holders_end": 127499,
           "holders_chg": -2454,
@@ -10167,12 +10167,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 282.59,
-          "end_aum": 167.48,
-          "total_chg": -115.12,
-          "aum_chg_pct": -40.74,
+          "end_aum": 167.39,
+          "total_chg": -115.21,
+          "aum_chg_pct": -40.77,
           "nav_contrib": -91.32,
-          "flow_contrib": -23.8,
-          "units_chg": -172500000,
+          "flow_contrib": -23.89,
+          "units_chg": -174000000,
           "holders_start": 135920,
           "holders_end": 127499,
           "holders_chg": -8421,
@@ -10184,12 +10184,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 235.13,
-          "end_aum": 167.48,
-          "total_chg": -67.65,
-          "aum_chg_pct": -28.77,
+          "end_aum": 167.39,
+          "total_chg": -67.74,
+          "aum_chg_pct": -28.81,
           "nav_contrib": -82.38,
-          "flow_contrib": 14.73,
-          "units_chg": 365500000,
+          "flow_contrib": 14.64,
+          "units_chg": 364000000,
           "holders_start": 130081,
           "holders_end": 127499,
           "holders_chg": -2582,
@@ -10201,12 +10201,12 @@
           "start_date": "2026-06-12",
           "end_date": "2026-12-24",
           "start_aum": 178.2,
-          "end_aum": 167.48,
-          "total_chg": -10.72,
-          "aum_chg_pct": -6.01,
+          "end_aum": 167.39,
+          "total_chg": -10.81,
+          "aum_chg_pct": -6.06,
           "nav_contrib": -74.03,
-          "flow_contrib": 63.31,
-          "units_chg": 871500000,
+          "flow_contrib": 63.22,
+          "units_chg": 870000000,
           "holders_start": 122319,
           "holders_end": 127499,
           "holders_chg": 5180,
@@ -10216,10 +10216,10 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:05:00",
+      "market_time": "09:32:52",
       "inception_date": "2026-05-25",
       "listing_date": "2026-06-09",
-      "mgmt_fee": 1.0,
+      "mgmt_fee": 1.2,
       "custodian_fee": null,
       "dividend_freq": "季配",
       "dividends": [],
@@ -10486,25 +10486,25 @@
       "prev_nav": 5.83,
       "nav_chg_pct": 2.92,
       "prem_disc_pct": 0.33,
-      "units": 31676062000.0,
-      "units_diff_1d": 1053500000.0,
+      "units": 32153062000.0,
+      "units_diff_1d": 477000000.0,
       "holders": 783786,
       "holders_date": "2026-12-24",
       "volume_shares": 570616425.0,
       "avg_volume_1m": 852066926.0,
-      "aum_billion": 1900.56,
+      "aum_billion": 1929.18,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
-          "start_aum": 1785.3,
-          "end_aum": 1900.56,
-          "total_chg": 115.27,
-          "aum_chg_pct": 6.46,
-          "nav_contrib": 52.06,
-          "flow_contrib": 63.21,
-          "units_chg": 1053500000,
+          "start_aum": 1846.71,
+          "end_aum": 1929.18,
+          "total_chg": 82.47,
+          "aum_chg_pct": 4.47,
+          "nav_contrib": 53.85,
+          "flow_contrib": 28.62,
+          "units_chg": 477000000,
           "holders_start": null,
           "holders_end": 783786,
           "holders_chg": null,
@@ -10515,12 +10515,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 1689.35,
-          "end_aum": 1900.56,
-          "total_chg": 211.22,
-          "aum_chg_pct": 12.5,
+          "end_aum": 1929.18,
+          "total_chg": 239.84,
+          "aum_chg_pct": 14.2,
           "nav_contrib": -21.82,
-          "flow_contrib": 233.04,
-          "units_chg": 3753000000,
+          "flow_contrib": 261.66,
+          "units_chg": 4230000000,
           "holders_start": 728174,
           "holders_end": 783786,
           "holders_chg": 55612,
@@ -10532,12 +10532,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 1310.24,
-          "end_aum": 1900.56,
-          "total_chg": 590.32,
-          "aum_chg_pct": 45.05,
+          "end_aum": 1929.18,
+          "total_chg": 618.94,
+          "aum_chg_pct": 47.24,
           "nav_contrib": -6.64,
-          "flow_contrib": 596.96,
-          "units_chg": 9317000000,
+          "flow_contrib": 625.58,
+          "units_chg": 9794000000,
           "holders_start": 635412,
           "holders_end": 783786,
           "holders_chg": 148374,
@@ -10549,12 +10549,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 496.81,
-          "end_aum": 1900.56,
-          "total_chg": 1403.76,
-          "aum_chg_pct": 282.56,
+          "end_aum": 1929.18,
+          "total_chg": 1432.38,
+          "aum_chg_pct": 288.32,
           "nav_contrib": -570.47,
-          "flow_contrib": 1974.22,
-          "units_chg": 26708000000,
+          "flow_contrib": 2002.84,
+          "units_chg": 27185000000,
           "holders_start": 182915,
           "holders_end": 783786,
           "holders_chg": 600871,
@@ -10566,12 +10566,12 @@
           "start_date": "2026-06-18",
           "end_date": "2026-12-24",
           "start_aum": 73.59,
-          "end_aum": 1900.56,
-          "total_chg": 1826.97,
-          "aum_chg_pct": 2482.47,
+          "end_aum": 1929.18,
+          "total_chg": 1855.59,
+          "aum_chg_pct": 2521.35,
           "nav_contrib": -549.22,
-          "flow_contrib": 2376.19,
-          "units_chg": 30965000000,
+          "flow_contrib": 2404.81,
+          "units_chg": 31442000000,
           "holders_start": 35110,
           "holders_end": 783786,
           "holders_chg": 748676,
@@ -10583,12 +10583,12 @@
           "start_date": "2026-06-12",
           "end_date": "2026-12-24",
           "start_aum": 63.93,
-          "end_aum": 1900.56,
-          "total_chg": 1836.63,
-          "aum_chg_pct": 2872.76,
+          "end_aum": 1929.18,
+          "total_chg": 1865.25,
+          "aum_chg_pct": 2917.53,
           "nav_contrib": -545.97,
-          "flow_contrib": 2382.61,
-          "units_chg": 31027000000,
+          "flow_contrib": 2411.23,
+          "units_chg": 31504000000,
           "holders_start": 32764,
           "holders_end": 783786,
           "holders_chg": 751022,
@@ -10598,7 +10598,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "13:35:00",
+      "market_time": "09:32:45",
       "inception_date": "2026-06-02",
       "listing_date": "2026-06-11",
       "mgmt_fee": 0.75,
@@ -11083,25 +11083,25 @@
       "prev_nav": 6.42,
       "nav_chg_pct": 2.8,
       "prem_disc_pct": 0.3,
-      "units": 2626739000.0,
-      "units_diff_1d": 0.0,
+      "units": 2629239000.0,
+      "units_diff_1d": 2500000.0,
       "holders": 114225,
       "holders_date": "2026-12-24",
       "volume_shares": 14324555.0,
       "avg_volume_1m": 30003920.0,
-      "aum_billion": 173.36,
+      "aum_billion": 173.53,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 168.64,
-          "end_aum": 173.36,
-          "total_chg": 4.73,
-          "aum_chg_pct": 2.8,
+          "end_aum": 173.53,
+          "total_chg": 4.89,
+          "aum_chg_pct": 2.9,
           "nav_contrib": 4.73,
-          "flow_contrib": 0.0,
-          "units_chg": 0,
+          "flow_contrib": 0.17,
+          "units_chg": 2500000,
           "holders_start": null,
           "holders_end": 114225,
           "holders_chg": null,
@@ -11112,12 +11112,12 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 176.57,
-          "end_aum": 173.36,
-          "total_chg": -3.2,
-          "aum_chg_pct": -1.81,
+          "end_aum": 173.53,
+          "total_chg": -3.04,
+          "aum_chg_pct": -1.72,
           "nav_contrib": -2.33,
-          "flow_contrib": -0.87,
-          "units_chg": -12500000,
+          "flow_contrib": -0.7,
+          "units_chg": -10000000,
           "holders_start": 114213,
           "holders_end": 114225,
           "holders_chg": 12,
@@ -11129,12 +11129,12 @@
           "start_date": "2026-11-20",
           "end_date": "2026-12-24",
           "start_aum": 156.01,
-          "end_aum": 173.36,
-          "total_chg": 17.35,
-          "aum_chg_pct": 11.12,
+          "end_aum": 173.53,
+          "total_chg": 17.52,
+          "aum_chg_pct": 11.23,
           "nav_contrib": 7.63,
-          "flow_contrib": 9.72,
-          "units_chg": 142500000,
+          "flow_contrib": 9.89,
+          "units_chg": 145000000,
           "holders_start": 114556,
           "holders_end": 114225,
           "holders_chg": -331,
@@ -11146,12 +11146,12 @@
           "start_date": "2026-09-24",
           "end_date": "2026-12-24",
           "start_aum": 253.21,
-          "end_aum": 173.36,
-          "total_chg": -79.84,
-          "aum_chg_pct": -31.53,
+          "end_aum": 173.53,
+          "total_chg": -79.68,
+          "aum_chg_pct": -31.47,
           "nav_contrib": -83.28,
-          "flow_contrib": 3.44,
-          "units_chg": 154000000,
+          "flow_contrib": 3.6,
+          "units_chg": 156500000,
           "holders_start": 119571,
           "holders_end": 114225,
           "holders_chg": -5346,
@@ -11163,12 +11163,12 @@
           "start_date": "2026-06-26",
           "end_date": "2026-12-24",
           "start_aum": 149.91,
-          "end_aum": 173.36,
-          "total_chg": 23.46,
-          "aum_chg_pct": 15.65,
+          "end_aum": 173.53,
+          "total_chg": 23.62,
+          "aum_chg_pct": 15.76,
           "nav_contrib": -60.91,
-          "flow_contrib": 84.37,
-          "units_chg": 1032000000,
+          "flow_contrib": 84.53,
+          "units_chg": 1034500000,
           "holders_start": 108441,
           "holders_end": 114225,
           "holders_chg": 5784,
@@ -11180,12 +11180,12 @@
           "start_date": "2026-06-26",
           "end_date": "2026-12-24",
           "start_aum": 149.91,
-          "end_aum": 173.36,
-          "total_chg": 23.46,
-          "aum_chg_pct": 15.65,
+          "end_aum": 173.53,
+          "total_chg": 23.62,
+          "aum_chg_pct": 15.76,
           "nav_contrib": -60.91,
-          "flow_contrib": 84.37,
-          "units_chg": 1032000000,
+          "flow_contrib": 84.53,
+          "units_chg": 1034500000,
           "holders_start": 108441,
           "holders_end": 114225,
           "holders_chg": 5784,
@@ -11195,7 +11195,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "17:00:02",
+      "market_time": "09:32:55",
       "inception_date": "2026-06-12",
       "listing_date": "2026-06-24",
       "mgmt_fee": 0.75,
@@ -11767,7 +11767,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:16:59",
+      "market_time": "09:32:57",
       "inception_date": "2026-07-06",
       "listing_date": "2026-07-15",
       "mgmt_fee": 0.75,
@@ -12172,7 +12172,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:06:24",
+      "market_time": "09:32:36",
       "inception_date": "2026-07-23",
       "listing_date": "2026-08-03",
       "mgmt_fee": 1.0,
@@ -12463,7 +12463,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "15:00:00",
+      "market_time": "09:32:30",
       "inception_date": "2026-10-06",
       "listing_date": "2026-10-20",
       "mgmt_fee": 1.2,
@@ -12935,7 +12935,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:46",
+      "market_time": "09:32:46",
       "inception_date": "2026-10-14",
       "listing_date": "2026-11-03",
       "mgmt_fee": 0.75,
@@ -13364,7 +13364,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:58",
+      "market_time": "09:32:49",
       "inception_date": "2026-11-03",
       "listing_date": "2026-11-11",
       "mgmt_fee": 0.9,
@@ -13710,7 +13710,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "16:59:59",
+      "market_time": "09:32:46",
       "inception_date": "2026-10-29",
       "listing_date": "2026-11-11",
       "mgmt_fee": 1.2,
@@ -13999,27 +13999,27 @@
       "name": "主動施羅德台灣AI",
       "issuer": "施羅德投信",
       "price": 9.14,
-      "nav": 8.9,
+      "nav": 9.16,
       "prev_nav": 8.9,
-      "nav_chg_pct": 0.0,
-      "prem_disc_pct": 2.7,
+      "nav_chg_pct": 2.92,
+      "prem_disc_pct": -0.22,
       "units": 24509000.0,
       "units_diff_1d": 0.0,
       "holders": 1621,
       "holders_date": "2026-12-24",
       "volume_shares": 1558420.0,
       "avg_volume_1m": 1557665.0,
-      "aum_billion": 2.18,
+      "aum_billion": 2.25,
       "aum_source": "twse_mis_settled",
       "aum_attribution": {
         "1d": {
           "start_date": "2026-12-23",
           "end_date": "2026-12-24",
           "start_aum": 2.18,
-          "end_aum": 2.18,
-          "total_chg": 0.0,
-          "aum_chg_pct": 0.0,
-          "nav_contrib": 0.0,
+          "end_aum": 2.25,
+          "total_chg": 0.06,
+          "aum_chg_pct": 2.92,
+          "nav_contrib": 0.06,
           "flow_contrib": 0.0,
           "units_chg": 0,
           "holders_start": null,
@@ -14032,10 +14032,10 @@
           "start_date": "2026-12-11",
           "end_date": "2026-12-24",
           "start_aum": 2.35,
-          "end_aum": 2.18,
-          "total_chg": -0.17,
-          "aum_chg_pct": -7.19,
-          "nav_contrib": -0.17,
+          "end_aum": 2.25,
+          "total_chg": -0.11,
+          "aum_chg_pct": -4.48,
+          "nav_contrib": -0.11,
           "flow_contrib": 0.0,
           "units_chg": 0,
           "holders_start": 1435,
@@ -14049,10 +14049,10 @@
           "start_date": "2026-11-27",
           "end_date": "2026-12-24",
           "start_aum": 2.66,
-          "end_aum": 2.18,
-          "total_chg": -0.48,
-          "aum_chg_pct": -18.02,
-          "nav_contrib": -0.32,
+          "end_aum": 2.25,
+          "total_chg": -0.42,
+          "aum_chg_pct": -15.62,
+          "nav_contrib": -0.25,
           "flow_contrib": -0.16,
           "units_chg": -1500000,
           "holders_start": 760,
@@ -14066,10 +14066,10 @@
           "start_date": "2026-11-27",
           "end_date": "2026-12-24",
           "start_aum": 2.66,
-          "end_aum": 2.18,
-          "total_chg": -0.48,
-          "aum_chg_pct": -18.02,
-          "nav_contrib": -0.32,
+          "end_aum": 2.25,
+          "total_chg": -0.42,
+          "aum_chg_pct": -15.62,
+          "nav_contrib": -0.25,
           "flow_contrib": -0.16,
           "units_chg": -1500000,
           "holders_start": 760,
@@ -14083,10 +14083,10 @@
           "start_date": "2026-11-27",
           "end_date": "2026-12-24",
           "start_aum": 2.66,
-          "end_aum": 2.18,
-          "total_chg": -0.48,
-          "aum_chg_pct": -18.02,
-          "nav_contrib": -0.32,
+          "end_aum": 2.25,
+          "total_chg": -0.42,
+          "aum_chg_pct": -15.62,
+          "nav_contrib": -0.25,
           "flow_contrib": -0.16,
           "units_chg": -1500000,
           "holders_start": 760,
@@ -14100,10 +14100,10 @@
           "start_date": "2026-11-27",
           "end_date": "2026-12-24",
           "start_aum": 2.66,
-          "end_aum": 2.18,
-          "total_chg": -0.48,
-          "aum_chg_pct": -18.02,
-          "nav_contrib": -0.32,
+          "end_aum": 2.25,
+          "total_chg": -0.42,
+          "aum_chg_pct": -15.62,
+          "nav_contrib": -0.25,
           "flow_contrib": -0.16,
           "units_chg": -1500000,
           "holders_start": 760,
@@ -14115,7 +14115,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:17:11",
+      "market_time": "09:32:59",
       "inception_date": "2026-11-13",
       "listing_date": "2026-11-26",
       "mgmt_fee": 0.8,
@@ -14377,7 +14377,7 @@
       "name": "台積電",
       "etf_count": 27,
       "total_shares": 53290500.0,
-      "total_value_billion": 1127.83,
+      "total_value_billion": 1130.23,
       "etfs": [
         {
           "etf_code": "00404A",
@@ -14398,14 +14398,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 18.2,
           "shares": 20216000.0,
-          "value_billion": 428.898
+          "value_billion": 428.756
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 18.0,
           "shares": 9000000.0,
-          "value_billion": 190.724
+          "value_billion": 190.665
         },
         {
           "etf_code": "00991A",
@@ -14433,7 +14433,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 13.7,
           "shares": 1122000.0,
-          "value_billion": 23.75
+          "value_billion": 23.774
         },
         {
           "etf_code": "00993A",
@@ -14468,7 +14468,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 11.36,
           "shares": 1378000.0,
-          "value_billion": 29.275
+          "value_billion": 29.217
         },
         {
           "etf_code": "00416A",
@@ -14489,7 +14489,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 9.75,
           "shares": 769000.0,
-          "value_billion": 16.329
+          "value_billion": 16.321
         },
         {
           "etf_code": "00995A",
@@ -14503,7 +14503,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 9.12,
           "shares": 8279000.0,
-          "value_billion": 173.331
+          "value_billion": 175.941
         },
         {
           "etf_code": "00982A",
@@ -14517,7 +14517,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 8.99,
           "shares": 178000.0,
-          "value_billion": 3.769
+          "value_billion": 3.772
         },
         {
           "etf_code": "00410A",
@@ -14531,7 +14531,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 7.35,
           "shares": 1246000.0,
-          "value_billion": 26.393
+          "value_billion": 26.414
         },
         {
           "etf_code": "00987A",
@@ -14559,7 +14559,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 5.67,
           "shares": 6000.0,
-          "value_billion": 0.124
+          "value_billion": 0.128
         },
         {
           "etf_code": "00984A",
@@ -14577,7 +14577,7 @@
       "name": "聯發科",
       "etf_count": 27,
       "total_shares": 15728300.0,
-      "total_value_billion": 551.1,
+      "total_value_billion": 552.8,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -14598,7 +14598,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 8.26,
           "shares": 604000.0,
-          "value_billion": 21.286
+          "value_billion": 21.244
         },
         {
           "etf_code": "00994A",
@@ -14612,14 +14612,14 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 7.86,
           "shares": 374000.0,
-          "value_billion": 13.164
+          "value_billion": 13.157
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 7.69,
           "shares": 380000.0,
-          "value_billion": 13.331
+          "value_billion": 13.344
         },
         {
           "etf_code": "00995A",
@@ -14633,21 +14633,21 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 7.29,
           "shares": 87000.0,
-          "value_billion": 3.056
+          "value_billion": 3.059
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 7.23,
           "shares": 2180000.0,
-          "value_billion": 76.608
+          "value_billion": 76.584
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 7.15,
           "shares": 4793000.0,
-          "value_billion": 168.495
+          "value_billion": 168.44
         },
         {
           "etf_code": "00980A",
@@ -14682,7 +14682,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 6.27,
           "shares": 3439000.0,
-          "value_billion": 119.165
+          "value_billion": 120.96
         },
         {
           "etf_code": "00987A",
@@ -14710,7 +14710,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 4.7,
           "shares": 3000.0,
-          "value_billion": 0.102
+          "value_billion": 0.106
         },
         {
           "etf_code": "00999A",
@@ -14724,7 +14724,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 4.6,
           "shares": 471000.0,
-          "value_billion": 16.518
+          "value_billion": 16.531
         },
         {
           "etf_code": "00418A",
@@ -14777,7 +14777,7 @@
       "name": "台光電",
       "etf_count": 27,
       "total_shares": 14863802.0,
-      "total_value_billion": 481.49,
+      "total_value_billion": 483.08,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -14805,14 +14805,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 6.84,
           "shares": 4959000.0,
-          "value_billion": 161.19
+          "value_billion": 161.137
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 6.42,
           "shares": 343000.0,
-          "value_billion": 11.13
+          "value_billion": 11.141
         },
         {
           "etf_code": "00413A",
@@ -14826,28 +14826,28 @@
           "etf_name": "主動國泰動能高息",
           "weight": 5.9,
           "shares": 467000.0,
-          "value_billion": 15.204
+          "value_billion": 15.174
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 5.8,
           "shares": 3440000.0,
-          "value_billion": 110.232
+          "value_billion": 111.892
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 5.79,
           "shares": 4000.0,
-          "value_billion": 0.126
+          "value_billion": 0.13
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 5.58,
           "shares": 617000.0,
-          "value_billion": 20.037
+          "value_billion": 20.053
         },
         {
           "etf_code": "00418A",
@@ -14889,7 +14889,7 @@
           "etf_name": "主動統一升級50",
           "weight": 4.97,
           "shares": 1620000.0,
-          "value_billion": 52.661
+          "value_billion": 52.645
         },
         {
           "etf_code": "00415A",
@@ -14910,14 +14910,14 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 4.12,
           "shares": 212000.0,
-          "value_billion": 6.9
+          "value_billion": 6.896
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 3.87,
           "shares": 50000.0,
-          "value_billion": 1.622
+          "value_billion": 1.624
         },
         {
           "etf_code": "00999A",
@@ -14977,7 +14977,7 @@
       "name": "南亞",
       "etf_count": 19,
       "total_shares": 68629000.0,
-      "total_value_billion": 125.25,
+      "total_value_billion": 125.89,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -15026,14 +15026,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 2.68,
           "shares": 5245000.0,
-          "value_billion": 9.624
+          "value_billion": 9.631
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 2.35,
           "shares": 537000.0,
-          "value_billion": 0.985
+          "value_billion": 0.986
         },
         {
           "etf_code": "00984A",
@@ -15047,7 +15047,7 @@
           "etf_name": "主動統一升級50",
           "weight": 2.27,
           "shares": 13100000.0,
-          "value_billion": 24.052
+          "value_billion": 24.045
         },
         {
           "etf_code": "00415A",
@@ -15068,7 +15068,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 2.2,
           "shares": 23158000.0,
-          "value_billion": 41.812
+          "value_billion": 42.442
         },
         {
           "etf_code": "00999A",
@@ -15082,7 +15082,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.66,
           "shares": 1567000.0,
-          "value_billion": 2.878
+          "value_billion": 2.881
         },
         {
           "etf_code": "00404A",
@@ -15103,7 +15103,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.09,
           "shares": 121000.0,
-          "value_billion": 0.232
+          "value_billion": 0.231
         },
         {
           "etf_code": "00405A",
@@ -15121,7 +15121,7 @@
       "name": "鴻海",
       "etf_count": 13,
       "total_shares": 21036000.0,
-      "total_value_billion": 47.02,
+      "total_value_billion": 47.23,
       "etfs": [
         {
           "etf_code": "00980A",
@@ -15156,7 +15156,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.09,
           "shares": 1249000.0,
-          "value_billion": 2.809
+          "value_billion": 2.803
         },
         {
           "etf_code": "00984A",
@@ -15170,14 +15170,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.74,
           "shares": 6345000.0,
-          "value_billion": 14.064
+          "value_billion": 14.276
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.72,
           "shares": 3400000.0,
-          "value_billion": 7.629
+          "value_billion": 7.627
         },
         {
           "etf_code": "00419A",
@@ -15198,7 +15198,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.44,
           "shares": 4637000.0,
-          "value_billion": 10.369
+          "value_billion": 10.366
         },
         {
           "etf_code": "00996A",
@@ -15223,14 +15223,14 @@
       "name": "健策",
       "etf_count": 26,
       "total_shares": 7558600.0,
-      "total_value_billion": 371.07,
+      "total_value_billion": 372.27,
       "etfs": [
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 6.58,
           "shares": 3000.0,
-          "value_billion": 0.143
+          "value_billion": 0.148
         },
         {
           "etf_code": "00415A",
@@ -15251,14 +15251,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 5.62,
           "shares": 2689000.0,
-          "value_billion": 132.44
+          "value_billion": 132.396
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 5.58,
           "shares": 1200000.0,
-          "value_billion": 59.125
+          "value_billion": 59.106
         },
         {
           "etf_code": "00416A",
@@ -15300,7 +15300,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 4.94,
           "shares": 258000.0,
-          "value_billion": 12.73
+          "value_billion": 12.705
         },
         {
           "etf_code": "00991A",
@@ -15314,14 +15314,14 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 4.71,
           "shares": 160000.0,
-          "value_billion": 7.888
+          "value_billion": 7.884
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 4.51,
           "shares": 159000.0,
-          "value_billion": 7.819
+          "value_billion": 7.826
         },
         {
           "etf_code": "00410A",
@@ -15335,7 +15335,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 4.36,
           "shares": 1707000.0,
-          "value_billion": 82.864
+          "value_billion": 84.112
         },
         {
           "etf_code": "00999A",
@@ -15377,14 +15377,14 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.99,
           "shares": 17000.0,
-          "value_billion": 0.834
+          "value_billion": 0.835
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 1.93,
           "shares": 141000.0,
-          "value_billion": 6.93
+          "value_billion": 6.936
         },
         {
           "etf_code": "00984A",
@@ -15416,7 +15416,7 @@
       "name": "川湖",
       "etf_count": 20,
       "total_shares": 2128600.0,
-      "total_value_billion": 117.15,
+      "total_value_billion": 117.55,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -15430,14 +15430,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 3.95,
           "shares": 184000.0,
-          "value_billion": 10.179
+          "value_billion": 10.159
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 3.72,
           "shares": 242000.0,
-          "value_billion": 13.358
+          "value_billion": 13.369
         },
         {
           "etf_code": "00418A",
@@ -15479,7 +15479,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 2.5,
           "shares": 19000.0,
-          "value_billion": 1.048
+          "value_billion": 1.049
         },
         {
           "etf_code": "00415A",
@@ -15493,7 +15493,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 2.46,
           "shares": 1000.0,
-          "value_billion": 0.054
+          "value_billion": 0.055
         },
         {
           "etf_code": "00416A",
@@ -15528,14 +15528,14 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 1.65,
           "shares": 50000.0,
-          "value_billion": 2.763
+          "value_billion": 2.762
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 1.42,
           "shares": 496000.0,
-          "value_billion": 26.988
+          "value_billion": 27.394
         },
         {
           "etf_code": "00401A",
@@ -15556,7 +15556,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.67,
           "shares": 21000.0,
-          "value_billion": 1.162
+          "value_billion": 1.163
         }
       ],
       "avg_weight": 2.54,
@@ -15567,7 +15567,7 @@
       "name": "台達電",
       "etf_count": 19,
       "total_shares": 15236190.0,
-      "total_value_billion": 156.92,
+      "total_value_billion": 157.59,
       "etfs": [
         {
           "etf_code": "00418A",
@@ -15581,7 +15581,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 4.51,
           "shares": 183000.0,
-          "value_billion": 1.891
+          "value_billion": 1.892
         },
         {
           "etf_code": "00413A",
@@ -15595,7 +15595,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 3.56,
           "shares": 8106000.0,
-          "value_billion": 83.894
+          "value_billion": 83.866
         },
         {
           "etf_code": "00408A",
@@ -15637,14 +15637,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 2.36,
           "shares": 4403000.0,
-          "value_billion": 44.853
+          "value_billion": 45.529
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 2.27,
           "shares": 381000.0,
-          "value_billion": 3.935
+          "value_billion": 3.939
         },
         {
           "etf_code": "00999A",
@@ -15665,14 +15665,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.43,
           "shares": 355000.0,
-          "value_billion": 3.685
+          "value_billion": 3.678
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.38,
           "shares": 3000.0,
-          "value_billion": 0.03
+          "value_billion": 0.031
         },
         {
           "etf_code": "00401A",
@@ -15711,7 +15711,7 @@
       "name": "欣興",
       "etf_count": 24,
       "total_shares": 48440600.0,
-      "total_value_billion": 271.38,
+      "total_value_billion": 271.69,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -15732,14 +15732,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 5.25,
           "shares": 21000.0,
-          "value_billion": 0.114
+          "value_billion": 0.118
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 4.96,
           "shares": 20843000.0,
-          "value_billion": 116.886
+          "value_billion": 116.848
         },
         {
           "etf_code": "00418A",
@@ -15753,7 +15753,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 4.2,
           "shares": 2691000.0,
-          "value_billion": 15.082
+          "value_billion": 15.094
         },
         {
           "etf_code": "00987A",
@@ -15767,7 +15767,7 @@
           "etf_name": "主動統一升級50",
           "weight": 4.03,
           "shares": 7620000.0,
-          "value_billion": 42.701
+          "value_billion": 42.688
         },
         {
           "etf_code": "00413A",
@@ -15795,7 +15795,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 3.78,
           "shares": 1170000.0,
-          "value_billion": 6.553
+          "value_billion": 6.559
         },
         {
           "etf_code": "00408A",
@@ -15823,7 +15823,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 2.62,
           "shares": 780000.0,
-          "value_billion": 4.388
+          "value_billion": 4.386
         },
         {
           "etf_code": "00995A",
@@ -15851,14 +15851,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.53,
           "shares": 700000.0,
-          "value_billion": 3.943
+          "value_billion": 3.935
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 1.16,
           "shares": 3978000.0,
-          "value_billion": 22.046
+          "value_billion": 22.378
         },
         {
           "etf_code": "00401A",
@@ -15890,7 +15890,7 @@
       "name": "聯茂",
       "etf_count": 7,
       "total_shares": 5521000.0,
-      "total_value_billion": 22.29,
+      "total_value_billion": 22.4,
       "etfs": [
         {
           "etf_code": "00980A",
@@ -15911,7 +15911,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.58,
           "shares": 163000.0,
-          "value_billion": 0.662
+          "value_billion": 0.663
         },
         {
           "etf_code": "00982A",
@@ -15925,7 +15925,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.66,
           "shares": 579000.0,
-          "value_billion": 2.37
+          "value_billion": 2.372
         },
         {
           "etf_code": "00995A",
@@ -15939,7 +15939,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.38,
           "shares": 1821000.0,
-          "value_billion": 7.222
+          "value_billion": 7.331
         }
       ],
       "avg_weight": 1.37,
@@ -15950,14 +15950,14 @@
       "name": "日月光投控",
       "etf_count": 23,
       "total_shares": 66476002.0,
-      "total_value_billion": 336.59,
+      "total_value_billion": 337.73,
       "etfs": [
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 5.91,
           "shares": 27417000.0,
-          "value_billion": 139.274
+          "value_billion": 139.228
         },
         {
           "etf_code": "00415A",
@@ -15985,14 +15985,14 @@
           "etf_name": "主動凱基台灣",
           "weight": 4.21,
           "shares": 1439000.0,
-          "value_billion": 7.298
+          "value_billion": 7.306
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 4.08,
           "shares": 15482000.0,
-          "value_billion": 77.543
+          "value_billion": 78.711
         },
         {
           "etf_code": "00985A",
@@ -16020,7 +16020,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 3.59,
           "shares": 1183000.0,
-          "value_billion": 6.013
+          "value_billion": 6.009
         },
         {
           "etf_code": "00994A",
@@ -16041,7 +16041,7 @@
           "etf_name": "主動統一升級50",
           "weight": 3.19,
           "shares": 6650000.0,
-          "value_billion": 33.801
+          "value_billion": 33.79
         },
         {
           "etf_code": "00401A",
@@ -16083,7 +16083,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.53,
           "shares": 773000.0,
-          "value_billion": 3.943
+          "value_billion": 3.935
         },
         {
           "etf_code": "00996A",
@@ -16097,14 +16097,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.36,
           "shares": 6000.0,
-          "value_billion": 0.03
+          "value_billion": 0.031
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 1.07,
           "shares": 755000.0,
-          "value_billion": 3.842
+          "value_billion": 3.845
         },
         {
           "etf_code": "00418A",
@@ -16122,7 +16122,7 @@
       "name": "創意",
       "etf_count": 23,
       "total_shares": 4310324.0,
-      "total_value_billion": 276.67,
+      "total_value_billion": 277.65,
       "etfs": [
         {
           "etf_code": "00416A",
@@ -16136,7 +16136,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 7.18,
           "shares": 2500.0,
-          "value_billion": 0.157
+          "value_billion": 0.162
         },
         {
           "etf_code": "00413A",
@@ -16164,28 +16164,28 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 5.38,
           "shares": 35000.0,
-          "value_billion": 2.255
+          "value_billion": 2.257
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 5.36,
           "shares": 139000.0,
-          "value_billion": 8.977
+          "value_billion": 8.972
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 5.14,
           "shares": 845000.0,
-          "value_billion": 54.462
+          "value_billion": 54.445
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 4.86,
           "shares": 131000.0,
-          "value_billion": 8.425
+          "value_billion": 8.434
         },
         {
           "etf_code": "00993A",
@@ -16199,7 +16199,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 4.52,
           "shares": 252000.0,
-          "value_billion": 16.231
+          "value_billion": 16.244
         },
         {
           "etf_code": "00994A",
@@ -16220,7 +16220,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 3.61,
           "shares": 1081000.0,
-          "value_billion": 68.61
+          "value_billion": 69.643
         },
         {
           "etf_code": "00995A",
@@ -16234,7 +16234,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 3.52,
           "shares": 1288000.0,
-          "value_billion": 82.952
+          "value_billion": 82.924
         },
         {
           "etf_code": "00980A",
@@ -16255,7 +16255,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 2.08,
           "shares": 83000.0,
-          "value_billion": 5.36
+          "value_billion": 5.35
         },
         {
           "etf_code": "00404A",
@@ -16294,14 +16294,14 @@
       "name": "健鼎",
       "etf_count": 16,
       "total_shares": 7551000.0,
-      "total_value_billion": 36.48,
+      "total_value_billion": 36.47,
       "etfs": [
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 4.67,
           "shares": 2489000.0,
-          "value_billion": 12.035
+          "value_billion": 12.011
         },
         {
           "etf_code": "00408A",
@@ -16357,7 +16357,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.82,
           "shares": 610000.0,
-          "value_billion": 2.945
+          "value_billion": 2.947
         },
         {
           "etf_code": "00407A",
@@ -16378,7 +16378,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.32,
           "shares": 700000.0,
-          "value_billion": 3.391
+          "value_billion": 3.39
         },
         {
           "etf_code": "00991A",
@@ -16417,7 +16417,7 @@
       "name": "奇鋐",
       "etf_count": 26,
       "total_shares": 21515400.0,
-      "total_value_billion": 498.71,
+      "total_value_billion": 500.3,
       "etfs": [
         {
           "etf_code": "00991A",
@@ -16438,14 +16438,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 7.63,
           "shares": 7732000.0,
-          "value_billion": 179.807
+          "value_billion": 179.748
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 6.58,
           "shares": 3000000.0,
-          "value_billion": 69.72
+          "value_billion": 69.699
         },
         {
           "etf_code": "00418A",
@@ -16466,14 +16466,14 @@
           "etf_name": "主動凱基台灣",
           "weight": 6.24,
           "shares": 466000.0,
-          "value_billion": 10.818
+          "value_billion": 10.828
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 6.21,
           "shares": 6000.0,
-          "value_billion": 0.135
+          "value_billion": 0.14
         },
         {
           "etf_code": "00416A",
@@ -16494,14 +16494,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 5.96,
           "shares": 921000.0,
-          "value_billion": 21.402
+          "value_billion": 21.418
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 5.74,
           "shares": 4759000.0,
-          "value_billion": 109.092
+          "value_billion": 110.735
         },
         {
           "etf_code": "00995A",
@@ -16515,14 +16515,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 5.26,
           "shares": 582000.0,
-          "value_billion": 13.555
+          "value_billion": 13.528
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 4.98,
           "shares": 358000.0,
-          "value_billion": 8.341
+          "value_billion": 8.336
         },
         {
           "etf_code": "00410A",
@@ -16543,7 +16543,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 3.49,
           "shares": 63000.0,
-          "value_billion": 1.463
+          "value_billion": 1.464
         },
         {
           "etf_code": "00415A",
@@ -16610,7 +16610,7 @@
       "name": "南亞科",
       "etf_count": 9,
       "total_shares": 5136000.0,
-      "total_value_billion": 13.87,
+      "total_value_billion": 13.88,
       "etfs": [
         {
           "etf_code": "00415A",
@@ -16652,14 +16652,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.49,
           "shares": 650000.0,
-          "value_billion": 1.76
+          "value_billion": 1.761
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 0.36,
           "shares": 230000.0,
-          "value_billion": 0.624
+          "value_billion": 0.625
         },
         {
           "etf_code": "00996A",
@@ -16684,7 +16684,7 @@
       "name": "大立光",
       "etf_count": 21,
       "total_shares": 2048200.0,
-      "total_value_billion": 78.96,
+      "total_value_billion": 79.21,
       "etfs": [
         {
           "etf_code": "00410A",
@@ -16698,7 +16698,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 4.46,
           "shares": 414000.0,
-          "value_billion": 16.015
+          "value_billion": 16.028
         },
         {
           "etf_code": "00413A",
@@ -16754,14 +16754,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.72,
           "shares": 1000.0,
-          "value_billion": 0.037
+          "value_billion": 0.039
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 1.64,
           "shares": 450000.0,
-          "value_billion": 17.377
+          "value_billion": 17.372
         },
         {
           "etf_code": "00401A",
@@ -16775,21 +16775,21 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.18,
           "shares": 53000.0,
-          "value_billion": 2.046
+          "value_billion": 2.048
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.11,
           "shares": 12000.0,
-          "value_billion": 0.465
+          "value_billion": 0.466
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 1.01,
           "shares": 67000.0,
-          "value_billion": 2.603
+          "value_billion": 2.598
         },
         {
           "etf_code": "00994A",
@@ -16803,7 +16803,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.85,
           "shares": 425000.0,
-          "value_billion": 16.155
+          "value_billion": 16.398
         },
         {
           "etf_code": "00408A",
@@ -16842,14 +16842,14 @@
       "name": "金像電",
       "etf_count": 16,
       "total_shares": 19588000.0,
-      "total_value_billion": 119.58,
+      "total_value_billion": 120.05,
       "etfs": [
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 3.54,
           "shares": 13000.0,
-          "value_billion": 0.077
+          "value_billion": 0.08
         },
         {
           "etf_code": "00416A",
@@ -16863,14 +16863,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 2.51,
           "shares": 1054000.0,
-          "value_billion": 6.468
+          "value_billion": 6.455
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 2.4,
           "shares": 9220000.0,
-          "value_billion": 56.558
+          "value_billion": 56.539
         },
         {
           "etf_code": "00413A",
@@ -16891,14 +16891,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 1.78,
           "shares": 5603000.0,
-          "value_billion": 33.83
+          "value_billion": 34.339
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 1.75,
           "shares": 477000.0,
-          "value_billion": 2.931
+          "value_billion": 2.929
         },
         {
           "etf_code": "00985A",
@@ -16947,7 +16947,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.85,
           "shares": 242000.0,
-          "value_billion": 1.474
+          "value_billion": 1.475
         },
         {
           "etf_code": "00984A",
@@ -16965,7 +16965,7 @@
       "name": "緯創",
       "etf_count": 15,
       "total_shares": 19503000.0,
-      "total_value_billion": 28.53,
+      "total_value_billion": 28.6,
       "etfs": [
         {
           "etf_code": "00415A",
@@ -17007,21 +17007,21 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.04,
           "shares": 2553000.0,
-          "value_billion": 3.735
+          "value_billion": 3.737
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 1.0,
           "shares": 1178000.0,
-          "value_billion": 1.734
+          "value_billion": 1.735
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 0.92,
           "shares": 1614000.0,
-          "value_billion": 2.371
+          "value_billion": 2.366
         },
         {
           "etf_code": "00984A",
@@ -17042,7 +17042,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.21,
           "shares": 2800000.0,
-          "value_billion": 3.991
+          "value_billion": 4.051
         },
         {
           "etf_code": "00985A",
@@ -17081,7 +17081,7 @@
       "name": "中信金",
       "etf_count": 6,
       "total_shares": 31156000.0,
-      "total_value_billion": 17.47,
+      "total_value_billion": 17.45,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -17109,21 +17109,21 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.88,
           "shares": 4012000.0,
-          "value_billion": 2.268
+          "value_billion": 2.263
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.53,
           "shares": 10000000.0,
-          "value_billion": 5.616
+          "value_billion": 5.614
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.22,
           "shares": 9355000.0,
-          "value_billion": 5.184
+          "value_billion": 5.183
         }
       ],
       "avg_weight": 1.17,
@@ -17134,7 +17134,7 @@
       "name": "廣達",
       "etf_count": 12,
       "total_shares": 4813500.0,
-      "total_value_billion": 14.25,
+      "total_value_billion": 14.33,
       "etfs": [
         {
           "etf_code": "00999A",
@@ -17183,7 +17183,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.32,
           "shares": 2054000.0,
-          "value_billion": 6.082
+          "value_billion": 6.173
         },
         {
           "etf_code": "00994A",
@@ -17229,7 +17229,7 @@
       "name": "聯亞",
       "etf_count": 16,
       "total_shares": 1959100.0,
-      "total_value_billion": 25.2,
+      "total_value_billion": 25.21,
       "etfs": [
         {
           "etf_code": "00416A",
@@ -17299,7 +17299,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.16,
           "shares": 157000.0,
-          "value_billion": 2.011
+          "value_billion": 2.013
         },
         {
           "etf_code": "00408A",
@@ -17313,14 +17313,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.14,
           "shares": 2000.0,
-          "value_billion": 0.025
+          "value_billion": 0.026
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 1.07,
           "shares": 298000.0,
-          "value_billion": 3.842
+          "value_billion": 3.845
         },
         {
           "etf_code": "00993A",
@@ -17352,21 +17352,21 @@
       "name": "信驊",
       "etf_count": 21,
       "total_shares": 1186940.0,
-      "total_value_billion": 114.46,
+      "total_value_billion": 114.67,
       "etfs": [
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 5.96,
           "shares": 103300.0,
-          "value_billion": 9.982
+          "value_billion": 9.976
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 5.37,
           "shares": 1250.0,
-          "value_billion": 0.117
+          "value_billion": 0.121
         },
         {
           "etf_code": "00415A",
@@ -17401,7 +17401,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 2.87,
           "shares": 76400.0,
-          "value_billion": 7.396
+          "value_billion": 7.381
         },
         {
           "etf_code": "00994A",
@@ -17415,14 +17415,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 2.2,
           "shares": 82000.0,
-          "value_billion": 7.9
+          "value_billion": 7.906
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 1.88,
           "shares": 33900.0,
-          "value_billion": 3.259
+          "value_billion": 3.262
         },
         {
           "etf_code": "00404A",
@@ -17436,7 +17436,7 @@
           "etf_name": "主動統一升級50",
           "weight": 1.78,
           "shares": 195500.0,
-          "value_billion": 18.861
+          "value_billion": 18.855
         },
         {
           "etf_code": "00993A",
@@ -17485,14 +17485,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.85,
           "shares": 206900.0,
-          "value_billion": 20.031
+          "value_billion": 20.024
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.83,
           "shares": 165000.0,
-          "value_billion": 15.775
+          "value_billion": 16.012
         },
         {
           "etf_code": "00413A",
@@ -17538,7 +17538,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.32,
           "shares": 1160000.0,
-          "value_billion": 1.149
+          "value_billion": 1.15
         },
         {
           "etf_code": "00996A",
@@ -17563,7 +17563,7 @@
       "name": "文曄",
       "etf_count": 9,
       "total_shares": 12816000.0,
-      "total_value_billion": 27.51,
+      "total_value_billion": 27.5,
       "etfs": [
         {
           "etf_code": "00985A",
@@ -17577,14 +17577,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.84,
           "shares": 2208000.0,
-          "value_billion": 4.742
+          "value_billion": 4.732
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 1.74,
           "shares": 2922000.0,
-          "value_billion": 6.248
+          "value_billion": 6.253
         },
         {
           "etf_code": "00404A",
@@ -17605,7 +17605,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.55,
           "shares": 2700000.0,
-          "value_billion": 5.828
+          "value_billion": 5.826
         },
         {
           "etf_code": "00993A",
@@ -17637,7 +17637,7 @@
       "name": "玉山金",
       "etf_count": 5,
       "total_shares": 30258622.0,
-      "total_value_billion": 10.94,
+      "total_value_billion": 11.03,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -17672,7 +17672,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.32,
           "shares": 17036000.0,
-          "value_billion": 6.082
+          "value_billion": 6.173
         }
       ],
       "avg_weight": 1.24,
@@ -17683,7 +17683,7 @@
       "name": "聯電",
       "etf_count": 14,
       "total_shares": 78604000.0,
-      "total_value_billion": 64.32,
+      "total_value_billion": 64.61,
       "etfs": [
         {
           "etf_code": "00985A",
@@ -17711,7 +17711,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 1.38,
           "shares": 39621000.0,
-          "value_billion": 32.521
+          "value_billion": 32.51
         },
         {
           "etf_code": "00980A",
@@ -17739,7 +17739,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 1.04,
           "shares": 24368000.0,
-          "value_billion": 19.766
+          "value_billion": 20.063
         },
         {
           "etf_code": "00993A",
@@ -17753,7 +17753,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.43,
           "shares": 900000.0,
-          "value_billion": 0.745
+          "value_billion": 0.746
         },
         {
           "etf_code": "00995A",
@@ -17792,7 +17792,7 @@
       "name": "鴻勁",
       "etf_count": 6,
       "total_shares": 704000.0,
-      "total_value_billion": 17.03,
+      "total_value_billion": 17.17,
       "etfs": [
         {
           "etf_code": "00985A",
@@ -17827,7 +17827,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.47,
           "shares": 374000.0,
-          "value_billion": 8.933
+          "value_billion": 9.067
         },
         {
           "etf_code": "00404A",
@@ -17884,7 +17884,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 3.94,
           "shares": 17000.0,
-          "value_billion": 0.086
+          "value_billion": 0.089
         },
         {
           "etf_code": "00415A",
@@ -17898,7 +17898,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 1.62,
           "shares": 7342000.0,
-          "value_billion": 38.177
+          "value_billion": 38.164
         },
         {
           "etf_code": "00982A",
@@ -17919,7 +17919,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.77,
           "shares": 533000.0,
-          "value_billion": 2.765
+          "value_billion": 2.767
         },
         {
           "etf_code": "00993A",
@@ -17951,35 +17951,35 @@
       "name": "智邦",
       "etf_count": 21,
       "total_shares": 18859523.0,
-      "total_value_billion": 299.04,
+      "total_value_billion": 299.83,
       "etfs": [
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 7.41,
           "shares": 780000.0,
-          "value_billion": 12.41
+          "value_billion": 12.404
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 5.99,
           "shares": 1355000.0,
-          "value_billion": 21.509
+          "value_billion": 21.526
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 5.49,
           "shares": 8132000.0,
-          "value_billion": 129.376
+          "value_billion": 129.333
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 5.07,
           "shares": 554000.0,
-          "value_billion": 8.789
+          "value_billion": 8.798
         },
         {
           "etf_code": "00991A",
@@ -18007,14 +18007,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 3.08,
           "shares": 498000.0,
-          "value_billion": 7.937
+          "value_billion": 7.921
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 2.98,
           "shares": 3617000.0,
-          "value_billion": 56.637
+          "value_billion": 57.49
         },
         {
           "etf_code": "00985A",
@@ -18028,7 +18028,7 @@
           "etf_name": "主動統一升級50",
           "weight": 2.43,
           "shares": 1620000.0,
-          "value_billion": 25.748
+          "value_billion": 25.74
         },
         {
           "etf_code": "00995A",
@@ -18049,7 +18049,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.42,
           "shares": 2000.0,
-          "value_billion": 0.031
+          "value_billion": 0.032
         },
         {
           "etf_code": "00999A",
@@ -18130,7 +18130,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 2.87,
           "shares": 18000.0,
-          "value_billion": 0.063
+          "value_billion": 0.065
         },
         {
           "etf_code": "00985A",
@@ -18144,7 +18144,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.33,
           "shares": 1334013.0,
-          "value_billion": 4.776
+          "value_billion": 4.78
         },
         {
           "etf_code": "00415A",
@@ -18172,7 +18172,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.38,
           "shares": 274000.0,
-          "value_billion": 0.979
+          "value_billion": 0.977
         }
       ],
       "avg_weight": 1.85,
@@ -18183,7 +18183,7 @@
       "name": "旺矽",
       "etf_count": 25,
       "total_shares": 7613300.0,
-      "total_value_billion": 224.33,
+      "total_value_billion": 225.06,
       "etfs": [
         {
           "etf_code": "00418A",
@@ -18211,14 +18211,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 3.53,
           "shares": 2813000.0,
-          "value_billion": 83.187
+          "value_billion": 83.16
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 3.23,
           "shares": 183000.0,
-          "value_billion": 5.41
+          "value_billion": 5.407
         },
         {
           "etf_code": "00991A",
@@ -18232,14 +18232,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 2.99,
           "shares": 364000.0,
-          "value_billion": 10.737
+          "value_billion": 10.745
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 2.79,
           "shares": 1000000.0,
-          "value_billion": 29.562
+          "value_billion": 29.553
         },
         {
           "etf_code": "00408A",
@@ -18253,14 +18253,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 2.63,
           "shares": 2000.0,
-          "value_billion": 0.057
+          "value_billion": 0.059
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 2.59,
           "shares": 1690000.0,
-          "value_billion": 49.225
+          "value_billion": 49.966
         },
         {
           "etf_code": "00982A",
@@ -18309,21 +18309,21 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.79,
           "shares": 105000.0,
-          "value_billion": 3.103
+          "value_billion": 3.106
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.69,
           "shares": 24000.0,
-          "value_billion": 0.708
+          "value_billion": 0.709
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 1.67,
           "shares": 145000.0,
-          "value_billion": 4.304
+          "value_billion": 4.295
         },
         {
           "etf_code": "00999A",
@@ -18369,7 +18369,7 @@
       "name": "力旺",
       "etf_count": 13,
       "total_shares": 1038000.0,
-      "total_value_billion": 37.99,
+      "total_value_billion": 38.09,
       "etfs": [
         {
           "etf_code": "00410A",
@@ -18397,7 +18397,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 2.91,
           "shares": 204000.0,
-          "value_billion": 7.499
+          "value_billion": 7.484
         },
         {
           "etf_code": "00416A",
@@ -18425,7 +18425,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.7,
           "shares": 33000.0,
-          "value_billion": 1.214
+          "value_billion": 1.215
         },
         {
           "etf_code": "00418A",
@@ -18439,14 +18439,14 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 0.44,
           "shares": 5000.0,
-          "value_billion": 0.184
+          "value_billion": 0.185
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.38,
           "shares": 200000.0,
-          "value_billion": 7.222
+          "value_billion": 7.331
         },
         {
           "etf_code": "00995A",
@@ -18471,14 +18471,14 @@
       "name": "緯穎",
       "etf_count": 21,
       "total_shares": 9677137.0,
-      "total_value_billion": 161.6,
+      "total_value_billion": 161.91,
       "etfs": [
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 4.06,
           "shares": 2570956.0,
-          "value_billion": 43.019
+          "value_billion": 43.006
         },
         {
           "etf_code": "00408A",
@@ -18499,7 +18499,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 2.86,
           "shares": 4027561.0,
-          "value_billion": 67.398
+          "value_billion": 67.376
         },
         {
           "etf_code": "00995A",
@@ -18541,28 +18541,28 @@
           "etf_name": "主動群益科技創新",
           "weight": 2.05,
           "shares": 440675.0,
-          "value_billion": 7.361
+          "value_billion": 7.367
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 1.19,
           "shares": 1371711.0,
-          "value_billion": 22.617
+          "value_billion": 22.957
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 1.17,
           "shares": 180000.0,
-          "value_billion": 3.015
+          "value_billion": 3.009
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 0.99,
           "shares": 99139.0,
-          "value_billion": 1.658
+          "value_billion": 1.657
         },
         {
           "etf_code": "00980A",
@@ -18576,14 +18576,14 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.91,
           "shares": 94644.0,
-          "value_billion": 1.578
+          "value_billion": 1.579
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 0.75,
           "shares": 1000.0,
-          "value_billion": 0.016
+          "value_billion": 0.017
         },
         {
           "etf_code": "00993A",
@@ -18636,7 +18636,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.48,
           "shares": 1700000.0,
-          "value_billion": 5.315
+          "value_billion": 5.319
         },
         {
           "etf_code": "00999A",
@@ -18682,14 +18682,14 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.48,
           "shares": 1157000.0,
-          "value_billion": 5.315
+          "value_billion": 5.319
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.43,
           "shares": 7000.0,
-          "value_billion": 0.031
+          "value_billion": 0.032
         },
         {
           "etf_code": "00415A",
@@ -18763,7 +18763,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.46,
           "shares": 102000.0,
-          "value_billion": 1.652
+          "value_billion": 1.653
         },
         {
           "etf_code": "00404A",
@@ -18802,21 +18802,21 @@
       "name": "國巨*",
       "etf_count": 9,
       "total_shares": 30695000.0,
-      "total_value_billion": 99.28,
+      "total_value_billion": 99.24,
       "etfs": [
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 4.05,
           "shares": 526000.0,
-          "value_billion": 1.698
+          "value_billion": 1.699
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 3.23,
           "shares": 23519000.0,
-          "value_billion": 76.118
+          "value_billion": 76.092
         },
         {
           "etf_code": "00985A",
@@ -18830,7 +18830,7 @@
           "etf_name": "主動統一升級50",
           "weight": 1.34,
           "shares": 4400000.0,
-          "value_billion": 14.198
+          "value_billion": 14.194
         },
         {
           "etf_code": "00980A",
@@ -18876,7 +18876,7 @@
       "name": "致茂",
       "etf_count": 9,
       "total_shares": 1303800.0,
-      "total_value_billion": 11.57,
+      "total_value_billion": 11.61,
       "etfs": [
         {
           "etf_code": "00418A",
@@ -18890,14 +18890,14 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.99,
           "shares": 5000.0,
-          "value_billion": 0.043
+          "value_billion": 0.045
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.58,
           "shares": 74000.0,
-          "value_billion": 0.662
+          "value_billion": 0.663
         },
         {
           "etf_code": "00401A",
@@ -18918,21 +18918,21 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.56,
           "shares": 108000.0,
-          "value_billion": 0.971
+          "value_billion": 0.972
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.42,
           "shares": 500000.0,
-          "value_billion": 4.45
+          "value_billion": 4.449
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.12,
           "shares": 261000.0,
-          "value_billion": 2.281
+          "value_billion": 2.315
         },
         {
           "etf_code": "00981A",
@@ -18950,7 +18950,7 @@
       "name": "欣銓",
       "etf_count": 14,
       "total_shares": 15341000.0,
-      "total_value_billion": 21.98,
+      "total_value_billion": 22.11,
       "etfs": [
         {
           "etf_code": "00987A",
@@ -18992,7 +18992,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.83,
           "shares": 2057000.0,
-          "value_billion": 2.98
+          "value_billion": 2.983
         },
         {
           "etf_code": "00980A",
@@ -19006,7 +19006,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.46,
           "shares": 6181000.0,
-          "value_billion": 8.743
+          "value_billion": 8.874
         },
         {
           "etf_code": "00408A",
@@ -19041,7 +19041,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.19,
           "shares": 3114000.0,
-          "value_billion": 4.478
+          "value_billion": 4.476
         },
         {
           "etf_code": "00400A",
@@ -19087,7 +19087,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.88,
           "shares": 191000.0,
-          "value_billion": 1.526
+          "value_billion": 1.527
         },
         {
           "etf_code": "00980A",
@@ -19101,7 +19101,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.42,
           "shares": 133000.0,
-          "value_billion": 1.082
+          "value_billion": 1.08
         },
         {
           "etf_code": "00991A",
@@ -19119,7 +19119,7 @@
       "name": "穎崴",
       "etf_count": 10,
       "total_shares": 842100.0,
-      "total_value_billion": 22.02,
+      "total_value_billion": 22.2,
       "etfs": [
         {
           "etf_code": "00413A",
@@ -19133,7 +19133,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.18,
           "shares": 1000.0,
-          "value_billion": 0.026
+          "value_billion": 0.027
         },
         {
           "etf_code": "00999A",
@@ -19147,7 +19147,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.63,
           "shares": 463000.0,
-          "value_billion": 11.974
+          "value_billion": 12.154
         },
         {
           "etf_code": "00980A",
@@ -19161,7 +19161,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.59,
           "shares": 57000.0,
-          "value_billion": 1.52
+          "value_billion": 1.517
         },
         {
           "etf_code": "00401A",
@@ -19175,7 +19175,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.42,
           "shares": 170000.0,
-          "value_billion": 4.45
+          "value_billion": 4.449
         },
         {
           "etf_code": "00981A",
@@ -19200,21 +19200,21 @@
       "name": "貿聯-KY",
       "etf_count": 16,
       "total_shares": 10244984.0,
-      "total_value_billion": 117.42,
+      "total_value_billion": 117.89,
       "etfs": [
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 2.75,
           "shares": 616000.0,
-          "value_billion": 7.087
+          "value_billion": 7.073
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 2.46,
           "shares": 769000.0,
-          "value_billion": 8.834
+          "value_billion": 8.841
         },
         {
           "etf_code": "00993A",
@@ -19228,35 +19228,35 @@
           "etf_name": "主動統一台股增長",
           "weight": 2.22,
           "shares": 4539848.0,
-          "value_billion": 52.316
+          "value_billion": 52.299
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 2.06,
           "shares": 300000.0,
-          "value_billion": 3.45
+          "value_billion": 3.448
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 2.05,
           "shares": 4000.0,
-          "value_billion": 0.045
+          "value_billion": 0.046
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 1.95,
           "shares": 294000.0,
-          "value_billion": 3.381
+          "value_billion": 3.384
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 1.75,
           "shares": 2935800.0,
-          "value_billion": 33.26
+          "value_billion": 33.761
         },
         {
           "etf_code": "00985A",
@@ -19323,14 +19323,14 @@
       "name": "高力",
       "etf_count": 21,
       "total_shares": 7581000.0,
-      "total_value_billion": 91.97,
+      "total_value_billion": 92.19,
       "etfs": [
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 5.89,
           "shares": 1743000.0,
-          "value_billion": 21.15
+          "value_billion": 21.167
         },
         {
           "etf_code": "00410A",
@@ -19351,7 +19351,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 3.25,
           "shares": 6000.0,
-          "value_billion": 0.071
+          "value_billion": 0.073
         },
         {
           "etf_code": "00408A",
@@ -19379,14 +19379,14 @@
           "etf_name": "主動統一升級50",
           "weight": 2.16,
           "shares": 1880000.0,
-          "value_billion": 22.887
+          "value_billion": 22.88
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 1.88,
           "shares": 268000.0,
-          "value_billion": 3.259
+          "value_billion": 3.262
         },
         {
           "etf_code": "00995A",
@@ -19407,7 +19407,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 1.6,
           "shares": 220000.0,
-          "value_billion": 2.68
+          "value_billion": 2.678
         },
         {
           "etf_code": "00985A",
@@ -19442,7 +19442,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.76,
           "shares": 1209000.0,
-          "value_billion": 14.444
+          "value_billion": 14.662
         },
         {
           "etf_code": "00993A",
@@ -19456,7 +19456,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.51,
           "shares": 981000.0,
-          "value_billion": 12.019
+          "value_billion": 12.015
         },
         {
           "etf_code": "00980A",
@@ -19481,7 +19481,7 @@
       "name": "富世達",
       "etf_count": 11,
       "total_shares": 4289000.0,
-      "total_value_billion": 51.17,
+      "total_value_billion": 51.47,
       "etfs": [
         {
           "etf_code": "00418A",
@@ -19495,7 +19495,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.6,
           "shares": 3000.0,
-          "value_billion": 0.035
+          "value_billion": 0.036
         },
         {
           "etf_code": "00413A",
@@ -19509,14 +19509,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 1.02,
           "shares": 1643000.0,
-          "value_billion": 19.386
+          "value_billion": 19.678
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.96,
           "shares": 1877000.0,
-          "value_billion": 22.623
+          "value_billion": 22.616
         },
         {
           "etf_code": "00999A",
@@ -19544,7 +19544,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.46,
           "shares": 410000.0,
-          "value_billion": 4.874
+          "value_billion": 4.873
         },
         {
           "etf_code": "00407A",
@@ -19626,7 +19626,7 @@
       "name": "穩懋",
       "etf_count": 16,
       "total_shares": 14866000.0,
-      "total_value_billion": 79.42,
+      "total_value_billion": 79.85,
       "etfs": [
         {
           "etf_code": "00982A",
@@ -19682,21 +19682,21 @@
           "etf_name": "主動中信台灣收益",
           "weight": 1.52,
           "shares": 5466000.0,
-          "value_billion": 28.889
+          "value_billion": 29.324
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.47,
           "shares": 115000.0,
-          "value_billion": 0.616
+          "value_billion": 0.617
         },
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.43,
           "shares": 6000.0,
-          "value_billion": 0.031
+          "value_billion": 0.032
         },
         {
           "etf_code": "00408A",
@@ -19724,7 +19724,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.59,
           "shares": 190000.0,
-          "value_billion": 1.023
+          "value_billion": 1.024
         },
         {
           "etf_code": "00985A",
@@ -19763,7 +19763,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.58,
           "shares": 351000.0,
-          "value_billion": 2.083
+          "value_billion": 2.084
         }
       ],
       "avg_weight": 3.42,
@@ -19774,7 +19774,7 @@
       "name": "昇達科",
       "etf_count": 15,
       "total_shares": 3176960.0,
-      "total_value_billion": 49.27,
+      "total_value_billion": 49.37,
       "etfs": [
         {
           "etf_code": "00993A",
@@ -19809,7 +19809,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 4.69,
           "shares": 127000.0,
-          "value_billion": 1.966
+          "value_billion": 1.968
         },
         {
           "etf_code": "00416A",
@@ -19823,7 +19823,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 2.58,
           "shares": 598000.0,
-          "value_billion": 9.265
+          "value_billion": 9.272
         },
         {
           "etf_code": "00401A",
@@ -19844,7 +19844,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.38,
           "shares": 2000.0,
-          "value_billion": 0.03
+          "value_billion": 0.031
         },
         {
           "etf_code": "00994A",
@@ -19858,7 +19858,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.7,
           "shares": 78000.0,
-          "value_billion": 1.214
+          "value_billion": 1.215
         },
         {
           "etf_code": "00985A",
@@ -19872,7 +19872,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.27,
           "shares": 330000.0,
-          "value_billion": 5.132
+          "value_billion": 5.209
         },
         {
           "etf_code": "00405A",
@@ -19922,7 +19922,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.33,
           "shares": 118000.0,
-          "value_billion": 0.85
+          "value_billion": 0.849
         }
       ],
       "avg_weight": 1.64,
@@ -19997,7 +19997,7 @@
       "name": "研華",
       "etf_count": 14,
       "total_shares": 3896000.0,
-      "total_value_billion": 31.37,
+      "total_value_billion": 31.43,
       "etfs": [
         {
           "etf_code": "00415A",
@@ -20067,28 +20067,28 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.02,
           "shares": 456000.0,
-          "value_billion": 3.663
+          "value_billion": 3.666
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 0.72,
           "shares": 231000.0,
-          "value_billion": 1.855
+          "value_billion": 1.852
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 0.65,
           "shares": 135000.0,
-          "value_billion": 1.089
+          "value_billion": 1.088
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.15,
           "shares": 357000.0,
-          "value_billion": 2.851
+          "value_billion": 2.894
         },
         {
           "etf_code": "00403A",
@@ -20106,7 +20106,7 @@
       "name": "啟碁",
       "etf_count": 13,
       "total_shares": 9846000.0,
-      "total_value_billion": 27.32,
+      "total_value_billion": 27.41,
       "etfs": [
         {
           "etf_code": "00985A",
@@ -20148,14 +20148,14 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 1.15,
           "shares": 174000.0,
-          "value_billion": 0.482
+          "value_billion": 0.483
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 1.1,
           "shares": 1015000.0,
-          "value_billion": 2.835
+          "value_billion": 2.829
         },
         {
           "etf_code": "00993A",
@@ -20176,7 +20176,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.3,
           "shares": 2077000.0,
-          "value_billion": 5.702
+          "value_billion": 5.788
         },
         {
           "etf_code": "00405A",
@@ -20190,7 +20190,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.09,
           "shares": 350000.0,
-          "value_billion": 0.954
+          "value_billion": 0.953
         },
         {
           "etf_code": "00415A",
@@ -20254,7 +20254,7 @@
       "name": "大聯大",
       "etf_count": 8,
       "total_shares": 27145000.0,
-      "total_value_billion": 25.57,
+      "total_value_billion": 25.74,
       "etfs": [
         {
           "etf_code": "00985A",
@@ -20282,7 +20282,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.63,
           "shares": 1699000.0,
-          "value_billion": 1.624
+          "value_billion": 1.62
         },
         {
           "etf_code": "00995A",
@@ -20296,7 +20296,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.59,
           "shares": 12000000.0,
-          "value_billion": 11.213
+          "value_billion": 11.382
         },
         {
           "etf_code": "00993A",
@@ -20449,7 +20449,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.68,
           "shares": 917000.0,
-          "value_billion": 2.442
+          "value_billion": 2.444
         },
         {
           "etf_code": "00413A",
@@ -20530,7 +20530,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.48,
           "shares": 282000.0,
-          "value_billion": 0.832
+          "value_billion": 0.833
         }
       ],
       "avg_weight": 1.06,
@@ -20691,7 +20691,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 5.2,
           "shares": 831000.0,
-          "value_billion": 2.18
+          "value_billion": 2.182
         },
         {
           "etf_code": "00418A",
@@ -20751,7 +20751,7 @@
       "name": "世芯-KY",
       "etf_count": 17,
       "total_shares": 2024617.0,
-      "total_value_billion": 83.27,
+      "total_value_billion": 83.44,
       "etfs": [
         {
           "etf_code": "00410A",
@@ -20765,7 +20765,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 4.59,
           "shares": 186000.0,
-          "value_billion": 7.687
+          "value_billion": 7.683
         },
         {
           "etf_code": "00408A",
@@ -20779,14 +20779,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 4.36,
           "shares": 272000.0,
-          "value_billion": 11.236
+          "value_billion": 11.213
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 4.2,
           "shares": 366000.0,
-          "value_billion": 15.082
+          "value_billion": 15.094
         },
         {
           "etf_code": "00415A",
@@ -20800,7 +20800,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 3.54,
           "shares": 36000.0,
-          "value_billion": 1.484
+          "value_billion": 1.485
         },
         {
           "etf_code": "00994A",
@@ -20821,7 +20821,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 2.5,
           "shares": 105000.0,
-          "value_billion": 4.334
+          "value_billion": 4.338
         },
         {
           "etf_code": "00995A",
@@ -20835,7 +20835,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 1.84,
           "shares": 1000.0,
-          "value_billion": 0.04
+          "value_billion": 0.041
         },
         {
           "etf_code": "00401A",
@@ -20849,7 +20849,7 @@
           "etf_name": "主動統一升級50",
           "weight": 1.56,
           "shares": 400000.0,
-          "value_billion": 16.529
+          "value_billion": 16.524
         },
         {
           "etf_code": "00985A",
@@ -20863,7 +20863,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.68,
           "shares": 320000.0,
-          "value_billion": 12.924
+          "value_billion": 13.118
         },
         {
           "etf_code": "00982A",
@@ -20881,21 +20881,21 @@
       "name": "精測",
       "etf_count": 7,
       "total_shares": 1064000.0,
-      "total_value_billion": 17.65,
+      "total_value_billion": 17.77,
       "etfs": [
         {
           "etf_code": "00419A",
           "etf_name": "主動施羅德台灣AI",
           "weight": 0.75,
           "shares": 1000.0,
-          "value_billion": 0.016
+          "value_billion": 0.017
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.4,
           "shares": 461000.0,
-          "value_billion": 7.602
+          "value_billion": 7.717
         },
         {
           "etf_code": "00982A",
@@ -20909,14 +20909,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.34,
           "shares": 482000.0,
-          "value_billion": 8.012
+          "value_billion": 8.01
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 0.31,
           "shares": 32000.0,
-          "value_billion": 0.537
+          "value_billion": 0.538
         },
         {
           "etf_code": "00993A",
@@ -20966,7 +20966,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.32,
           "shares": 1075000.0,
-          "value_billion": 1.149
+          "value_billion": 1.15
         },
         {
           "etf_code": "00982A",
@@ -20984,14 +20984,14 @@
       "name": "藥華藥",
       "etf_count": 11,
       "total_shares": 1711424.0,
-      "total_value_billion": 24.46,
+      "total_value_billion": 24.68,
       "etfs": [
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 2.34,
           "shares": 272000.0,
-          "value_billion": 3.919
+          "value_billion": 3.917
         },
         {
           "etf_code": "00995A",
@@ -21019,14 +21019,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.76,
           "shares": 1016000.0,
-          "value_billion": 14.444
+          "value_billion": 14.662
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 0.55,
           "shares": 66000.0,
-          "value_billion": 0.953
+          "value_billion": 0.954
         },
         {
           "etf_code": "00993A",
@@ -21090,7 +21090,7 @@
       "name": "元大金",
       "etf_count": 9,
       "total_shares": 23986556.0,
-      "total_value_billion": 13.73,
+      "total_value_billion": 13.88,
       "etfs": [
         {
           "etf_code": "00404A",
@@ -21125,7 +21125,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.5,
           "shares": 16656000.0,
-          "value_billion": 9.503
+          "value_billion": 9.646
         },
         {
           "etf_code": "00993A",
@@ -21200,7 +21200,7 @@
       "name": "兆豐金",
       "etf_count": 6,
       "total_shares": 30028000.0,
-      "total_value_billion": 12.61,
+      "total_value_billion": 12.76,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -21228,7 +21228,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.52,
           "shares": 23630000.0,
-          "value_billion": 9.883
+          "value_billion": 10.032
         },
         {
           "etf_code": "00982A",
@@ -21253,7 +21253,7 @@
       "name": "富邦金",
       "etf_count": 9,
       "total_shares": 11234250.0,
-      "total_value_billion": 13.82,
+      "total_value_billion": 13.94,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -21274,7 +21274,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.64,
           "shares": 1314000.0,
-          "value_billion": 1.649
+          "value_billion": 1.646
         },
         {
           "etf_code": "00996A",
@@ -21288,14 +21288,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.4,
           "shares": 6200000.0,
-          "value_billion": 7.602
+          "value_billion": 7.717
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.23,
           "shares": 2000000.0,
-          "value_billion": 2.437
+          "value_billion": 2.436
         },
         {
           "etf_code": "00993A",
@@ -21327,7 +21327,7 @@
       "name": "金居",
       "etf_count": 4,
       "total_shares": 2559000.0,
-      "total_value_billion": 5.59,
+      "total_value_billion": 5.67,
       "etfs": [
         {
           "etf_code": "00987A",
@@ -21341,7 +21341,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.27,
           "shares": 2353000.0,
-          "value_billion": 5.132
+          "value_billion": 5.209
         },
         {
           "etf_code": "00415A",
@@ -21373,7 +21373,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.17,
           "shares": 1864000.0,
-          "value_billion": 3.015
+          "value_billion": 3.009
         },
         {
           "etf_code": "00995A",
@@ -21387,7 +21387,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.55,
           "shares": 7956450.0,
-          "value_billion": 12.961
+          "value_billion": 12.957
         },
         {
           "etf_code": "00984A",
@@ -21412,14 +21412,14 @@
       "name": "嘉澤",
       "etf_count": 8,
       "total_shares": 1523000.0,
-      "total_value_billion": 26.8,
+      "total_value_billion": 26.85,
       "etfs": [
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 2.04,
           "shares": 296000.0,
-          "value_billion": 5.257
+          "value_billion": 5.247
         },
         {
           "etf_code": "00996A",
@@ -21433,21 +21433,21 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.09,
           "shares": 107000.0,
-          "value_billion": 1.89
+          "value_billion": 1.891
         },
         {
           "etf_code": "00405A",
           "etf_name": "主動富邦台灣龍耀",
           "weight": 0.75,
           "shares": 71000.0,
-          "value_billion": 1.256
+          "value_billion": 1.255
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.5,
           "shares": 667000.0,
-          "value_billion": 11.783
+          "value_billion": 11.779
         },
         {
           "etf_code": "00418A",
@@ -21461,14 +21461,14 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.25,
           "shares": 275000.0,
-          "value_billion": 4.751
+          "value_billion": 4.823
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.08,
           "shares": 50000.0,
-          "value_billion": 0.848
+          "value_billion": 0.847
         }
       ],
       "avg_weight": 0.85,
@@ -21479,7 +21479,7 @@
       "name": "同欣電",
       "etf_count": 5,
       "total_shares": 5508000.0,
-      "total_value_billion": 11.06,
+      "total_value_billion": 11.05,
       "etfs": [
         {
           "etf_code": "00995A",
@@ -21500,14 +21500,14 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.34,
           "shares": 4010000.0,
-          "value_billion": 8.012
+          "value_billion": 8.01
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 0.27,
           "shares": 340000.0,
-          "value_billion": 0.696
+          "value_billion": 0.694
         },
         {
           "etf_code": "00403A",
@@ -21525,7 +21525,7 @@
       "name": "長榮航",
       "etf_count": 6,
       "total_shares": 32208000.0,
-      "total_value_billion": 14.73,
+      "total_value_billion": 14.72,
       "etfs": [
         {
           "etf_code": "00984A",
@@ -21553,14 +21553,14 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.67,
           "shares": 2566000.0,
-          "value_billion": 1.162
+          "value_billion": 1.163
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.33,
           "shares": 16951000.0,
-          "value_billion": 7.777
+          "value_billion": 7.774
         },
         {
           "etf_code": "00991A",
@@ -21585,21 +21585,21 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 3.77,
           "shares": 992000.0,
-          "value_billion": 1.58
+          "value_billion": 1.582
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 0.2,
           "shares": 321000.0,
-          "value_billion": 0.515
+          "value_billion": 0.514
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.16,
           "shares": 2332000.0,
-          "value_billion": 3.771
+          "value_billion": 3.769
         },
         {
           "etf_code": "00403A",
@@ -21617,21 +21617,21 @@
       "name": "光寶科",
       "etf_count": 6,
       "total_shares": 4308000.0,
-      "total_value_billion": 9.18,
+      "total_value_billion": 9.16,
       "etfs": [
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 1.47,
           "shares": 1189000.0,
-          "value_billion": 2.548
+          "value_billion": 2.551
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 1.12,
           "shares": 1335000.0,
-          "value_billion": 2.886
+          "value_billion": 2.881
         },
         {
           "etf_code": "00404A",
@@ -21645,7 +21645,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.15,
           "shares": 1692000.0,
-          "value_billion": 3.535
+          "value_billion": 3.534
         },
         {
           "etf_code": "00415A",
@@ -21677,7 +21677,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.12,
           "shares": 3921000.0,
-          "value_billion": 2.828
+          "value_billion": 2.827
         }
       ],
       "avg_weight": 0.12,
@@ -21709,7 +21709,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.09,
           "shares": 208000.0,
-          "value_billion": 2.121
+          "value_billion": 2.12
         },
         {
           "etf_code": "00405A",
@@ -21755,7 +21755,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.37,
           "shares": 1000000.0,
-          "value_billion": 3.92
+          "value_billion": 3.919
         },
         {
           "etf_code": "00994A",
@@ -21769,7 +21769,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.06,
           "shares": 350000.0,
-          "value_billion": 1.414
+          "value_billion": 1.413
         }
       ],
       "avg_weight": 0.5,
@@ -21805,7 +21805,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.04,
           "shares": 5163000.0,
-          "value_billion": 0.943
+          "value_billion": 0.942
         }
       ],
       "avg_weight": 0.04,
@@ -21823,7 +21823,7 @@
           "etf_name": "主動施羅德台灣AI",
           "weight": 2.38,
           "shares": 30000.0,
-          "value_billion": 0.052
+          "value_billion": 0.054
         },
         {
           "etf_code": "00991A",
@@ -21858,21 +21858,21 @@
           "etf_name": "主動統一升級50",
           "weight": 0.96,
           "shares": 5700000.0,
-          "value_billion": 10.172
+          "value_billion": 10.169
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 0.88,
           "shares": 860000.0,
-          "value_billion": 1.526
+          "value_billion": 1.527
         },
         {
           "etf_code": "00400A",
           "etf_name": "主動國泰動能高息",
           "weight": 0.77,
           "shares": 1107336.0,
-          "value_billion": 1.984
+          "value_billion": 1.98
         },
         {
           "etf_code": "00984A",
@@ -21886,7 +21886,7 @@
           "etf_name": "主動統一台股增長",
           "weight": 0.04,
           "shares": 501000.0,
-          "value_billion": 0.943
+          "value_billion": 0.942
         },
         {
           "etf_code": "00995A",
@@ -21918,14 +21918,14 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.71,
           "shares": 875000.0,
-          "value_billion": 1.83
+          "value_billion": 1.826
         },
         {
           "etf_code": "00981A",
           "etf_name": "主動統一台股增長",
           "weight": 0.04,
           "shares": 400000.0,
-          "value_billion": 0.943
+          "value_billion": 0.942
         }
       ],
       "avg_weight": 0.62,
@@ -21954,7 +21954,7 @@
       "name": "萬潤",
       "etf_count": 10,
       "total_shares": 1377000.0,
-      "total_value_billion": 8.42,
+      "total_value_billion": 8.41,
       "etfs": [
         {
           "etf_code": "00415A",
@@ -21975,7 +21975,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.07,
           "shares": 449000.0,
-          "value_billion": 2.757
+          "value_billion": 2.752
         },
         {
           "etf_code": "00419A",
@@ -22092,7 +22092,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.1,
           "shares": 286000.0,
-          "value_billion": 0.258
+          "value_billion": 0.257
         },
         {
           "etf_code": "00981A",
@@ -22110,7 +22110,7 @@
       "name": "中砂",
       "etf_count": 15,
       "total_shares": 4969000.0,
-      "total_value_billion": 28.21,
+      "total_value_billion": 28.4,
       "etfs": [
         {
           "etf_code": "00984A",
@@ -22124,7 +22124,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 1.75,
           "shares": 1098000.0,
-          "value_billion": 6.284
+          "value_billion": 6.289
         },
         {
           "etf_code": "00413A",
@@ -22152,21 +22152,21 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.82,
           "shares": 249000.0,
-          "value_billion": 1.422
+          "value_billion": 1.423
         },
         {
           "etf_code": "00403A",
           "etf_name": "主動統一升級50",
           "weight": 0.59,
           "shares": 1100000.0,
-          "value_billion": 6.252
+          "value_billion": 6.25
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.56,
           "shares": 1888000.0,
-          "value_billion": 10.643
+          "value_billion": 10.803
         },
         {
           "etf_code": "00408A",
@@ -22201,7 +22201,7 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 0.18,
           "shares": 13000.0,
-          "value_billion": 0.075
+          "value_billion": 0.076
         },
         {
           "etf_code": "00415A",
@@ -22265,7 +22265,7 @@
       "name": "世界",
       "etf_count": 6,
       "total_shares": 3441000.0,
-      "total_value_billion": 3.85,
+      "total_value_billion": 3.84,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -22279,7 +22279,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.0,
           "shares": 2284000.0,
-          "value_billion": 2.577
+          "value_billion": 2.572
         },
         {
           "etf_code": "00405A",
@@ -22449,7 +22449,7 @@
       "name": "台化",
       "etf_count": 3,
       "total_shares": 26395000.0,
-      "total_value_billion": 15.59,
+      "total_value_billion": 15.8,
       "etfs": [
         {
           "etf_code": "00984A",
@@ -22470,7 +22470,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.71,
           "shares": 22900000.0,
-          "value_billion": 13.494
+          "value_billion": 13.697
         }
       ],
       "avg_weight": 1.22,
@@ -22620,7 +22620,7 @@
       "name": "國泰金",
       "etf_count": 6,
       "total_shares": 26031000.0,
-      "total_value_billion": 24.7,
+      "total_value_billion": 24.93,
       "etfs": [
         {
           "etf_code": "00984A",
@@ -22634,7 +22634,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.84,
           "shares": 16906000.0,
-          "value_billion": 15.965
+          "value_billion": 16.205
         },
         {
           "etf_code": "00401A",
@@ -22648,14 +22648,14 @@
           "etf_name": "主動統一升級50",
           "weight": 0.66,
           "shares": 7300000.0,
-          "value_billion": 6.993
+          "value_billion": 6.991
         },
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 0.54,
           "shares": 237000.0,
-          "value_billion": 0.226
+          "value_billion": 0.227
         },
         {
           "etf_code": "00991A",
@@ -22716,7 +22716,7 @@
       "name": "漢唐",
       "etf_count": 4,
       "total_shares": 647000.0,
-      "total_value_billion": 5.86,
+      "total_value_billion": 5.87,
       "etfs": [
         {
           "etf_code": "00984A",
@@ -22730,7 +22730,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.92,
           "shares": 366000.0,
-          "value_billion": 3.304
+          "value_billion": 3.306
         },
         {
           "etf_code": "00404A",
@@ -22866,14 +22866,14 @@
       "name": "達發",
       "etf_count": 8,
       "total_shares": 729000.0,
-      "total_value_billion": 6.35,
+      "total_value_billion": 6.36,
       "etfs": [
         {
           "etf_code": "00996A",
           "etf_name": "主動兆豐台灣豐收",
           "weight": 4.21,
           "shares": 203000.0,
-          "value_billion": 1.765
+          "value_billion": 1.767
         },
         {
           "etf_code": "00995A",
@@ -23000,7 +23000,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.45,
           "shares": 206000.0,
-          "value_billion": 1.616
+          "value_billion": 1.617
         },
         {
           "etf_code": "00415A",
@@ -23079,7 +23079,7 @@
       "name": "瑞昱",
       "etf_count": 7,
       "total_shares": 1419000.0,
-      "total_value_billion": 11.75,
+      "total_value_billion": 11.74,
       "etfs": [
         {
           "etf_code": "00401A",
@@ -23100,7 +23100,7 @@
           "etf_name": "主動富邦台灣龍耀",
           "weight": 1.98,
           "shares": 400000.0,
-          "value_billion": 3.316
+          "value_billion": 3.314
         },
         {
           "etf_code": "00416A",
@@ -23121,14 +23121,14 @@
           "etf_name": "主動統一升級50",
           "weight": 0.39,
           "shares": 500000.0,
-          "value_billion": 4.132
+          "value_billion": 4.131
         },
         {
           "etf_code": "00407A",
           "etf_name": "主動凱基台灣",
           "weight": 0.37,
           "shares": 78000.0,
-          "value_billion": 0.641
+          "value_billion": 0.642
         }
       ],
       "avg_weight": 1.51,
@@ -23214,7 +23214,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.75,
           "shares": 339000.0,
-          "value_billion": 1.3
+          "value_billion": 1.301
         },
         {
           "etf_code": "00984A",
@@ -23335,7 +23335,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.77,
           "shares": 206000.0,
-          "value_billion": 1.335
+          "value_billion": 1.336
         },
         {
           "etf_code": "00984A",
@@ -23353,7 +23353,7 @@
       "name": "尖點",
       "etf_count": 4,
       "total_shares": 2857253.0,
-      "total_value_billion": 5.63,
+      "total_value_billion": 5.64,
       "etfs": [
         {
           "etf_code": "00415A",
@@ -23367,7 +23367,7 @@
           "etf_name": "主動群益科技創新",
           "weight": 0.97,
           "shares": 1769253.0,
-          "value_billion": 3.483
+          "value_billion": 3.486
         },
         {
           "etf_code": "00984A",
@@ -23413,7 +23413,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.1,
           "shares": 75000.0,
-          "value_billion": 0.258
+          "value_billion": 0.257
         }
       ],
       "avg_weight": 0.72,
@@ -23541,7 +23541,7 @@
       "name": "大量",
       "etf_count": 4,
       "total_shares": 1579000.0,
-      "total_value_billion": 7.49,
+      "total_value_billion": 7.57,
       "etfs": [
         {
           "etf_code": "00418A",
@@ -23569,7 +23569,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.26,
           "shares": 1051000.0,
-          "value_billion": 4.941
+          "value_billion": 5.016
         }
       ],
       "avg_weight": 1.0,
@@ -23751,7 +23751,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.19,
           "shares": 79000.0,
-          "value_billion": 0.329
+          "value_billion": 0.33
         },
         {
           "etf_code": "00984A",
@@ -23937,14 +23937,14 @@
       "name": "華航",
       "etf_count": 4,
       "total_shares": 10011000.0,
-      "total_value_billion": 2.0,
+      "total_value_billion": 2.03,
       "etfs": [
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.1,
           "shares": 9500000.0,
-          "value_billion": 1.901
+          "value_billion": 1.929
         },
         {
           "etf_code": "00985A",
@@ -23990,7 +23990,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.66,
           "shares": 581000.0,
-          "value_billion": 1.701
+          "value_billion": 1.697
         },
         {
           "etf_code": "00991A",
@@ -24033,7 +24033,7 @@
       "name": "台新新光金",
       "etf_count": 5,
       "total_shares": 38188510.0,
-      "total_value_billion": 12.14,
+      "total_value_billion": 12.28,
       "etfs": [
         {
           "etf_code": "00404A",
@@ -24061,7 +24061,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.48,
           "shares": 28760000.0,
-          "value_billion": 9.123
+          "value_billion": 9.26
         },
         {
           "etf_code": "00991A",
@@ -24115,7 +24115,7 @@
       "name": "永豐金",
       "etf_count": 5,
       "total_shares": 20037749.0,
-      "total_value_billion": 6.42,
+      "total_value_billion": 6.47,
       "etfs": [
         {
           "etf_code": "00999A",
@@ -24129,7 +24129,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.7,
           "shares": 5484000.0,
-          "value_billion": 1.804
+          "value_billion": 1.8
         },
         {
           "etf_code": "00401A",
@@ -24143,7 +24143,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.17,
           "shares": 10300000.0,
-          "value_billion": 3.231
+          "value_billion": 3.28
         },
         {
           "etf_code": "00991A",
@@ -24218,7 +24218,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 1.23,
           "shares": 2072000.0,
-          "value_billion": 2.132
+          "value_billion": 2.134
         },
         {
           "etf_code": "00991A",
@@ -24236,21 +24236,21 @@
       "name": "富喬",
       "etf_count": 4,
       "total_shares": 26932868.0,
-      "total_value_billion": 23.2,
+      "total_value_billion": 23.41,
       "etfs": [
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 3.05,
           "shares": 12620868.0,
-          "value_billion": 10.952
+          "value_billion": 10.961
         },
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.64,
           "shares": 14200000.0,
-          "value_billion": 12.164
+          "value_billion": 12.347
         },
         {
           "etf_code": "00408A",
@@ -24282,14 +24282,14 @@
           "etf_name": "主動兆豐台灣豐收",
           "weight": 0.9,
           "shares": 88000.0,
-          "value_billion": 0.377
+          "value_billion": 0.378
         },
         {
           "etf_code": "00992A",
           "etf_name": "主動群益科技創新",
           "weight": 0.54,
           "shares": 450000.0,
-          "value_billion": 1.939
+          "value_billion": 1.941
         }
       ],
       "avg_weight": 0.72,
@@ -24300,7 +24300,7 @@
       "name": "崇越",
       "etf_count": 6,
       "total_shares": 770000.0,
-      "total_value_billion": 3.06,
+      "total_value_billion": 3.05,
       "etfs": [
         {
           "etf_code": "00408A",
@@ -24335,7 +24335,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.34,
           "shares": 222000.0,
-          "value_billion": 0.876
+          "value_billion": 0.874
         },
         {
           "etf_code": "00407A",
@@ -24353,7 +24353,7 @@
       "name": "華城",
       "etf_count": 5,
       "total_shares": 3064000.0,
-      "total_value_billion": 18.59,
+      "total_value_billion": 18.82,
       "etfs": [
         {
           "etf_code": "00995A",
@@ -24367,7 +24367,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.83,
           "shares": 2612000.0,
-          "value_billion": 15.775
+          "value_billion": 16.012
         },
         {
           "etf_code": "00405A",
@@ -24399,7 +24399,7 @@
       "name": "頎邦",
       "etf_count": 4,
       "total_shares": 3090000.0,
-      "total_value_billion": 4.09,
+      "total_value_billion": 4.08,
       "etfs": [
         {
           "etf_code": "00413A",
@@ -24413,7 +24413,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.19,
           "shares": 2322000.0,
-          "value_billion": 3.067
+          "value_billion": 3.061
         },
         {
           "etf_code": "00995A",
@@ -24438,7 +24438,7 @@
       "name": "上品",
       "etf_count": 2,
       "total_shares": 405000.0,
-      "total_value_billion": 1.04,
+      "total_value_billion": 1.05,
       "etfs": [
         {
           "etf_code": "00995A",
@@ -24452,7 +24452,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.05,
           "shares": 370000.0,
-          "value_billion": 0.95
+          "value_billion": 0.965
         }
       ],
       "avg_weight": 0.15,
@@ -24463,7 +24463,7 @@
       "name": "中華化",
       "etf_count": 2,
       "total_shares": 1930000.0,
-      "total_value_billion": 1.02,
+      "total_value_billion": 1.03,
       "etfs": [
         {
           "etf_code": "00995A",
@@ -24477,7 +24477,7 @@
           "etf_name": "主動中信台灣收益",
           "weight": 0.05,
           "shares": 1800000.0,
-          "value_billion": 0.95
+          "value_billion": 0.965
         }
       ],
       "avg_weight": 0.13,
@@ -24538,14 +24538,14 @@
       "name": "南茂",
       "etf_count": 3,
       "total_shares": 1262000.0,
-      "total_value_billion": 0.76,
+      "total_value_billion": 0.77,
       "etfs": [
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.04,
           "shares": 1251000.0,
-          "value_billion": 0.76
+          "value_billion": 0.772
         },
         {
           "etf_code": "00995A",
@@ -24591,7 +24591,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.11,
           "shares": 4000000.0,
-          "value_billion": 1.166
+          "value_billion": 1.165
         }
       ],
       "avg_weight": 0.76,
@@ -24634,7 +24634,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 1.08,
           "shares": 900000.0,
-          "value_billion": 2.783
+          "value_billion": 2.778
         },
         {
           "etf_code": "00996A",
@@ -24709,7 +24709,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.63,
           "shares": 1249000.0,
-          "value_billion": 1.624
+          "value_billion": 1.62
         },
         {
           "etf_code": "00415A",
@@ -24741,7 +24741,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.47,
           "shares": 410000.0,
-          "value_billion": 1.211
+          "value_billion": 1.209
         }
       ],
       "avg_weight": 1.05,
@@ -24759,7 +24759,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.38,
           "shares": 1441000.0,
-          "value_billion": 0.979
+          "value_billion": 0.977
         }
       ],
       "avg_weight": 0.38,
@@ -24777,7 +24777,7 @@
           "etf_name": "主動國泰動能高息",
           "weight": 0.1,
           "shares": 180000.0,
-          "value_billion": 0.258
+          "value_billion": 0.257
         }
       ],
       "avg_weight": 0.1,
@@ -24881,7 +24881,7 @@
           "etf_name": "主動統一升級50",
           "weight": 0.1,
           "shares": 700000.0,
-          "value_billion": 1.06
+          "value_billion": 1.059
         }
       ],
       "avg_weight": 0.88,
@@ -25187,14 +25187,14 @@
       "name": "和碩",
       "etf_count": 1,
       "total_shares": 13800000.0,
-      "total_value_billion": 11.4,
+      "total_value_billion": 11.57,
       "etfs": [
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.6,
           "shares": 13800000.0,
-          "value_billion": 11.403
+          "value_billion": 11.575
         }
       ],
       "avg_weight": 0.6,
@@ -25205,14 +25205,14 @@
       "name": "嘉基",
       "etf_count": 1,
       "total_shares": 1563000.0,
-      "total_value_billion": 2.85,
+      "total_value_billion": 2.89,
       "etfs": [
         {
           "etf_code": "00406A",
           "etf_name": "主動中信台灣收益",
           "weight": 0.15,
           "shares": 1563000.0,
-          "value_billion": 2.851
+          "value_billion": 2.894
         }
       ],
       "avg_weight": 0.15,
@@ -25230,7 +25230,7 @@
           "etf_name": "主動凱基台灣",
           "weight": 0.39,
           "shares": 197828.0,
-          "value_billion": 0.676
+          "value_billion": 0.677
         },
         {
           "etf_code": "00415A",
