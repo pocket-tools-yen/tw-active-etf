@@ -1,6 +1,6 @@
 {
   "schema_version": "2.4",
-  "generated_at": "2026-12-28 01:34:27",
+  "generated_at": "2026-12-28 02:16:38",
   "benchmark": {
     "date": "2026-12-24",
     "tr_name": "台灣加權報酬指數（含息）",
@@ -910,11 +910,11 @@
       },
       {
         "type": "NEW",
-        "code": "3023",
-        "name": "信邦",
+        "code": "2645",
+        "name": "長榮航太",
         "prev_shares": 0,
-        "curr_shares": 36000.0,
-        "diff_shares": 36000.0,
+        "curr_shares": 63000.0,
+        "diff_shares": 63000.0,
         "prev_weight": 0.0,
         "curr_weight": 0.26,
         "diff_weight": 0.26,
@@ -923,11 +923,11 @@
       },
       {
         "type": "NEW",
-        "code": "2645",
-        "name": "長榮航太",
+        "code": "3023",
+        "name": "信邦",
         "prev_shares": 0,
-        "curr_shares": 63000.0,
-        "diff_shares": 63000.0,
+        "curr_shares": 36000.0,
+        "diff_shares": 36000.0,
         "prev_weight": 0.0,
         "curr_weight": 0.26,
         "diff_weight": 0.26,
@@ -1120,8 +1120,8 @@
       },
       {
         "type": "OUT",
-        "code": "4958",
-        "name": "臻鼎-KY",
+        "code": "2408",
+        "name": "南亞科",
         "prev_shares": 1000.0,
         "curr_shares": 0,
         "diff_shares": -1000.0,
@@ -1133,8 +1133,8 @@
       },
       {
         "type": "OUT",
-        "code": "2408",
-        "name": "南亞科",
+        "code": "4958",
+        "name": "臻鼎-KY",
         "prev_shares": 1000.0,
         "curr_shares": 0,
         "diff_shares": -1000.0,
@@ -1390,7 +1390,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:51",
+      "market_time": "10:15:06",
       "inception_date": "2025-04-22",
       "listing_date": "2025-05-05",
       "mgmt_fee": 0.75,
@@ -1872,7 +1872,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:30",
+      "market_time": "10:14:45",
       "inception_date": "2025-05-13",
       "listing_date": "2025-05-22",
       "mgmt_fee": 0.8,
@@ -2422,7 +2422,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:52",
+      "market_time": "10:15:07",
       "inception_date": "2025-05-15",
       "listing_date": "2025-05-27",
       "mgmt_fee": 1.0,
@@ -2797,17 +2797,6 @@
       "holdings_status": "ok",
       "daily_changes": [
         {
-          "type": "REDUCE",
-          "code": "2303",
-          "name": "聯電",
-          "prev_shares": 44024000.0,
-          "curr_shares": 39621000.0,
-          "diff_shares": -4403000.0,
-          "prev_weight": 1.59,
-          "curr_weight": 1.38,
-          "diff_weight": -0.21
-        },
-        {
           "type": "ADD",
           "code": "6669",
           "name": "緯穎",
@@ -2817,6 +2806,17 @@
           "prev_weight": 2.65,
           "curr_weight": 2.86,
           "diff_weight": 0.21
+        },
+        {
+          "type": "REDUCE",
+          "code": "2303",
+          "name": "聯電",
+          "prev_shares": 44024000.0,
+          "curr_shares": 39621000.0,
+          "diff_shares": -4403000.0,
+          "prev_weight": 1.59,
+          "curr_weight": 1.38,
+          "diff_weight": -0.21
         },
         {
           "type": "ADD",
@@ -2831,8 +2831,8 @@
         },
         {
           "type": "OUT",
-          "code": "4958",
-          "name": "臻鼎-KY",
+          "code": "2408",
+          "name": "南亞科",
           "prev_shares": 1000.0,
           "curr_shares": 0,
           "diff_shares": -1000.0,
@@ -2842,8 +2842,8 @@
         },
         {
           "type": "OUT",
-          "code": "2408",
-          "name": "南亞科",
+          "code": "4958",
+          "name": "臻鼎-KY",
           "prev_shares": 1000.0,
           "curr_shares": 0,
           "diff_shares": -1000.0,
@@ -2974,7 +2974,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:33:00",
+      "market_time": "10:15:16",
       "inception_date": "2025-07-03",
       "listing_date": "2025-07-14",
       "mgmt_fee": 0.7,
@@ -3696,7 +3696,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:51",
+      "market_time": "10:15:06",
       "inception_date": "2025-07-08",
       "listing_date": "2025-07-21",
       "mgmt_fee": 0.45,
@@ -4173,7 +4173,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:46",
+      "market_time": "10:15:15",
       "inception_date": "2025-12-09",
       "listing_date": "2025-12-18",
       "mgmt_fee": 0.8,
@@ -4680,7 +4680,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:46",
+      "market_time": "10:15:15",
       "inception_date": "2025-12-16",
       "listing_date": "2025-12-30",
       "mgmt_fee": 0.75,
@@ -4983,7 +4983,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:30",
+      "market_time": "10:14:45",
       "inception_date": "2025-12-16",
       "listing_date": "2025-12-30",
       "mgmt_fee": 1.0,
@@ -5428,7 +5428,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:57",
+      "market_time": "10:15:15",
       "inception_date": "2025-12-26",
       "listing_date": "2026-01-07",
       "mgmt_fee": 0.7,
@@ -5801,7 +5801,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:45",
+      "market_time": "10:15:16",
       "inception_date": "2026-01-13",
       "listing_date": "2026-01-22",
       "mgmt_fee": 0.75,
@@ -6437,7 +6437,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:45",
+      "market_time": "10:15:16",
       "inception_date": "2026-01-20",
       "listing_date": "2026-02-03",
       "mgmt_fee": 0.8,
@@ -6909,7 +6909,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:47",
+      "market_time": "10:15:16",
       "inception_date": "2026-03-16",
       "listing_date": "2026-03-25",
       "mgmt_fee": 0.8,
@@ -7359,22 +7359,22 @@
         },
         {
           "type": "NEW",
-          "code": "3023",
-          "name": "信邦",
+          "code": "2645",
+          "name": "長榮航太",
           "prev_shares": 0,
-          "curr_shares": 36000.0,
-          "diff_shares": 36000.0,
+          "curr_shares": 63000.0,
+          "diff_shares": 63000.0,
           "prev_weight": 0.0,
           "curr_weight": 0.26,
           "diff_weight": 0.26
         },
         {
           "type": "NEW",
-          "code": "2645",
-          "name": "長榮航太",
+          "code": "3023",
+          "name": "信邦",
           "prev_shares": 0,
-          "curr_shares": 63000.0,
-          "diff_shares": 63000.0,
+          "curr_shares": 36000.0,
+          "diff_shares": 36000.0,
           "prev_weight": 0.0,
           "curr_weight": 0.26,
           "diff_weight": 0.26
@@ -7513,7 +7513,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:30",
+      "market_time": "10:15:16",
       "inception_date": "2026-03-30",
       "listing_date": "2026-04-09",
       "mgmt_fee": 0.9,
@@ -8050,7 +8050,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:33:00",
+      "market_time": "10:15:15",
       "inception_date": "2026-03-31",
       "listing_date": "2026-04-10",
       "mgmt_fee": 0.6,
@@ -8636,7 +8636,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:51",
+      "market_time": "10:15:06",
       "inception_date": "2026-04-21",
       "listing_date": "2026-05-05",
       "mgmt_fee": 0.7,
@@ -9178,7 +9178,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:47",
+      "market_time": "10:15:18",
       "inception_date": "2026-04-28",
       "listing_date": "2026-05-12",
       "mgmt_fee": 1.0,
@@ -9728,7 +9728,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:47",
+      "market_time": "10:15:17",
       "inception_date": "2026-05-28",
       "listing_date": "2026-06-09",
       "mgmt_fee": 0.75,
@@ -10216,7 +10216,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:52",
+      "market_time": "10:15:15",
       "inception_date": "2026-05-25",
       "listing_date": "2026-06-09",
       "mgmt_fee": 1.2,
@@ -10598,7 +10598,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:45",
+      "market_time": "10:15:16",
       "inception_date": "2026-06-02",
       "listing_date": "2026-06-11",
       "mgmt_fee": 0.75,
@@ -11195,7 +11195,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:55",
+      "market_time": "10:15:15",
       "inception_date": "2026-06-12",
       "listing_date": "2026-06-24",
       "mgmt_fee": 0.75,
@@ -11767,7 +11767,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:57",
+      "market_time": "10:15:15",
       "inception_date": "2026-07-06",
       "listing_date": "2026-07-15",
       "mgmt_fee": 0.75,
@@ -12172,7 +12172,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:36",
+      "market_time": "10:14:59",
       "inception_date": "2026-07-23",
       "listing_date": "2026-08-03",
       "mgmt_fee": 1.0,
@@ -12463,7 +12463,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:30",
+      "market_time": "10:14:45",
       "inception_date": "2026-10-06",
       "listing_date": "2026-10-20",
       "mgmt_fee": 1.2,
@@ -12935,7 +12935,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:46",
+      "market_time": "10:15:15",
       "inception_date": "2026-10-14",
       "listing_date": "2026-11-03",
       "mgmt_fee": 0.75,
@@ -13364,7 +13364,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:49",
+      "market_time": "10:15:20",
       "inception_date": "2026-11-03",
       "listing_date": "2026-11-11",
       "mgmt_fee": 0.9,
@@ -13710,7 +13710,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:46",
+      "market_time": "10:15:15",
       "inception_date": "2026-10-29",
       "listing_date": "2026-11-11",
       "mgmt_fee": 1.2,
@@ -14115,7 +14115,7 @@
         }
       },
       "market_date": "2026-12-24",
-      "market_time": "09:32:59",
+      "market_time": "10:15:20",
       "inception_date": "2026-11-13",
       "listing_date": "2026-11-26",
       "mgmt_fee": 0.8,
