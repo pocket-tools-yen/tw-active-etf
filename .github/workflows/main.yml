@@ -3,7 +3,7 @@ name: Daily ETF Data Update
 on:
   schedule:
     # UTC 01:13 = 台灣時間週一至週五 09:13
-    - cron: '13 0 * * 1-5'
+    - cron: '48 0 * * 1-5'
 
 
   workflow_dispatch:
